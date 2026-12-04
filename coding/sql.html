@@ -57,7 +57,7 @@ tbody tr:last-child :is(td,th){border-bottom:0}
 details{border:1px solid var(--line);border-radius:9px;padding:9px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:8px}
 .checks .check summary{font-weight:500}.check p{margin:4px 0}
 .concept-figure{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafcfd}.concept-figure h3{margin:0 0 8px}
-.mini-figure{margin:10px 0 6px;padding:8px 8px 6px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe}.mini-figure svg{width:100%;height:auto;margin:0 auto}.mini-figure figcaption{margin:6px 2px 0;font-size:.84rem;line-height:1.4}
+.mini-figure{margin:10px 0 6px;padding:8px 8px 6px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe}.mini-figure svg{width:100%;height:auto;margin:0 auto}.mini-figure figcaption{margin:6px 2px 0;font-size:.84rem;line-height:1.4}.swipe-hint{display:none}
 .diagram-scroll{overflow-x:auto}.diagram-scroll svg{min-width:600px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
 figcaption,.muted{color:var(--muted);font-size:.86rem}.print-hint{display:none}
 .source-section{font-size:.84rem}.source-section li{overflow-wrap:anywhere}.footer{font-size:.84rem;color:var(--muted);margin-top:24px}
@@ -69,9 +69,22 @@ pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var
 .tag{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 7px;border-radius:20px;vertical-align:middle}
 @media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px}}
 @media(max-width:760px){
-  .layout{display:block;padding:10px}aside{position:static;max-height:none;padding:0 0 10px}
-  .interactive-ready #contents-toggle{display:inline-block;margin-top:10px}.interactive-ready:not(.contents-open) #chapter-nav{display:none}
+  .layout{display:block;padding:10px}
+  /* Compact phone header: one scrolling row of page links, then search beside the Contents button. */
+  aside{position:static;max-height:none;padding:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow:visible}
+  .site-links{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:2px;scrollbar-width:none}.site-links::-webkit-scrollbar{display:none}.site-links a{flex:0 0 auto}
+  .search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #search{flex:1 1 140px;width:auto;min-width:0}
+  .interactive-ready #contents-toggle{display:inline-block;margin:0;flex:0 0 auto}
+  #search-results{flex:1 1 100%;order:5}#chapter-nav{flex:1 1 100%;order:6;margin-top:0}
+  .interactive-ready:not(.contents-open) #chapter-nav{display:none}
+  aside>#print,#columns-toggle{display:none!important}
+  .theme-controls{justify-content:flex-start;margin-bottom:6px}
   .section,.module{padding:16px 14px}.module-head h2,.section h2{font-size:1.35rem}
+  .concept{padding:11px 12px}
+  /* Keep diagram labels readable: never shrink below 90% of the design size; swipe instead. */
+  .figure-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.mini-figure svg{min-width:var(--min-w,0)}
+  .swipe-hint{display:block;margin:4px 2px 0;font-size:.78rem;color:var(--muted)}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{
