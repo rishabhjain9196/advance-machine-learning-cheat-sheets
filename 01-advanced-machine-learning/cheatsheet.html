@@ -1,0 +1,883 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced Machine Learning · cheatsheet</title><meta name="description" content="Advanced Machine Learning: definitions, key points, worked numbers, examples, diagrams and common traps."><style>:root{color-scheme:light;--ink:#172b3a;--muted:#55687a;--paper:#f4f6f8;--card:#fff;--line:#d7dfe5;--accent:#006c67;--soft:#e7f2f1;
+  --idea:#1d5fa8;--math:#6a3fa0;--example:#8a5a00;--trap:#a3361b;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.55}
+@media screen{
+  :root[data-theme=dark]{color-scheme:dark;--ink:#e5edf5;--muted:#b0c0ce;--paper:#101820;--card:#182430;--line:#3c5061;--accent:#7adfd1;--soft:#1b3a3b;
+    --idea:#8cc4ff;--math:#d2b2ff;--example:#f0c870;--trap:#ffab8f}
+  [data-theme=dark] :is(.concept-figure,.mini-figure,pre){background:var(--paper)}
+  [data-theme=dark] svg{background:#f8fbfc;border-radius:8px;color-scheme:light}
+  [data-theme=dark] thead th{background:#263d50}
+  [data-theme=dark] .notice{background:#3b3020}
+  :root[data-density=compact]{font-size:15px;line-height:1.4}
+  [data-density=compact] :is(.section,.module){padding:16px 18px;margin-top:14px}
+  [data-density=compact] .concept{padding:9px 12px}
+  [data-density=compact] main :is(p,li){margin-top:4px;margin-bottom:4px}
+}
+@media screen and (min-width:1200px){
+  [data-columns=two] .layout{max-width:1900px}
+  [data-columns=two] main{max-width:none}
+  [data-columns=two] :is(.concepts,.cards,.examples){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit}button,select,input[type=search]{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent);background:var(--soft)}input[type=search]{width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:20px;z-index:5;background:var(--card);padding:10px}.skip:focus{top:12px}
+.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 30px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:.86rem;padding-right:8px}
+.site-links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}.site-links a{border:1px solid var(--line);padding:3px 9px;border-radius:6px;text-decoration:none}
+.site-links [aria-current]{background:var(--ink);color:var(--card)}.search-label{display:block;font-weight:600;margin-bottom:4px}
+.search-results a{display:block;padding:5px 2px;border-bottom:1px solid var(--line)}.search-results p{margin:6px 0;color:var(--muted)}
+nav#chapter-nav{margin-top:12px}nav#chapter-nav a{display:block;text-decoration:none;padding:5px 8px;border-radius:6px;line-height:1.35}
+nav#chapter-nav a:hover,nav#chapter-nav a.active{background:var(--soft)}nav#chapter-nav .small{font-size:.8rem;padding-left:20px;color:var(--muted)}
+#contents-toggle{display:none}aside>#print{margin-top:14px}
+main{min-width:0;max-width:1060px;padding-bottom:60px}
+.theme-controls{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;font-size:.82rem}.theme-controls [role=status]{color:var(--muted)}.theme-controls [role=status]:empty{display:none}
+.theme-controls button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.report-heading h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:4px 0 10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;color:var(--accent);margin:0}
+.gist{font-size:1.04rem;max-width:80ch}.lead-line,.legend{font-size:.9rem;color:var(--muted);margin:6px 0}
+.facet-key{font-weight:700}.facet-key.math{color:var(--math)}.facet-key.example{color:var(--example)}.facet-key.trap{color:var(--trap)}
+.section,.module{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-top:22px}
+.module-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}.module-head h2,.section h2{font-size:1.6rem;line-height:1.2;margin:4px 0 8px}
+.toc ol{padding-left:22px}.toc li{margin:6px 0}
+h3{font-size:1.18rem;margin:22px 0 10px}.topic>h3{border-left:4px solid var(--accent);padding-left:10px}
+.concepts,.cards,.examples{display:grid;grid-template-columns:1fr;gap:12px}
+.concept{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0;overflow-wrap:anywhere}
+.concept h4{margin:0 0 4px;font-size:1.03rem}.concept .def{margin:0 0 6px;font-weight:500}
+.points{margin:4px 0 8px;padding-left:20px}.points li{margin:4px 0}.facet{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--line);font-size:.95rem}.facet b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}.facet p{margin:2px 0}.facet ol{margin:2px 0;padding-left:20px}.facet li{margin:2px 0}
+.facet.math{border-color:var(--math)}.facet.example{border-color:var(--example)}.facet.trap{border-color:var(--trap)}.facet.math b{color:var(--math)}.facet.example b{color:var(--example)}.facet.trap b{color:var(--trap)}
+.facet.math{font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;list-style:none;padding:0;margin:8px 0 0;font-size:.85rem}
+.flow li{background:var(--soft);border-radius:6px;padding:3px 9px}.flow li:not(:last-child)::after{content:'→';margin-left:8px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45}caption{text-align:left;padding:10px 12px;font-weight:700}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--ink);color:#fff}tbody th{font-weight:650}
+tbody tr:last-child :is(td,th){border-bottom:0}
+details{border:1px solid var(--line);border-radius:9px;padding:9px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:8px}
+.checks .check summary{font-weight:500}.check p{margin:4px 0}
+.concept-figure{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafcfd}.concept-figure h3{margin:0 0 8px}
+.mini-figure{margin:10px 0 6px;padding:8px 8px 6px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe}.mini-figure svg{width:100%;height:auto;margin:0 auto}.mini-figure figcaption{margin:6px 2px 0;font-size:.84rem;line-height:1.4}
+.diagram-scroll{overflow-x:auto}.diagram-scroll svg{min-width:600px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+figcaption,.muted{color:var(--muted);font-size:.86rem}.print-hint{display:none}
+.source-section{font-size:.84rem}.source-section li{overflow-wrap:anywhere}.footer{font-size:.84rem;color:var(--muted);margin-top:24px}
+.part-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}.part-card h3{margin:0 0 6px}.part-card p{margin:6px 0}.part-card li{margin:4px 0;font-size:.92rem}
+.notice{border-left:4px solid #ad741d;background:#fff5df;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.9rem}
+.key-points li{margin:5px 0}.pitfalls{border-left:4px solid var(--trap);padding:4px 14px;margin-top:12px}.pitfalls h3{margin:6px 0;font-size:1rem;color:var(--trap)}
+article.example{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0}article.example h3{margin:0 0 6px;font-size:1.02rem}article.example h4{margin:10px 0 4px;font-size:.85rem;color:var(--muted)}
+pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;margin:6px 0}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 7px;border-radius:20px;vertical-align:middle}
+@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px}}
+@media(max-width:760px){
+  .layout{display:block;padding:10px}aside{position:static;max-height:none;padding:0 0 10px}
+  .interactive-ready #contents-toggle{display:inline-block;margin-top:10px}.interactive-ready:not(.contents-open) #chapter-nav{display:none}
+  .section,.module{padding:16px 14px}.module-head h2,.section h2{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  @page{size:A4;margin:14mm}:root{font-size:10pt;background:#fff;color:#111}
+  .layout{display:block;padding:0;max-width:none}aside,.theme-controls,.skip,.source-section{display:none!important}
+  main{max-width:none;padding:0}.section,.module{border:0;padding:0;margin:14px 0}.module{break-before:page}
+  .concepts{display:block}.concept,article.example,.concept-figure,.mini-figure,table,.check{break-inside:avoid;margin-bottom:6px}h2,h3,h4{break-after:avoid}
+  .diagram-scroll svg{min-width:0;max-height:80mm}.mini-figure svg{max-height:62mm;width:auto;max-width:100%}thead th{background:#e9edf0;color:#111}a{color:#111}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.5pt}
+}
+</style><script>(() => {
+  'use strict';
+  const settings = [
+    {key:'aml-cheatsheets-theme',attribute:'theme',off:'light',on:'dark',id:'theme-toggle',label:'Dark mode'},
+    {key:'aml-cheatsheets-density',attribute:'density',off:'comfortable',on:'compact',id:'density-toggle',label:'Compact text'},
+    {key:'aml-cheatsheets-columns',attribute:'columns',off:'one',on:'two',id:'columns-toggle',label:'Two columns'}
+  ];
+  const root = document.documentElement;
+  let notice = '';
+  let controls;
+  const valid = (setting,value) => value === setting.off || value === setting.on;
+  const storageFailure = error => {
+    if (!(error instanceof DOMException) || !['SecurityError','QuotaExceededError'].includes(error.name)) throw error;
+    console.warn('Report display preference could not be saved or read.', error);
+    notice = 'Preferences apply to this page only; browser storage is unavailable.';
+  };
+  for (const setting of settings) {
+    let saved;
+    try { saved = localStorage.getItem(setting.key); } catch (error) { storageFailure(error); }
+    if (saved !== null && saved !== undefined && !valid(setting,saved)) {
+      console.warn(`Ignoring an unrecognized saved ${setting.label} preference.`);
+      notice = 'A saved display preference was unrecognized; using its default.';
+    }
+    root.dataset[setting.attribute] = valid(setting,saved) ? saved : setting.off;
+  }
+  const updateControls = () => {
+    if (!controls) return;
+    for (const setting of settings) {
+      controls.querySelector(`#${setting.id}`).setAttribute('aria-pressed', String(root.dataset[setting.attribute] === setting.on));
+    }
+    controls.querySelector('[role="status"]').textContent = notice;
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    controls = document.createElement('div');
+    controls.className = 'theme-controls';
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','Reading preferences');
+    for (const setting of settings) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = setting.id;
+      button.textContent = setting.label;
+      if (setting.attribute === 'columns') button.title = 'Side-by-side reading on screens at least 1200 pixels wide; narrow screens stay single-column.';
+      button.addEventListener('click', () => {
+        root.dataset[setting.attribute] = root.dataset[setting.attribute] === setting.on ? setting.off : setting.on;
+        try {
+          localStorage.setItem(setting.key, root.dataset[setting.attribute]);
+          notice = '';
+        } catch (error) { storageFailure(error); }
+        updateControls();
+      });
+      controls.append(button);
+    }
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    controls.append(status);
+    document.querySelector('.report-heading').prepend(controls);
+    updateControls();
+  });
+  window.addEventListener('storage', event => {
+    const changed = settings.filter(setting=>event.key===setting.key || event.key===null);
+    if (!changed.length) return;
+    notice = '';
+    for (const setting of changed) {
+      if (event.newValue !== null && !valid(setting,event.newValue)) {
+        console.warn(`Ignoring an unrecognized ${setting.label} preference from another tab.`);
+        notice = 'A saved display preference was unrecognized; keeping the current setting.';
+      } else {
+        root.dataset[setting.attribute] = event.newValue || setting.off;
+      }
+    }
+    updateControls();
+  });
+})();
+</script></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="layout">
+<aside aria-label="Navigation"><div class="site-links"><a href="../index.html">Home</a><a href="../01-advanced-machine-learning/cheatsheet.html" aria-current="page">Part 1</a><a href="../02-deep-learning-for-generative-ai/cheatsheet.html">Part 2</a><a href="../03-designing-genai-systems/cheatsheet.html">Part 3</a><a href="../04-agentic-ai-systems/cheatsheet.html">Part 4</a><a href="../coding/python.html">Python</a><a href="../coding/sql.html">SQL</a></div>
+<label class="search-label" for="search">Search this page</label><input type="search" id="search" autocomplete="off" placeholder="e.g. recall, LoRA, slicing">
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<button type="button" id="contents-toggle" aria-expanded="false" aria-controls="chapter-nav">Contents</button>
+<nav id="chapter-nav" aria-label="Page contents"><a href="#toc">Contents</a><a href="two-page-summary.html">Two-page summary</a><a href="#basics">Basics</a><a href="#M1">M1 · SVM and Naive Bayes</a><a class="small" href="#M1-s1">Bias, variance, and fitting quality</a><a class="small" href="#M1-s2">SVM: decision score, margin, slack, and C</a><a class="small" href="#M1-s3">Kernels: nonlinear boundaries</a><a class="small" href="#M1-s4">Naive Bayes: probability-based classification</a><a href="#M2">M2 · Model Selection and Explainability</a><a class="small" href="#M2-s1">Fair comparison, cross-validation, and leakage</a><a class="small" href="#M2-s2">Feature selection and model complexity</a><a class="small" href="#M2-s3">Imbalanced classes and classification metrics</a><a class="small" href="#M2-s4">Association rules and Apriori</a><a class="small" href="#M2-s5">Explaining fitted models</a><a href="#M3">M3 · Time Series Analysis</a><a class="small" href="#M3-s1">Time-series structure and stationarity</a><a class="small" href="#M3-s2">Baselines and time-respecting evaluation</a><a class="small" href="#M3-s3">Exponential smoothing: level, trend, and season</a><a class="small" href="#M3-s4">Preparing lag models: differencing, tests, autocorrelation</a><a class="small" href="#M3-s5">ARIMA family and forecast intervals</a><a href="#M4">M4 · Recommendation Systems</a><a class="small" href="#M4-s1">Pipeline and interaction signals</a><a class="small" href="#M4-s2">Collaborative filtering and matrix factorization</a><a class="small" href="#M4-s3">Learning to rank and its pitfalls</a><a class="small" href="#M4-s4">Ranking metrics and offline evaluation</a></nav><button type="button" id="print">Print / PDF</button></aside>
+<main id="main"><header class="report-heading"><p class="eyebrow">Part 1 of 4 · cheatsheet</p><h1>Advanced Machine Learning</h1>
+    <p class="gist">This part covers four practical machine-learning toolkits. M1 builds classifiers: a Support Vector Machine (SVM) draws a wide-margin boundary, and Naive Bayes compares class probabilities. M2 chooses and audits any model with fair validation, imbalance-aware metrics, association rules, and explanations. M3 forecasts time-ordered data with smoothing and ARIMA-family models. M4 recommends items by retrieving candidates, ranking them, and scoring the top of the list.</p>
+    <p class="lead-line"><a href="two-page-summary.html">Two-page summary of every topic</a> · <a href="two-page-summary.pdf">PDF</a></p>
+    <p class="legend"><b>How to read:</b> each concept starts with a definition and a few key points. Then come <span class="facet-key math">Numbers</span> (a worked calculation), an <span class="facet-key example">Example</span>, and the <span class="facet-key trap">Common trap</span> where relevant.</p></header>
+  <nav class="section toc" id="toc" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#basics">Basics you need first</a></li>
+    <li><a href="#M1"><b>M1 · SVM and Naive Bayes</b></a> — This module solves classification: putting a new case into a category. An SVM learns a wide-margin boundary between classes, while Naive Bayes picks the class that makes the observed features most probable. They are alternative classifiers, not two stages. Bias and variance explain when a model is too rigid or too sensitive.</li><li><a href="#M2"><b>M2 · Model Selection and Explainability</b></a> — This module decides which model to trust and shows what it relies on. You compare candidates fairly with cross-validation, avoid leakage, use metrics that survive class imbalance, mine co-occurrence patterns with association rules, and explain fitted models without claiming causation.</li><li><a href="#M3"><b>M3 · Time Series Analysis</b></a> — This module forecasts future values of a time-ordered series, such as requests per minute. You describe its level, trend, and seasonality, beat simple baselines with exponential smoothing or ARIMA-family lag models, and always validate on data that comes later than the training period.</li><li><a href="#M4"><b>M4 · Recommendation Systems</b></a> — This module picks the few items worth showing a user from a huge catalogue. You treat behaviour as preference evidence, retrieve candidates cheaply, order them with a richer ranker, and judge the top of the list with rank-aware metrics computed on past-only data.</li></ol></nav>
+  <section class="module" id="basics"><header class="module-head"><p class="eyebrow">Start here</p><h2>Basics you need first</h2></header>
+    <div class="concepts"><article class="concept" id="basics-model-training-and-inference">
+  <h4>Model, training, and inference</h4><p class="def">A model is a prediction rule learned from data. Training fits the rule using examples whose outcomes are known, and inference applies the fitted rule to new inputs.</p>
+  <ul class="points"><li>Traditional software uses rules a person writes by hand. Machine learning instead supplies many labeled examples and lets a fitting procedure find the rule.</li><li>Training produces the settings of a prediction function, such as its weights. Inference simply calls that function on a new case.</li><li>At inference time the correct answer is not known. That is the whole point: the model must predict it.</li><li>Hand-written rules become hard to maintain when the data keeps changing, which is a common reason to learn the rule instead.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A spam filter is trained on thousands of emails already labeled spam or legitimate, and the fitted model is saved. When a new email arrives, nobody knows its label yet. The saved model reads the email and predicts whether it is spam.</p></div>
+  
+</article><article class="concept" id="basics-sample-feature-and-target-x-and-y">
+  <h4>Sample, feature, and target (x and y)</h4><p class="def">A sample is one case you want to predict for. Its features, written x, are the input measurements. The target, written y, is the outcome you want to predict.</p>
+  <ul class="points"><li>x is usually a vector, meaning a list of several numbers. The subscript in x₁ means the first feature, not the first prediction.</li><li>If the target is a number, such as response time in milliseconds, the task is called regression.</li><li>If the target is a category, such as “timeout” or “no timeout”, the task is called classification.</li><li>Ranking is a third kind of task. It orders candidates, such as articles to show a reader, instead of giving each one a single label.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>One API request has a payload of 20 KB, makes 3 database calls, and takes 85 ms. Its feature vector is x = [20, 3]. For latency regression the target is y = 85. For timeout classification the same request has y = “no timeout”. A dataset stacks many such samples as rows, with one column per feature.</p></div>
+  
+</article><article class="concept" id="basics-training-validation-and-test-sets">
+  <h4>Training, validation, and test sets</h4><p class="def">The available examples are split into three groups. Training data fits the model, validation data compares choices such as models and settings, and test data gives one final, clean estimate of performance on unseen cases.</p>
+  <ul class="points"><li>A model is only useful if it works on cases it has not seen. The split simulates this by hiding some data from fitting.</li><li>Validation data is used many times while you compare candidates. The test set should be used once, after all choices are made.</li><li>If you keep adjusting the model after looking at test scores, the test set has quietly become development data. Its score is then too optimistic.</li><li>This is similar to keeping software tests independent of the code, but here even looking at the results repeatedly causes the problem.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to scale features, select features, or rebalance classes on the whole dataset before splitting. In fact, this leaks information from the held-out data into training, so every such step must be fitted on training data only.</p></div>
+</article><article class="concept" id="basics-parameter-vs-hyperparameter-loss-vs-metric">
+  <h4>Parameter vs hyperparameter; loss vs metric</h4><p class="def">Parameters are numbers learned during fitting, such as weights. Hyperparameters are settings you choose around fitting, such as C, gamma, or tree depth. Loss is the error that training minimizes, while a metric measures the result you actually care about.</p>
+  <ul class="points"><li>The fitting procedure sets parameters automatically. You set hyperparameters yourself, usually by trying several values and comparing validation scores.</li><li>Loss is chosen so that training can optimize it efficiently. A metric is chosen to reflect the business goal.</li><li>The loss and the metric can differ. A model can minimize its training loss well and still score poorly on the metric that matters.</li><li>Hyperparameters must be tuned on validation data, never on the test set.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>In an SVM, the weights w are parameters learned from data. The kernel type and the value of C are hyperparameters that you tune on validation data. Training minimizes the SVM loss, but you might report recall, the share of real timeouts that the model catches.</p></div>
+  
+</article><article class="concept" id="basics-vector-dot-product-and-vector-length-w">
+  <h4>Vector, dot product, and vector length ||w||</h4><p class="def">A vector is an ordered list of numbers. The dot product of two vectors multiplies matching entries and adds the results. The length ||w|| of a vector w is its ordinary straight-line (Euclidean) length.</p>
+  <ul class="points"><li>A weight says how much one input contributes to a score. A weight vector w holds one weight per feature.</li><li>The dot product w·x is therefore a weighted total of the features in x. A positive weight pushes the total up as its feature grows.</li><li>The length ||w|| is the square root of the sum of squared entries. It appears in the SVM margin formula.</li><li>The intercept b, added after the dot product, shifts the score without depending on any feature.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The dot product is w·x = w₁x₁ + w₂x₂ + … + w_d·x_d, where d is the number of features.</li><li>For w = [4, −1] and x = [2, 3], the dot product is 4×2 + (−1)×3 = 8 − 3 = 5.</li><li>The length is ||w|| = √(w₁² + … + w_d²), so w = [3, 4] has length √(9 + 16) = √25 = 5.</li></ol></div>
+  
+  
+</article><article class="concept" id="basics-conditional-probability-p-a-b">
+  <h4>Conditional probability P(A | B)</h4><p class="def">P(A | B) is the probability that A is true when you look only at the cases where B is true. The vertical bar is read as “given”.</p>
+  <ul class="points"><li>P(spam) is the share of all messages that are spam. P(offer | spam) is narrower: among spam messages only, the share that contain the word “offer”.</li><li>Reversing the condition changes the question. P(spam | offer) looks only at messages containing “offer” and asks how many are spam.</li><li>Bayes’ theorem connects the two directions using the overall frequency of each class.</li><li>Probability here is simply a proportion of cases, which makes it easy to compute from counts.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Suppose there are 1,000 emails and 200 of them are spam, so P(spam) = 200/1000 = 0.2.</li><li>If 120 of those 200 spam emails contain “offer”, then P(offer | spam) = 120/200 = 0.6.</li><li>To get P(spam | offer) you also need to know how many legitimate emails contain “offer”.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat P(A | B) and P(B | A) as the same number. In fact, they describe different groups of cases and are usually different.</p></div>
+</article></div></section><section class="module" id="M1">
+    <header class="module-head"><p class="eyebrow">M1</p><h2>SVM and Naive Bayes</h2><p class="gist">This module solves classification: putting a new case into a category. An SVM learns a wide-margin boundary between classes, while Naive Bayes picks the class that makes the observed features most probable. They are alternative classifiers, not two stages. Bias and variance explain when a model is too rigid or too sensitive.</p><ol class="flow" aria-label="Workflow"><li>Turn inputs into numeric features</li><li>Fit scaling on training data only</li><li>Choose SVM or Naive Bayes</li><li>Tune C, kernel, smoothing on validation</li><li>Predict unseen cases; report metric</li></ol></header>
+    <section class="topic" id="M1-s1"><h3>Bias, variance, and fitting quality</h3>
+      <div class="concepts"><article class="concept" id="M1-statistical-bias-systematic-error">
+  <h4>Statistical bias (systematic error)</h4><p class="def">Bias is the gap between the true value and the AVERAGE prediction you would get if you retrained the same kind of model on many different training samples.</p>
+  <ul class="points"><li>Bias is a consistent error that comes from the model being too simple or too restricted for the real pattern.</li><li>Because the error comes from the model’s shape, it appears no matter which training sample you use. The model makes the same kind of mistake every time.</li><li>Adding more data does not fix bias, because a straight line stays straight. A more flexible model or better features can fix it.</li><li>Bias is about the average prediction, while variance is about how much individual predictions spread around that average.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 560 190" style="max-width:560px" role="img" aria-label="Bias and variance at one fixed input"><title>Bias and variance at one fixed input</title><g data-panel="High bias, low variance"><text x="70" y="20" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">High bias</text><text x="70" y="35" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">low variance</text>
+      <circle cx="70" cy="100" r="48" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="70" cy="100" r="32" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="70" cy="100" r="16" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="70" cy="100" r="3.5" fill="#007a70"/>
+      <circle cx="101" cy="76" r="4" fill="#245ec0"/><circle cx="107" cy="73" r="4" fill="#245ec0"/><circle cx="103" cy="82" r="4" fill="#245ec0"/><circle cx="98" cy="71" r="4" fill="#245ec0"/><circle cx="109" cy="80" r="4" fill="#245ec0"/><circle cx="104" cy="68" r="4" fill="#245ec0"/>
+      <circle cx="103.66666666666666" cy="75" r="9" fill="none" stroke="#a34d17" stroke-width="2.2"/></g><g data-panel="Low bias, high variance"><text x="210" y="20" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">Low bias</text><text x="210" y="35" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">high variance</text>
+      <circle cx="210" cy="100" r="48" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="210" cy="100" r="32" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="210" cy="100" r="16" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="210" cy="100" r="3.5" fill="#007a70"/>
+      <circle cx="173" cy="78" r="4" fill="#245ec0"/><circle cx="247" cy="122" r="4" fill="#245ec0"/><circle cx="189" cy="138" r="4" fill="#245ec0"/><circle cx="231" cy="62" r="4" fill="#245ec0"/><circle cx="169" cy="104" r="4" fill="#245ec0"/><circle cx="251" cy="96" r="4" fill="#245ec0"/>
+      <circle cx="210" cy="100" r="9" fill="none" stroke="#a34d17" stroke-width="2.2"/></g><g data-panel="Low bias, low variance"><text x="350" y="20" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">Low bias</text><text x="350" y="35" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">low variance</text>
+      <circle cx="350" cy="100" r="48" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="350" cy="100" r="32" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="350" cy="100" r="16" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="350" cy="100" r="3.5" fill="#007a70"/>
+      <circle cx="344" cy="98" r="4" fill="#245ec0"/><circle cx="356" cy="102" r="4" fill="#245ec0"/><circle cx="348" cy="107" r="4" fill="#245ec0"/><circle cx="352" cy="93" r="4" fill="#245ec0"/><circle cx="343" cy="103" r="4" fill="#245ec0"/><circle cx="357" cy="97" r="4" fill="#245ec0"/>
+      <circle cx="350" cy="100" r="9" fill="none" stroke="#a34d17" stroke-width="2.2"/></g><g data-panel="High bias, high variance"><text x="490" y="20" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">High bias</text><text x="490" y="35" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="700">high variance</text>
+      <circle cx="490" cy="100" r="48" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="490" cy="100" r="32" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="490" cy="100" r="16" fill="none" stroke="#bccbd5" stroke-width="1.4"/><circle cx="490" cy="100" r="3.5" fill="#007a70"/>
+      <circle cx="486" cy="60" r="4" fill="#245ec0"/><circle cx="542" cy="96" r="4" fill="#245ec0"/><circle cx="498" cy="112" r="4" fill="#245ec0"/><circle cx="530" cy="56" r="4" fill="#245ec0"/><circle cx="484" cy="86" r="4" fill="#245ec0"/><circle cx="544" cy="76" r="4" fill="#245ec0"/>
+      <circle cx="514" cy="81" r="9" fill="none" stroke="#a34d17" stroke-width="2.2"/></g><circle cx="20" cy="174" r="4" fill="#007a70"/><text x="30" y="178" font-size="11.5" fill="#172b3a">true value</text><circle cx="120" cy="174" r="4" fill="#245ec0"/><text x="130" y="178" font-size="11.5" fill="#172b3a">prediction from one retrained model</text><circle cx="370" cy="174" r="7" fill="none" stroke="#a34d17" stroke-width="2"/><text x="382" y="178" font-size="11.5" fill="#172b3a">average of the predictions</text></svg><figcaption>Bias is the distance from the orange ring (the average prediction) to the green centre. Variance is how widely the blue dots spread around that ring.</figcaption></figure>
+  
+  <div class="facet example"><b>Example</b><p>API latency stays flat at light load and then rises sharply near saturation. A model forced to use one straight line cannot bend, so it keeps underpredicting latency at heavy load. A model that always predicts 100 ms is even more biased, because it ignores load completely.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think low bias means every prediction is close to the truth. In fact, low bias only means the predictions are right on average; they can still scatter widely. Statistical bias is also different from the intercept b, which some libraries call a “bias term”.</p></div>
+</article><article class="concept" id="M1-variance-sensitivity-to-the-training-sample">
+  <h4>Variance (sensitivity to the training sample)</h4><p class="def">Variance measures how widely the predictions at one input spread around their own average when the same kind of model is retrained on different training samples from the same problem.</p>
+  <ul class="points"><li>A high-variance model changes a lot when a few training examples change. It takes accidental details of one sample too seriously.</li><li>Noise is variation that the inputs cannot explain, such as network glitches or measurement error. A very flexible model may learn this noise as if it were a real pattern.</li><li>Learning noise can improve the training score while making predictions on new cases worse.</li><li>More representative training data, simpler models, and regularization all help to reduce variance.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>You train the same flexible latency model on sample A and on sample B. At the same load, the first predicts 110 ms and the second predicts 310 ms. Each model fitted different outliers, so the predictions disagree.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think variance means the variation in the raw data. In fact, it is the spread between predictions of models fitted on different samples, measured around their own average rather than around the truth.</p></div>
+</article><article class="concept" id="M1-underfitting-overfitting-and-the-train-validation-gap">
+  <h4>Underfitting, overfitting, and the train–validation gap</h4><p class="def">Underfitting means the model performs poorly on both training and validation data. Overfitting means it performs well on training data but clearly worse on validation data. The gap is the difference between those two scores.</p>
+  <ul class="points"><li>Underfitting usually points to high bias: the model cannot express the pattern. Try better features or a more flexible model.</li><li>Overfitting usually points to high variance: the model memorized the training sample. Try a simpler model, more data, or regularization.</li><li>Regularization means adding a penalty that discourages unnecessarily complex fitted rules.</li><li>Bias and variance are diagnostic ideas. You cannot read their exact values from one pair of scores.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 440 210" style="max-width:440px" role="img" aria-label="Error as model complexity grows"><title>Error as model complexity grows</title><line x1="50" y1="178" x2="420" y2="178" stroke="#506273" stroke-width="1.4"/><path d="M420 178 L413.7 181.0 L413.7 175.0 Z" fill="#506273"/><line x1="50" y1="178" x2="50" y2="22" stroke="#506273" stroke-width="1.4"/><path d="M50 22 L53.0 28.3 L47.0 28.3 Z" fill="#506273"/><text x="235" y="200" font-size="11.5" fill="#506273" text-anchor="middle">Model complexity (flexibility)</text><text x="58" y="28" font-size="11.5" fill="#506273">Error</text><path d="M60 72 C150 145 260 162 410 168" fill="none" stroke="#245ec0" stroke-width="2.5"/><path d="M60 58 C110 112 175 128 225 130 S330 100 410 55" fill="none" stroke="#a34d17" stroke-width="2.5"/><line x1="225" y1="70" x2="225" y2="178" stroke="#506273" stroke-width="1.4" stroke-dasharray="5 3"/><text x="230" y="172" font-size="11" fill="#506273">best balance</text><text x="120" y="44" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">Underfitting</text><text x="120" y="58" font-size="11" fill="#506273" text-anchor="middle">both errors high</text><text x="330" y="44" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">Overfitting</text><text x="330" y="58" font-size="11" fill="#506273" text-anchor="middle">the gap grows</text><text x="300" y="156" font-size="11.5" fill="#245ec0">training error</text><text x="318" y="86" font-size="11.5" fill="#a34d17" text-anchor="end">validation error</text><line x1="398" y1="64" x2="398" y2="162" stroke="#6a3fa0" stroke-width="1.4" stroke-dasharray="5 3"/><text x="402" y="118" font-size="11" fill="#6a3fa0">gap</text></svg><figcaption>Training error keeps falling, but validation error falls and then rises. The best model is near the bottom of the validation curve.</figcaption></figure>
+  <div class="facet math"><b>Numbers</b><ol><li>Suppose a model scores 98% accuracy on the training data and 72% on the validation data.</li><li>The train–validation gap is 98 − 72 = 26 percentage points, which usually signals overfitting.</li><li>Another model has a training error of 40 ms and a validation error of 43 ms, so its gap is small but both errors are high, which signals underfitting.</li><li>A third model with errors of 12 ms and 15 ms may be the most useful, even though an overfitted model fits training data better.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat a large gap as proof of overfitting. In fact, different data in the two splits, noisy labels, or leakage can also cause it. A small gap is not automatically good either, because 55% training and 54% validation accuracy means the model is weak everywhere.</p></div>
+</article></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Four bias/variance combinations at one input"><table><caption>Four bias/variance combinations at one input</caption>
+  <thead><tr><th scope="col">Case</th><th scope="col">Predictions across retrained models</th><th scope="col">Meaning</th></tr></thead>
+  <tbody><tr><th scope="row">High bias, low variance</th><td>A tight cluster away from the truth</td><td>The same mistake every time, because the model is too rigid</td></tr><tr><th scope="row">Low bias, high variance</th><td>A wide scatter whose average is on the truth</td><td>Right on average but unstable, because the model is too flexible</td></tr><tr><th scope="row">Low bias, low variance</th><td>A tight cluster on the truth</td><td>The goal</td></tr><tr><th scope="row">High bias, high variance</th><td>A wide scatter whose average is off the truth</td><td>Both systematically wrong and unstable</td></tr></tbody></table></div></section><section class="topic" id="M1-s2"><h3>SVM: decision score, margin, slack, and C</h3>
+      <div class="concepts"><article class="concept" id="M1-linear-decision-score-f-x-w-x-b-hyperplane">
+  <h4>Linear decision score f(x) = w·x + b (hyperplane)</h4><p class="def">A linear classifier computes a score f(x) = w·x + b for each case. A positive score predicts class +1, a negative score predicts class −1, and the set of points where f(x) = 0 is the decision boundary, called a hyperplane.</p>
+  <ul class="points"><li>x holds the features of one case. w holds one learned weight per feature, and the dot product multiplies matching entries and adds them.</li><li>A positive weight raises the score as its feature grows, and a negative weight lowers it, holding the other features fixed.</li><li>b is the intercept. It is added once, it shifts the boundary, and it is not the same thing as statistical bias.</li><li>A hyperplane is a line when there are two features and a flat plane when there are three. The vector w points perpendicular to it.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Take weights w = [4, −1], intercept b = −2, and a case x = [2, 3].</li><li>The score is f(x) = 4×2 + (−1)×3 − 2 = 8 − 3 − 2 = 3, which is positive, so the model predicts class +1.</li><li>For x = [2, 6] the score is 8 − 6 − 2 = 0, so that case lies exactly on the boundary.</li><li>For x = [2, 7] the score is 8 − 7 − 2 = −1, so the model predicts class −1.</li><li>Setting the score to zero gives the boundary 4x₁ − x₂ − 2 = 0, which is the line x₂ = 4x₁ − 2.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to read the score as a probability. In fact, a score of 3 does not mean 3% or 30%; only its sign picks the class. Also, a large weight does not prove a feature is important, because the feature’s measurement units affect the weight.</p></div>
+</article><article class="concept" id="M1-feature-standardization-z-score">
+  <h4>Feature standardization (z-score)</h4><p class="def">Standardization rescales each feature by subtracting its training mean and dividing by its training standard deviation, which is a measure of spread.</p>
+  <ul class="points"><li>Features measured in large units, such as milliseconds, can dominate features measured in small units, such as megabytes.</li><li>Distance-based and margin-based methods like SVMs are especially sensitive to these unit differences.</li><li>After standardization, a value says how many typical spreads it lies above or below the average.</li><li>The mean and standard deviation must be computed from training data and then reused unchanged for validation, test, and production data.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The formula is z = (x − μ)/σ, where μ is the training mean and σ is the training standard deviation.</li><li>If training latency has μ = 100 ms and σ = 20 ms, then a latency of 120 ms becomes (120 − 100)/20 = 1.</li><li>This means 120 ms is one typical spread above the average.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to compute the mean and spread on the full dataset. In fact, this is leakage even though no labels are used, because the validation rows influenced the preprocessing.</p></div>
+</article><article class="concept" id="M1-maximum-margin-and-canonical-scaling">
+  <h4>Maximum margin and canonical scaling</h4><p class="def">The margin is the empty band between two parallel boundaries pushed against the closest cases of each class. An SVM chooses the separating boundary that makes this band as wide as possible.</p>
+  <ul class="points"><li>Many different lines can separate the same two groups. The widest buffer is preferred because it leaves the most room for new cases.</li><li>Multiplying w and b by the same positive number does not move the boundary. It only changes the size of the scores.</li><li>Canonical scaling is a convention that removes this freedom. It fixes the scores of the closest correctly classified points at +1 and −1.</li><li>Under that convention, a shorter weight vector means a wider margin, so the SVM minimizes ||w||².</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 440 256" style="max-width:440px" role="img" aria-label="SVM margin, support vectors and a margin violation"><title>SVM margin, support vectors and a margin violation</title><rect x="170" y="30" width="100" height="168" fill="#e2f1ee"/><line x1="170" y1="30" x2="170" y2="198" stroke="#007a70" stroke-width="1.4" stroke-dasharray="5 3"/><line x1="220" y1="30" x2="220" y2="198" stroke="#172b3a" stroke-width="2"/><line x1="270" y1="30" x2="270" y2="198" stroke="#007a70" stroke-width="1.4" stroke-dasharray="5 3"/><text x="170" y="22" font-size="11" fill="#172b3a" text-anchor="middle">f = −1</text><text x="220" y="22" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="700">f = 0</text><text x="270" y="22" font-size="11" fill="#172b3a" text-anchor="middle">f = +1</text><circle cx="80" cy="60" r="7" fill="#245ec0"/><circle cx="115" cy="135" r="7" fill="#245ec0"/><circle cx="95" cy="182" r="7" fill="#245ec0"/><circle cx="130" cy="85" r="7" fill="#245ec0"/><circle cx="170" cy="100" r="7" fill="#245ec0"/><path d="M333 56 L340 43 L347 56 Z" fill="#a34d17"/><path d="M383 98 L390 85 L397 98 Z" fill="#a34d17"/><path d="M371 174 L378 161 L385 174 Z" fill="#a34d17"/><path d="M321 198 L328 185 L335 198 Z" fill="#a34d17"/><path d="M263 156 L270 143 L277 156 Z" fill="#a34d17"/><path d="M238 184 L245 171 L252 184 Z" fill="#a34d17"/><circle cx="170" cy="100" r="13" fill="none" stroke="#172b3a" stroke-width="1.4"/><circle cx="270" cy="150" r="13" fill="none" stroke="#172b3a" stroke-width="1.4"/><text x="290" y="120" font-size="11" fill="#172b3a">inside the margin:</text><text x="290" y="134" font-size="11" fill="#172b3a">right side, 0 &lt; ξ &lt; 1</text><line x1="298" y1="140" x2="253" y2="171" stroke="#506273" stroke-width="1.4"/><path d="M253 171 L256.5 164.9 L259.9 169.9 Z" fill="#506273"/><line x1="170" y1="210" x2="270" y2="210" stroke="#506273" stroke-width="1.4"/><line x1="170" y1="205" x2="170" y2="215" stroke="#506273" stroke-width="1.4"/><line x1="270" y1="205" x2="270" y2="215" stroke="#506273" stroke-width="1.4"/><text x="220" y="226" font-size="11.5" fill="#172b3a" text-anchor="middle">margin width = 2 / ||w||</text><circle cx="18" cy="244" r="6" fill="#245ec0"/><text x="30" y="248" font-size="11" fill="#172b3a">class −1</text><path d="M93 250 L100 237 L107 250 Z" fill="#a34d17"/><text x="112" y="248" font-size="11" fill="#172b3a">class +1</text><circle cx="184" cy="244" r="9" fill="none" stroke="#172b3a" stroke-width="1.4"/><text x="198" y="248" font-size="11" fill="#172b3a">support vector (on the margin)</text></svg><figcaption>The SVM picks the boundary with the widest empty band. Circled points touch the band and fix its position.</figcaption></figure>
+  <div class="facet math"><b>Numbers</b><ol><li>Under canonical scaling the full margin width is 2/||w||, where ||w|| is the length of the weight vector.</li><li>For w = [3, 4], the length is √(9 + 16) = 5.</li><li>The margin width is therefore 2/5 = 0.4 units in feature space.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to apply 2/||w|| to any weights. In fact, the formula only holds when the margin boundaries are placed at scores of exactly +1 and −1.</p></div>
+</article><article class="concept" id="M1-support-vectors">
+  <h4>Support vectors</h4><p class="def">Support vectors are the training observations that constrain the fitted SVM boundary. They lie on the margin boundaries, and in a soft-margin SVM they also include points inside the margin or on the wrong side.</p>
+  <ul class="points"><li>Only the support vectors hold the boundary in place. Points far behind the margin could move a little without changing the solution.</li><li>In a separable hard-margin problem, the support vectors sit exactly on the two margin boundaries.</li><li>In a soft-margin problem, margin violators also become support vectors.</li><li>A kernel SVM may keep more support vectors as the training set grows, which makes prediction slower.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to confuse support vectors with the SVM algorithm, the margin width, or the fitted model. In fact, support vectors are specific data points from the training set.</p></div>
+</article><article class="concept" id="M1-soft-margin-slack-and-penalty-c">
+  <h4>Soft margin, slack ξ, and penalty C</h4><p class="def">A soft-margin SVM allows some training points to sit inside the margin or even on the wrong side. A slack value ξ (xi) measures how much each point violates the margin, and the penalty C sets how expensive violations are.</p>
+  <ul class="points"><li>Real classes often overlap, so a hard margin that demands perfect separation may be impossible to fit.</li><li>In the common library formulation, a large penalty C makes violations expensive. The model then avoids them at the cost of a narrower margin and a higher risk of overfitting.</li><li>A small penalty C makes violations cheap. The model accepts more of them in exchange for a wider, smoother margin.</li><li>The best C is chosen on validation data, not on the training score.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The SVM minimizes ½||w||² + C·Σξᵢ, subject to yᵢ·f(xᵢ) ≥ 1 − ξᵢ, where yᵢ is the true class (+1 or −1) of point i.</li><li>The smallest slack that satisfies this is ξᵢ = max(0, 1 − yᵢ·f(xᵢ)).</li><li>A positive-class point with score 0.4 is on the correct side but inside the margin, so its slack is 1 − 0.4 = 0.6.</li><li>A positive-class point with score −0.2 is on the wrong side, so its slack is 1 − (−0.2) = 1.2.</li><li>In summary, slack 0 means outside the margin, between 0 and 1 means inside but correct, 1 means on the boundary, and above 1 means misclassified.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think that any point inside the margin is misclassified. In fact, a point with slack between 0 and 1 is still on the correct side; only slack above 1 means a wrong prediction.</p></div>
+</article><article class="concept" id="M1-c-as-a-total-slack-budget-textbook-convention">
+  <h4>C as a total slack budget (textbook convention)</h4><p class="def">Some textbooks, such as An Introduction to Statistical Learning, define C as the total amount of slack the model is ALLOWED, a budget written Σξᵢ ≤ C. Under this definition, raising C permits more violations, the opposite direction from the library penalty C.</p>
+  <ul class="points"><li>With penalty C, you ask how much each violation should cost. A higher value means less tolerance.</li><li>With allowance C, you ask how much total violation you will permit. A higher value means more tolerance and more regularization.</li><li>The allowance version minimizes ½||w||² with the margin constraints and a fixed total slack budget. The budget is a constraint, not a multiplier in the objective.</li><li>Always read how the question defines C before deciding whether it should go up or down.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>An RBF (Radial Basis Function) kernel SVM is overfitting. Under the budget definition, the fix is to lower gamma and raise C. In scikit-learn, where C is a penalty, the same intention means lowering gamma and lowering C.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to apply the library meaning of C to a question that defines C as a budget. In fact, the two definitions move in opposite directions, so always check the definition first.</p></div>
+</article><article class="concept" id="M1-class-specific-costs-cost-sensitive-boundary">
+  <h4>Class-specific costs (cost-sensitive boundary)</h4><p class="def">A cost-sensitive classifier gives different classes different penalties for violations. This shifts the boundary to protect the class whose errors matter more.</p>
+  <ul class="points"><li>A single global C treats every violation the same, whatever its class.</li><li>Separate costs per class let you make mistakes on one class more expensive than mistakes on the other.</li><li>The boundary then moves away from the protected class, giving that class more room.</li><li>The actual shift depends on the class costs and on where the points lie, not on a global error count alone.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>Suppose mistakes on class A are expensive, so class A gets a higher violation penalty than class B. The fitted boundary then moves toward class B, which gives class A more room and fewer errors.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to decide the direction from a global error count alone. In fact, the shift depends on the class-specific costs and on where the points lie.</p></div>
+</article></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Penalty C (libraries) vs budget C (textbooks)"><table><caption>Penalty C (libraries) vs budget C (textbooks)</caption>
+  <thead><tr><th scope="col">Question</th><th scope="col">Penalty C</th><th scope="col">Budget C</th></tr></thead>
+  <tbody><tr><th scope="row">What it means</th><td>Cost per unit of violation</td><td>Total violation permitted</td></tr><tr><th scope="row">Effect of increasing it</th><td>Fewer violations and a narrower margin</td><td>More violations and a wider margin</td></tr><tr><th scope="row">To reduce overfitting</th><td>Decrease C</td><td>Increase C</td></tr></tbody></table></div></section><section class="topic" id="M1-s3"><h3>Kernels: nonlinear boundaries</h3>
+      <div class="concepts"><article class="concept" id="M1-feature-map-making-classes-linearly-separable">
+  <h4>Feature map φ (making classes linearly separable)</h4><p class="def">A feature map φ (phi) transforms each input into a new set of features. In the new space, a straight boundary can sometimes separate classes that no straight line could separate before.</p>
+  <ul class="points"><li>Some class patterns are curved, so no straight line in the original inputs can split them.</li><li>Adding a well-chosen new feature can turn a curved boundary in the original space into a straight one in the new space.</li><li>Building many new features by hand quickly becomes expensive, which motivates the kernel trick.</li><li>The symbol φ here names a transformation. It has nothing to do with probability.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 460 200" style="max-width:460px" role="img" aria-label="A feature map makes a ring separable"><title>A feature map makes a ring separable</title><text x="100" y="16" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">Original features x₁, x₂</text><rect x="15" y="26" width="170" height="148" rx="5" fill="none" stroke="#a7bbc9" stroke-width="1.4"/><circle cx="100.0" cy="100.0" r="5" fill="#245ec0"/><circle cx="118.0" cy="100.0" r="5" fill="#245ec0"/><circle cx="109.0" cy="115.6" r="5" fill="#245ec0"/><circle cx="91.0" cy="115.6" r="5" fill="#245ec0"/><circle cx="82.0" cy="100.0" r="5" fill="#245ec0"/><circle cx="91.0" cy="84.4" r="5" fill="#245ec0"/><circle cx="109.0" cy="84.4" r="5" fill="#245ec0"/><path d="M148 106 L155 93 L162 106 Z" fill="#a34d17"/><path d="M137 138 L144 125 L151 138 Z" fill="#a34d17"/><path d="M110 158 L117 145 L124 158 Z" fill="#a34d17"/><path d="M76 158 L83 145 L90 158 Z" fill="#a34d17"/><path d="M49 138 L56 125 L63 138 Z" fill="#a34d17"/><path d="M38 106 L45 93 L52 106 Z" fill="#a34d17"/><path d="M49 74 L56 61 L63 74 Z" fill="#a34d17"/><path d="M76 54 L83 41 L90 54 Z" fill="#a34d17"/><path d="M110 54 L117 41 L124 54 Z" fill="#a34d17"/><path d="M137 74 L144 61 L151 74 Z" fill="#a34d17"/><text x="100" y="192" font-size="11" fill="#506273" text-anchor="middle">No straight line separates them.</text><line x1="198" y1="100" x2="252" y2="100" stroke="#506273" stroke-width="1.4"/><path d="M252 100 L245.7 103.0 L245.7 97.0 Z" fill="#506273"/><text x="225" y="90" font-size="14" fill="#172b3a" text-anchor="middle" font-weight="700">φ</text><text x="358" y="16" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">New feature r² = x₁² + x₂²</text><line x1="265" y1="120" x2="452" y2="120" stroke="#506273" stroke-width="1.4"/><circle cx="270" cy="127" r="5" fill="#245ec0"/><circle cx="289.3" cy="113" r="5" fill="#245ec0"/><circle cx="293.3" cy="127" r="5" fill="#245ec0"/><circle cx="297.3" cy="113" r="5" fill="#245ec0"/><path d="M399.84722222222223 134 L406.84722222222223 121 L413.84722222222223 134 Z" fill="#a34d17"/><path d="M404.84722222222223 118 L411.84722222222223 105 L418.84722222222223 118 Z" fill="#a34d17"/><path d="M409.84722222222223 134 L416.84722222222223 121 L423.84722222222223 134 Z" fill="#a34d17"/><path d="M414.84722222222223 118 L421.84722222222223 105 L428.84722222222223 118 Z" fill="#a34d17"/><line x1="345" y1="70" x2="345" y2="160" stroke="#172b3a" stroke-width="1.4" stroke-dasharray="5 3"/><text x="345" y="62" font-size="11" fill="#172b3a" text-anchor="middle">threshold</text><text x="270" y="152" font-size="10.5" fill="#506273">small</text><text x="452" y="152" font-size="10.5" fill="#506273" text-anchor="end">large</text><text x="358" y="192" font-size="11" fill="#506273" text-anchor="middle">One threshold now separates them.</text></svg><figcaption>In the original space a ring surrounds the inner class. The new feature r² puts the classes on opposite sides of one threshold.</figcaption></figure>
+  
+  <div class="facet example"><b>Example</b><p>Normal cases sit inside a small circle and anomalies form a ring around them. No straight line on the original features [x₁, x₂] separates the centre from the ring. Adding the feature x₁² + x₂², the squared distance from the centre, lets a single threshold separate small-radius cases from large-radius cases.</p></div>
+  
+</article><article class="concept" id="M1-kernel-trick-and-polynomial-kernel">
+  <h4>Kernel trick and polynomial kernel</h4><p class="def">A kernel K(x, z) computes the dot product φ(x)·φ(z) of two transformed inputs directly, without ever building the transformed feature vectors. A polynomial kernel does this for powers and products of the original features.</p>
+  <ul class="points"><li>An SVM only needs dot products between pairs of cases. A kernel supplies those dot products in the transformed space cheaply.</li><li>This lets a linear SVM draw nonlinear boundaries in the original inputs.</li><li>The general polynomial kernel is (γ·x·z + r)^d. The degree d, scale γ (gamma), and offset r are hyperparameters, not extra data.</li><li>The cross-product terms in the transformation explain how feature interactions enter the model.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The homogeneous degree-two kernel is K(x, z) = (x·z)², which uses γ = 1, r = 0, and d = 2.</li><li>For x = [1, 2] and z = [3, 1], the dot product is 1×3 + 2×1 = 5, so the kernel value is 5² = 25.</li><li>An equivalent explicit map is φ(v) = [v₁², √2·v₁v₂, v₂²], which gives φ(x) = [1, 2√2, 4] and φ(z) = [9, 3√2, 1].</li><li>Their dot product is 9 + 12 + 4 = 25, exactly the kernel value, so the kernel saved building the vectors.</li></ol></div>
+  
+  
+</article><article class="concept" id="M1-linear-polynomial-and-rbf-kernels">
+  <h4>Linear, polynomial, and RBF kernels</h4><p class="def">A linear kernel is the ordinary dot product. A polynomial kernel adds powers and interactions of features. A Radial Basis Function (RBF) kernel gives high similarity to nearby points and low similarity to distant ones.</p>
+  <ul class="points"><li>The linear kernel produces a straight boundary. It suits large, sparse inputs such as word counts in text.</li><li>The polynomial kernel captures combinations of features, such as the product of two inputs.</li><li>The RBF kernel gives each training point a local zone of influence. This allows curved and intricate boundaries.</li><li>Choose among kernels with validation data, together with C and the kernel’s own settings.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to assume kernel names have a fixed complexity ranking. In fact, complexity depends on each kernel’s settings. When a polynomial SVM shows a large train–test gap, trying a simpler linear boundary is a sensible next step, but you must still validate it.</p></div>
+</article><article class="concept" id="M1-rbf-gamma-kernel-locality">
+  <h4>RBF gamma (kernel locality)</h4><p class="def">Gamma (γ) controls how quickly RBF similarity drops as two points get farther apart. It sets the size of each training point’s zone of influence.</p>
+  <ul class="points"><li>With a small gamma, even fairly distant points influence each other, so the boundary is smooth.</li><li>With a large gamma, influence is very local, so the boundary can wrap tightly around individual points and fit noise.</li><li>Lowering gamma is therefore one way to regularize an overfitted RBF SVM.</li><li>Gamma and C do different jobs. Gamma controls locality and flexibility, while C controls the cost or allowance for margin violations.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The RBF kernel is K(x, z) = exp(−γ·||x − z||²), where ||x − z||² is the squared distance between the two points.</li><li>At a squared distance of 4 with γ = 0.1, the similarity is exp(−0.4), which is about 0.67.</li><li>At the same distance with γ = 1, the similarity is exp(−4), which is about 0.018.</li><li>The points did not move; only the meaning of “close enough to matter” changed.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think gamma sets the number of errors or that C sets the amount of nonlinearity. In fact, gamma changes the kernel’s similarity scale, and neither setting guarantees a particular accuracy.</p></div>
+</article><article class="concept" id="M1-svm-implementation-workflow">
+  <h4>SVM implementation workflow</h4><p class="def">A practical SVM workflow turns inputs into numeric features, fits preprocessing on training data, compares linear and kernel candidates with cross-validation, tests the chosen pipeline once, and deploys the preprocessing together with the model.</p>
+  <ul class="points"><li>Emails become numeric word features, and images become numeric pixel or shape features.</li><li>Search over C and the kernel settings using cross-validation, which is covered in M2.</li><li>Evaluate the final chosen pipeline only once, on held-out test data that was never used for tuning.</li><li>Save the fitted preprocessing and the model as one unit, so production requests get exactly the same representation.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A production email filter must reuse the vocabulary built during training. If the server built a new vocabulary from incoming emails, column 17 might now mean a different word, and every learned weight would point at the wrong feature.</p></div>
+  
+</article></div>
+      </section><section class="topic" id="M1-s4"><h3>Naive Bayes: probability-based classification</h3>
+      <div class="concepts"><article class="concept" id="M1-bayes-theorem-prior-likelihood-posterior">
+  <h4>Bayes’ theorem: prior, likelihood, posterior</h4><p class="def">Bayes’ theorem updates a starting class probability, the prior, using how likely the observed evidence is under that class, the likelihood. The result is the updated class probability, the posterior.</p>
+  <ul class="points"><li>The prior is how common the class is before you look at the evidence.</li><li>The likelihood asks how common the evidence would be if the class were true. A word often found in spam is evidence for spam.</li><li>The posterior combines both, so a strong clue can still give a modest posterior if the class is rare.</li><li>The denominator only makes the probabilities add up to one. To pick the most likely class you can compare the numerators, because the denominator is the same for every class.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The formula is P(class | features) = P(features | class) × P(class) / P(features).</li><li>Out of 1,000 emails, 200 are spam and 800 are legitimate; 60% of spam (120 emails) and 10% of legitimate mail (80 emails) contain “offer”.</li><li>Among the 200 emails containing “offer”, 120 are spam, so P(spam | offer) = 120/200 = 0.6.</li><li>The evidence raised the spam probability from the prior of 0.2 to a posterior of 0.6.</li></ol></div>
+  
+  
+</article><article class="concept" id="M1-naive-conditional-independence-assumption">
+  <h4>Naive conditional-independence assumption</h4><p class="def">Naive Bayes assumes that, once the class is known, the features are independent of each other. This lets it compute a class’s likelihood by multiplying one probability per feature.</p>
+  <ul class="points"><li>Estimating the probability of every possible combination of words would need impossibly many examples.</li><li>Multiplying separate per-feature probabilities is cheap and needs far less data.</li><li>The assumption is usually false, because related words do appear together. Even so, the classifier often still picks the right class.</li><li>Because correlated words are counted as separate evidence, the predicted probabilities can be badly calibrated even when the chosen class is correct.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The class score is P(class) × P(feature₁ | class) × P(feature₂ | class) × … for all features.</li><li>If P(offer | spam) = 0.6 and P(prize | spam) = 0.3, the joint likelihood is 0.6 × 0.3 = 0.18.</li><li>Multiplying by the prior P(spam) = 0.2 gives a spam score of 0.036, which is then compared with the other class’s score.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think Naive Bayes assumes words are independent in ordinary language. In fact, it assumes independence only after the class is known, which is called conditional independence.</p></div>
+</article><article class="concept" id="M1-multinomial-bernoulli-and-gaussian-naive-bayes-nb">
+  <h4>Multinomial, Bernoulli, and Gaussian Naive Bayes (NB)</h4><p class="def">The three Naive Bayes (NB) variants differ in the type of feature they model. Multinomial NB models counts, Bernoulli NB models binary presence or absence, and Gaussian NB models continuous measurements with a bell-shaped curve per class.</p>
+  <ul class="points"><li>Multinomial NB suits word counts, such as how many times each word appears in an email.</li><li>Bernoulli NB suits yes/no features. It also uses the absence of a word as evidence.</li><li>Gaussian NB describes each continuous feature in each class by a mean (centre) and a variance (spread). Check that this shape is reasonable for skewed data.</li><li>The variant is chosen by the meaning of the features, not by the number of classes.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>The email word-count vector [3, 0, 2] counts occurrences, so it suits multinomial NB. The vector [1, 0, 1] only records whether each word appears, so it suits Bernoulli NB. Measurements such as [temperature, pressure] are continuous, so they suit Gaussian NB.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to match count features with Bernoulli NB or continuous features with multinomial NB. In fact, counts go with multinomial, binary indicators with Bernoulli, and continuous values with Gaussian.</p></div>
+</article><article class="concept" id="M1-additive-add-one-smoothing">
+  <h4>Additive (add-one) smoothing</h4><p class="def">Additive smoothing adds a small count to every feature’s tally before computing probabilities. This stops a word that never appeared in a class’s training data from getting a probability of exactly zero.</p>
+  <ul class="points"><li>A raw frequency estimate gives zero probability to any word never seen with a class.</li><li>Because Naive Bayes multiplies probabilities, a single zero wipes out the whole class score, whatever the other evidence says.</li><li>Adding a small count to every word gives unseen words a small, non-zero probability.</li><li>Smoothing changes the probability estimates themselves, unlike the log trick, which only changes how they are computed.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The smoothed estimate is (count + a)/(total + a×V), where a is the added count and V is the vocabulary size.</li><li>Suppose a word appears 0 times among 100 word occurrences in a class, the vocabulary has 10 words, and a = 1.</li><li>The smoothed probability is (0 + 1)/(100 + 10) = 1/110, which is about 0.009 instead of zero.</li></ol></div>
+  
+  
+</article><article class="concept" id="M1-log-space-scoring-preventing-underflow">
+  <h4>Log-space scoring (preventing underflow)</h4><p class="def">Naive Bayes implementations add log-probabilities instead of multiplying probabilities. This avoids numerical underflow, where the product of many small numbers is rounded to zero by the computer.</p>
+  <ul class="points"><li>Multiplying hundreds of small probabilities produces a number too small for the computer to store, so it becomes zero.</li><li>Logarithms turn multiplication into addition, so the score becomes a sum of finite negative numbers.</li><li>The logarithm always increases with its input, so the class with the highest probability also has the highest log score.</li><li>The class score in log space is log P(class) + Σ log P(featureⱼ | class).</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Multiplying 0.01 by itself 200 times gives 10⁻⁴⁰⁰, which an ordinary computer number rounds to zero.</li><li>Adding logs instead gives 200 × log₁₀(0.01) = 200 × (−2) = −400.</li><li>The value −400 is a finite number that can be compared safely with other classes’ scores.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think logs approximate the probabilities, merely shrink them, or remove the evidence term. In fact, logs change only the representation and keep the ranking of classes exactly the same.</p></div>
+</article><article class="concept" id="M1-parametric-vs-nonparametric-models">
+  <h4>Parametric vs nonparametric models</h4><p class="def">A parametric model has a fixed form and a fixed number of parameters once the features and classes are chosen. A nonparametric model’s effective complexity can grow as more training data arrives.</p>
+  <ul class="points"><li>Gaussian NB is parametric. It stores one mean and one variance for each feature in each class, however much data you have.</li><li>A kernel SVM behaves nonparametrically, because it can keep more support vectors as the dataset grows.</li><li>Parametric models are compact and fast but limited by their assumed shape.</li><li>Nonparametric models can adapt to complex patterns but may become slower and larger with more data.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think nonparametric means the model has no parameters. In fact, it has parameters; their number is simply not fixed in advance.</p></div>
+</article><article class="concept" id="M1-svm-vs-naive-bayes-choosing-a-classifier">
+  <h4>SVM vs Naive Bayes: choosing a classifier</h4><p class="def">Both are supervised classifiers that solve the same problem in different ways. An SVM asks which side of a learned boundary a case falls on, while Naive Bayes asks which class makes the observed features most likely.</p>
+  <ul class="points"><li>Naive Bayes is very fast to train and predict, works with little data, and is easy to update with new counts.</li><li>Naive Bayes is a strong baseline for high-dimensional text such as word counts.</li><li>An SVM learns the boundary directly, so it often handles correlated inputs better than Naive Bayes.</li><li>Compare both on the same features, the same validation split, and the same cost before choosing.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think they are two stages that run together. In fact, they are alternatives. Also, check calibration, meaning whether predicted probabilities match observed frequencies, before trusting Naive Bayes probabilities.</p></div>
+</article></div>
+      </section>
+    <div class="checks"><h3>Quick check</h3><details class="check"><summary>A linear SVM has w = [0, 2], b = −4, and canonical margin boundaries at scores −1 and +1. A positive-class point is x = [1, 2.25]. What are its score, predicted side, minimum slack, and the full margin width?</summary><p>The score is 0×1 + 2×2.25 − 4 = 0.5. It is positive, so the point is correctly classified. However, 0.5 is below the required margin score of 1, so the point sits inside the margin and needs slack max(0, 1 − 0.5) = 0.5. The weight length is ||w|| = 2, so the margin width is 2/2 = 1 unit. A correct class does not mean there is no margin violation.</p></details><details class="check"><summary>An RBF SVM overfits, and C is defined as the total slack budget. Which change regularizes it?</summary><p>Lower gamma, so each point’s influence is less local and the boundary is smoother, and raise C, so more slack is allowed. If C were the usual library penalty, you would lower C instead.</p></details><details class="check"><summary>Spam has prior 0.2, P(offer | spam) = 0.6 and P(prize | spam) = 0.3. Legitimate mail has prior 0.8, P(offer | legit) = 0.1 and P(prize | legit) = 0.05. Which class wins for an email containing both words?</summary><p>The spam score is 0.2 × 0.6 × 0.3 = 0.036. The legitimate score is 0.8 × 0.1 × 0.05 = 0.004. Spam wins. Normalizing gives a spam posterior of 0.036/(0.036 + 0.004) = 0.9.</p></details></div></section><section class="module" id="M2">
+    <header class="module-head"><p class="eyebrow">M2</p><h2>Model Selection and Explainability</h2><p class="gist">This module decides which model to trust and shows what it relies on. You compare candidates fairly with cross-validation, avoid leakage, use metrics that survive class imbalance, mine co-occurrence patterns with association rules, and explain fitted models without claiming causation.</p><ol class="flow" aria-label="Workflow"><li>Reserve an untouched test set</li><li>Fit transforms inside training folds</li><li>Compare candidates on validation folds</li><li>Refit chosen pipeline; test once</li><li>Explain the fitted model</li></ol></header>
+    <section class="topic" id="M2-s1"><h3>Fair comparison, cross-validation, and leakage</h3>
+      <div class="concepts"><article class="concept" id="M2-fair-model-comparison">
+  <h4>Fair model comparison</h4><p class="def">A fair comparison evaluates every candidate model on the same task, the same data split, and the same metric. It also includes operational needs such as response time and interpretability.</p>
+  <ul class="points"><li>If candidates use different data or metrics, a better score may only reflect an easier experiment.</li><li>Decide which mistakes are costly before choosing the metric, because the metric defines what “better” means.</li><li>Operational limits matter too. A slightly less accurate model can be the right choice if it is much faster or easier to audit.</li><li>Fix the product requirements first, and only then declare one model the winner.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A fraud model catches more fraud than its rival but also blocks many legitimate payments. For a shop that loses customers on every blocked payment, the model with fewer false alarms may be the better product, even with lower fraud recall.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to assume the model with the highest accuracy is automatically the best. In fact, the right choice depends on the error costs and on operational constraints.</p></div>
+</article><article class="concept" id="M2-holdout-and-k-fold-cross-validation-cv">
+  <h4>Holdout and k-fold cross-validation (CV)</h4><p class="def">Holdout validation uses one fixed training/validation split. k-fold cross-validation (CV) splits development data into k parts, trains on k−1 parts, validates on the remaining part, and rotates until every part has been held out once.</p>
+  <ul class="points"><li>A single holdout score depends heavily on which rows happened to land in the validation set.</li><li>k-fold CV averages k validation scores, which reduces that dependence. You should also look at how much the fold scores vary.</li><li>It needs k separate model fits, so it costs more computation than one holdout split.</li><li>Time-ordered data and grouped data, such as many rows per customer, need splits that respect time or keep each group together.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 440 190" style="max-width:440px" role="img" aria-label="Five-fold cross-validation"><title>Five-fold cross-validation</title><text x="108" y="16" font-size="10.5" fill="#506273" text-anchor="middle">part A</text><text x="164" y="16" font-size="10.5" fill="#506273" text-anchor="middle">part B</text><text x="220" y="16" font-size="10.5" fill="#506273" text-anchor="middle">part C</text><text x="276" y="16" font-size="10.5" fill="#506273" text-anchor="middle">part D</text><text x="332" y="16" font-size="10.5" fill="#506273" text-anchor="middle">part E</text><text x="10" y="39" font-size="11.5" fill="#172b3a" font-weight="600">Fit 1</text><rect x="80" y="24" width="54" height="22" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="107" y="39" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><rect x="136" y="24" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="163" y="39" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="192" y="24" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="219" y="39" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="248" y="24" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="275" y="39" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="304" y="24" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="331" y="39" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><text x="372" y="39" font-size="11" fill="#172b3a">score 1</text><text x="10" y="67" font-size="11.5" fill="#172b3a" font-weight="600">Fit 2</text><rect x="80" y="52" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="107" y="67" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="136" y="52" width="54" height="22" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="163" y="67" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><rect x="192" y="52" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="219" y="67" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="248" y="52" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="275" y="67" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="304" y="52" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="331" y="67" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><text x="372" y="67" font-size="11" fill="#172b3a">score 2</text><text x="10" y="95" font-size="11.5" fill="#172b3a" font-weight="600">Fit 3</text><rect x="80" y="80" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="107" y="95" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="136" y="80" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="163" y="95" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="192" y="80" width="54" height="22" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="219" y="95" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><rect x="248" y="80" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="275" y="95" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="304" y="80" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="331" y="95" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><text x="372" y="95" font-size="11" fill="#172b3a">score 3</text><text x="10" y="123" font-size="11.5" fill="#172b3a" font-weight="600">Fit 4</text><rect x="80" y="108" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="107" y="123" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="136" y="108" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="163" y="123" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="192" y="108" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="219" y="123" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="248" y="108" width="54" height="22" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="275" y="123" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><rect x="304" y="108" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="331" y="123" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><text x="372" y="123" font-size="11" fill="#172b3a">score 4</text><text x="10" y="151" font-size="11.5" fill="#172b3a" font-weight="600">Fit 5</text><rect x="80" y="136" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="107" y="151" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="136" y="136" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="163" y="151" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="192" y="136" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="219" y="151" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="248" y="136" width="54" height="22" rx="3" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="275" y="151" font-size="10.5" fill="#245ec0" text-anchor="middle">train</text><rect x="304" y="136" width="54" height="22" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="331" y="151" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><text x="372" y="151" font-size="11" fill="#172b3a">score 5</text><text x="220" y="180" font-size="11.5" fill="#172b3a" text-anchor="middle" font-weight="600">CV score = average of the five validation scores</text></svg><figcaption>Each fit holds out a different part for validation, so every example is validated exactly once.</figcaption></figure>
+  <div class="facet math"><b>Numbers</b><ol><li>With five folds named A to E, the first run trains on B to E and validates on A.</li><li>The second run trains on A, C, D, and E and validates on B, and so on until each fold has been held out once.</li><li>That makes 5 fits in total, and the CV score is the average of the 5 validation scores.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think k-fold uses only k−1 runs, or that it makes overfitting impossible. In fact, it uses k runs, and it only estimates performance; it can reveal overfitting but cannot prevent it.</p></div>
+</article><article class="concept" id="M2-grid-search-vs-random-search">
+  <h4>Grid search vs random search</h4><p class="def">Both are ways to search for good hyperparameters. Grid search tries every combination from a fixed list of values, while random search samples combinations at random from chosen ranges.</p>
+  <ul class="points"><li>Grid search is simple and exhaustive, but its cost multiplies with every extra setting.</li><li>Random search can explore wide ranges efficiently when only a few settings strongly affect performance.</li><li>Each candidate combination is scored with cross-validation, so the total number of fits can grow quickly.</li><li>The search must use validation folds only. The test set stays untouched until the end.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>A grid with three values of C and four values of gamma has 3 × 4 = 12 combinations.</li><li>With five-fold cross-validation, each combination needs five fits, so the search runs 12 × 5 = 60 fits.</li></ol></div>
+  
+  
+</article><article class="concept" id="M2-data-leakage-and-pipelines">
+  <h4>Data leakage and pipelines</h4><p class="def">Data leakage happens when information that would not be available at prediction time, or that belongs to held-out data, influences fitting or evaluation. A pipeline bundles preprocessing and the model so that leakage is avoided.</p>
+  <ul class="points"><li>Scaling, feature selection, and class balancing all learn something from data. If they see validation rows, those rows have leaked into training.</li><li>Inside each fold, fit every preprocessing step on that fold’s training part only, then apply it to the validation part.</li><li>After choosing the best pipeline, refit it on all development data, and then evaluate it once on the test set.</li><li>Leakage makes validation scores look better than the performance the model will really achieve in production.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A scaler learns a mean and a standard deviation. If you fit it on the full dataset before cross-validation, it has learned statistics from each validation fold. That is leakage, even though no labels were used.</p></div>
+  
+</article></div>
+      </section><section class="topic" id="M2-s2"><h3>Feature selection and model complexity</h3>
+      <div class="concepts"><article class="concept" id="M2-feature-selection-filter-wrapper-embedded">
+  <h4>Feature selection: filter, wrapper, embedded</h4><p class="def">Feature selection keeps a subset of the original input columns. Filter methods score features without fitting the final model, wrapper methods compare model performance on different subsets, and embedded methods select features while the model is being fitted.</p>
+  <ul class="points"><li>Filter methods are cheap. They use a simple statistic, such as correlation with the target, or remove columns that never change.</li><li>Wrapper methods are more expensive. They repeatedly fit the model with and without candidate columns and compare validation scores.</li><li>Embedded methods use the model itself, for example a penalty that pushes some feature weights to exactly zero.</li><li>Selection can reduce noise, cost, and the number of inputs to maintain in production.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A filter method removes an input that is constant for every example. A wrapper method compares validation scores with and without each candidate column. An embedded method fits a model whose sparsity penalty drives some weights to zero.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat feature selection and dimensionality reduction as the same thing. In fact, selection keeps original, interpretable columns, while dimensionality reduction builds new combined features. Both must be done inside the cross-validation folds.</p></div>
+</article><article class="concept" id="M2-model-complexity-capacity-indicators">
+  <h4>Model complexity (capacity) indicators</h4><p class="def">Capacity indicators are structural signs of how complex a model can become. Common ones are the number of input features, the depth of a decision tree, and the number of nodes in a tree.</p>
+  <ul class="points"><li>More capacity lets a model fit complex patterns, but it also lets it fit noise.</li><li>A capacity indicator signals a risk of overfitting. It does not prove that overfitting has happened.</li><li>Whether high capacity hurts depends on data size, feature relevance, and regularization.</li><li>A 90-feature model is not automatically worse than a 10-feature model; it must be validated.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat training error or feature-importance values as measures of simplicity. In fact, those are outcomes of fitting, while capacity indicators describe the model’s structure.</p></div>
+</article><article class="concept" id="M2-feature-count-and-bias-variance-10-vs-90-features">
+  <h4>Feature count and bias/variance (10 vs 90 features)</h4><p class="def">Compare a 10-feature regression with a 90-feature regression, and assume the larger model overfits. Under that assumption, the 90-feature model has higher variance and the 10-feature model has higher bias.</p>
+  <ul class="points"><li>The larger model has enough capacity to memorize the training sample.</li><li>A memorizing model reacts strongly to changes in the training data, which is high variance.</li><li>The smaller model is more restricted, so it may miss part of the pattern, which is higher bias.</li><li>So the larger model may memorize and has greater variance, while the smaller model has greater bias.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to pick “the larger model has greater bias”. In fact, extra capacity lowers bias. Remember also that in real data the feature count alone does not prove overfitting.</p></div>
+</article><article class="concept" id="M2-matching-polynomial-degree-degree-four-example">
+  <h4>Matching polynomial degree (degree-four example)</h4><p class="def">Suppose the data come from an ideal degree-four rule, and you compare a straight-line fit with a degree-four fit. The line has high bias and low variance, and the matched degree-four fit has low bias and low variance.</p>
+  <ul class="points"><li>A straight line cannot bend to follow a quartic curve, so it has high bias. It is stable across samples, so its variance is low.</li><li>A degree-four model has exactly the right shape, so it has low bias.</li><li>With enough clean, distinct observations, the matched model recovers the true rule instead of chasing noise, so its variance is low too.</li><li>This is an idealized setting, not a guarantee for real, noisy data.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to pick “degree-four fit: low bias, high variance”. In fact, in this ideal setting the matched fit has low bias and low variance. Outside it, noise or too few points can make even a perfect training fit unstable.</p></div>
+</article></div>
+      </section><section class="topic" id="M2-s3"><h3>Imbalanced classes and classification metrics</h3>
+      <div class="concepts"><article class="concept" id="M2-class-imbalance-and-misleading-accuracy">
+  <h4>Class imbalance and misleading accuracy</h4><p class="def">Class imbalance means one class appears far more often than another. In that case accuracy can look excellent while the model never detects the rare class.</p>
+  <ul class="points"><li>Accuracy counts all correct predictions, so it is dominated by the common class.</li><li>A model that always predicts the common class can reach very high accuracy and still be useless.</li><li>Use the confusion matrix and minority-class metrics, such as precision and recall, instead.</li><li>Choose the metric according to how costly false alarms are compared with missed cases.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Suppose only 1 request in every 100 times out.</li><li>A model that always predicts “no timeout” is right 99 times out of 100, which is 99% accuracy.</li><li>Yet it detects none of the timeouts, so it fails at the only task that matters.</li></ol></div>
+  
+  
+</article><article class="concept" id="M2-confusion-matrix-tp-fp-fn-tn">
+  <h4>Confusion matrix (TP, FP, FN, TN)</h4><p class="def">A confusion matrix counts four outcomes of a binary classifier. True positives (TP) are positives correctly flagged, false positives (FP) are false alarms, false negatives (FN) are missed positives, and true negatives (TN) are negatives correctly left alone.</p>
+  <ul class="points"><li>The word “true” or “false” says whether the prediction was right. The word “positive” or “negative” says what the model predicted.</li><li>Precision, recall, F1, and accuracy are all calculated from these four counts.</li><li>Looking at the four counts directly shows which kind of error the model makes most.</li><li>Accuracy uses all four counts, while precision and recall ignore true negatives.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 420 200" style="max-width:420px" role="img" aria-label="Confusion matrix"><title>Confusion matrix</title><text x="205" y="40" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="600">Actually positive</text><text x="315" y="40" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="600">Actually negative</text><text x="142" y="80" font-size="11" fill="#172b3a" text-anchor="end" font-weight="600">Predicted positive</text><text x="142" y="130" font-size="11" fill="#172b3a" text-anchor="end" font-weight="600">Predicted negative</text><rect x="150" y="50" width="110" height="50" rx="3" fill="#e6f3eb" stroke="#19613a" stroke-width="1.4"/><text x="205" y="72" font-size="14" fill="#19613a" text-anchor="middle" font-weight="700">TP</text><text x="205" y="89" font-size="10.5" fill="#506273" text-anchor="middle">correct alarm</text><rect x="260" y="50" width="110" height="50" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="315" y="72" font-size="14" fill="#a34d17" text-anchor="middle" font-weight="700">FP</text><text x="315" y="89" font-size="10.5" fill="#506273" text-anchor="middle">false alarm</text><rect x="150" y="100" width="110" height="50" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="205" y="122" font-size="14" fill="#a34d17" text-anchor="middle" font-weight="700">FN</text><text x="205" y="139" font-size="10.5" fill="#506273" text-anchor="middle">missed case</text><rect x="260" y="100" width="110" height="50" rx="3" fill="#e6f3eb" stroke="#19613a" stroke-width="1.4"/><text x="315" y="122" font-size="14" fill="#19613a" text-anchor="middle" font-weight="700">TN</text><text x="315" y="139" font-size="10.5" fill="#506273" text-anchor="middle">correct no-alarm</text><text x="210" y="176" font-size="11.5" fill="#172b3a" text-anchor="middle">Precision = TP / (TP + FP): uses the top row.</text><text x="210" y="194" font-size="11.5" fill="#172b3a" text-anchor="middle">Recall = TP / (TP + FN): uses the left column.</text></svg><figcaption>Green cells are correct predictions. Precision reads across the top row; recall reads down the left column.</figcaption></figure>
+  
+  <div class="facet example"><b>Example</b><p>A timeout detector sees 10 real timeouts. It flags 8 of them and misses 2. It also flags 4 normal requests by mistake. So TP = 8, FN = 2, and FP = 4.</p></div>
+  
+</article><article class="concept" id="M2-precision-recall-and-f1">
+  <h4>Precision, recall, and F1</h4><p class="def">Precision is the share of flagged cases that are truly positive. Recall is the share of truly positive cases that the model flags. F1 combines the two with a harmonic mean, so it is low whenever either one is low.</p>
+  <ul class="points"><li>Precision answers “how many of my alerts are genuine?”. It matters when false alarms are costly.</li><li>Recall answers “how many of the real cases did I catch?”. It matters when misses are costly.</li><li>F1 is a single number that penalizes an imbalance between precision and recall.</li><li>Precision and recall have different denominators: precision divides by everything flagged, while recall divides by everything truly positive.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Precision = TP/(TP + FP), recall = TP/(TP + FN), and F1 = 2TP/(2TP + FP + FN).</li><li>With TP = 8, FP = 4, and FN = 2, precision is 8/12, which is about 0.67.</li><li>Recall is 8/10 = 0.8, so the detector catches 80% of real timeouts.</li><li>F1 is 16/(16 + 4 + 2) = 16/22, which is about 0.727.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to swap the denominators of precision and recall. In fact, precision divides by predicted positives and recall divides by actual positives. Precision is undefined when the model flags nothing, so state your convention.</p></div>
+</article><article class="concept" id="M2-resampling-and-class-weights">
+  <h4>Resampling and class weights</h4><p class="def">Random undersampling removes some majority-class rows, and random oversampling repeats some minority-class rows. Class weighting keeps the rows unchanged but makes mistakes on the minority class more expensive during training.</p>
+  <ul class="points"><li>Resampling changes which training examples the model sees, but leaves the cost of each mistake unchanged.</li><li>Class weighting changes the cost of mistakes instead of the data.</li><li>Both aim to stop the model from ignoring the rare class. A larger model alone cannot fix that.</li><li>Judge any balancing method on validation data that keeps the real-world class ratio.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to rebalance the whole dataset, including validation and test data. In fact, balancing must be applied only to the training folds, so that evaluation reflects the real class mix.</p></div>
+</article><article class="concept" id="M2-smote-adasyn-and-smote-tomek">
+  <h4>SMOTE, ADASYN, and SMOTE-Tomek</h4><p class="def">SMOTE (Synthetic Minority Over-sampling Technique) creates new minority examples between neighbouring minority points. ADASYN (Adaptive Synthetic Sampling) creates more of them in hard-to-learn regions. SMOTE-Tomek adds removal of certain close pairs from opposite classes.</p>
+  <ul class="points"><li>Unlike plain oversampling, these methods create new synthetic points instead of exact copies.</li><li>SMOTE picks a minority point and a minority neighbour and places a new point somewhere on the line between them.</li><li>ADASYN focuses synthesis where the minority class is hardest to classify.</li><li>Synthetic points only help when interpolating between two examples makes sense for the data.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A synthetic request halfway between payload sizes of 10 KB and 20 KB has a payload of 15 KB, which is meaningful. A value halfway between two arbitrary user-ID numbers is not a real user.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to apply SMOTE to every kind of feature. In fact, interpolation can mislead with noisy data, categorical fields, or heavily overlapping classes.</p></div>
+</article></div>
+      </section><section class="topic" id="M2-s4"><h3>Association rules and Apriori</h3>
+      <div class="concepts"><article class="concept" id="M2-association-rule-a-b">
+  <h4>Association rule A ⇒ B</h4><p class="def">An association rule, written A followed by B, says that transactions containing itemset A often also contain itemset B. A is called the antecedent and B is called the consequent.</p>
+  <ul class="points"><li>Association-rule mining finds recurring combinations in transaction data, such as items bought together in one basket.</li><li>The rules are easy to read, which makes them useful for spotting patterns.</li><li>They describe overall co-occurrence, so they are not a replacement for personalized recommendation ranking.</li><li>Rules are judged with measures such as support, confidence, and lift.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to read the rule as “A causes B”. In fact, the rule only states that A and B tend to appear together.</p></div>
+</article><article class="concept" id="M2-support-confidence-lift-and-leverage">
+  <h4>Support, confidence, lift, and leverage</h4><p class="def">These measures judge an association rule from itemset A to itemset B. Support is the share of all baskets containing both A and B. Confidence is the share of A-baskets that also contain B. Lift compares confidence with B’s overall rate, and leverage compares observed co-occurrence with what independence would predict.</p>
+  <ul class="points"><li>Support says how frequent the whole pattern is. Very rare patterns may be noise.</li><li>Confidence says how reliable the rule is, but a very common B gives high confidence even when A adds nothing.</li><li>Lift fixes this by dividing by B’s baseline rate. A lift above 1 means A makes B more likely, and a lift of 1 means no association.</li><li>Leverage is the observed joint frequency minus the frequency expected if A and B were independent.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Suppose there are 100 baskets; 20 contain A, 40 contain B, and 10 contain both.</li><li>Support is 10/100 = 0.10, and confidence is 10/20 = 0.50.</li><li>Lift is 0.50/0.40 = 1.25, because 40% of all baskets contain B.</li><li>Leverage is 0.10 − (0.20 × 0.40) = 0.10 − 0.08 = 0.02.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to read a lift of 1.25 as “25 percentage points more likely”. In fact, it means B is 25% more likely among A-baskets relative to B’s baseline rate.</p></div>
+</article><article class="concept" id="M2-apriori-principle-and-algorithm">
+  <h4>Apriori principle and algorithm</h4><p class="def">The Apriori principle states that every subset of a frequent itemset must also be frequent. So if an itemset is infrequent, all larger itemsets that contain it are infrequent too and can be skipped.</p>
+  <ul class="points"><li>An itemset is frequent when its support is above a chosen minimum.</li><li>The algorithm counts single items first, then combines frequent items into larger candidates.</li><li>It discards any candidate that has an infrequent subset, counts the survivors, and repeats for larger sizes.</li><li>Finally it generates rules from the frequent itemsets and filters them by confidence and lift.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>If the pair {A, B} appears in too few baskets, there is no need to count {A, B, C}. Adding another item can never make a combination appear in more baskets.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to set a very low support threshold to find “more” rules. In fact, this creates huge numbers of candidates and many rare, noisy rules. Faster implementations change speed, not the meaning of the measures.</p></div>
+</article></div>
+      </section><section class="topic" id="M2-s5"><h3>Explaining fitted models</h3>
+      <div class="concepts"><article class="concept" id="M2-global-vs-local-explanations-model-not-causation">
+  <h4>Global vs local explanations (model, not causation)</h4><p class="def">A global explanation summarizes how a model behaves across many cases, while a local explanation describes one prediction. Model-agnostic methods work with any model by querying its predictions, while model-specific methods use its internal structure.</p>
+  <ul class="points"><li>An explanation identifies which input values influenced the model’s prediction.</li><li>It describes the fitted model, not the real world. It does not prove that changing an input will change the real outcome.</li><li>Global views help you audit overall behavior, and local views help you justify single decisions.</li><li>Different explanation tools answer different questions, so they complement each other.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A latency model associates one deployment region with slow requests, because that region handles heavier workloads. The explanation correctly shows the model uses the region. It does not show that moving a request to another region would make it faster.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to read an explanation as a cause-and-effect finding. In fact, it only describes what the model uses to make its prediction.</p></div>
+</article><article class="concept" id="M2-partial-dependence-plot-pdp-and-ice-curves">
+  <h4>Partial Dependence Plot (PDP) and ICE curves</h4><p class="def">An Individual Conditional Expectation (ICE) curve varies one input for one case, keeps its other inputs fixed, and plots how the prediction changes. A Partial Dependence Plot (PDP) averages those curves across many cases.</p>
+  <ul class="points"><li>ICE shows one curve per case, so it reveals when different cases respond differently.</li><li>PDP shows the average response, which is easier to read but can hide differences.</li><li>Opposite effects in different groups can cancel out in the PDP average.</li><li>When inputs are strongly related, varying one while freezing the others can create unrealistic input combinations.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>For each request, vary CPU utilization from 20% to 90% while keeping payload size and database calls fixed, and plot predicted latency. Each request’s curve is an ICE curve, and their average is the PDP. If large payloads react differently from small ones, the ICE curves show it.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to trust the PDP average alone. In fact, the average can hide groups that react in opposite ways, so inspect the individual curves too.</p></div>
+</article><article class="concept" id="M2-permutation-feature-importance-pfi">
+  <h4>Permutation Feature Importance (PFI)</h4><p class="def">Permutation Feature Importance (PFI) measures how much a chosen evaluation score gets worse when one feature column is randomly shuffled. Shuffling keeps the column’s values but breaks their link with the target.</p>
+  <ul class="points"><li>If shuffling a feature makes the score much worse, the model relies on that feature.</li><li>If shuffling barely changes the score, the model does not depend on it much.</li><li>PFI works with any model and any metric, because it only needs predictions.</li><li>Correlated features can stand in for each other, which hides some of their importance.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Importance is the original score minus the score after shuffling the feature.</li><li>If accuracy is 0.90 before and 0.70 after shuffling the database-call count, the importance is 0.90 − 0.70 = 0.20.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to conclude that a feature with low PFI is useless. In fact, a correlated feature may be supplying the same information, so shuffling one of them understates their shared importance.</p></div>
+</article><article class="concept" id="M2-global-surrogate-model-and-fidelity">
+  <h4>Global surrogate model and fidelity</h4><p class="def">A global surrogate is a simple, readable model trained to imitate the predictions of a complex model. Fidelity measures how closely the surrogate’s predictions match the complex model’s predictions.</p>
+  <ul class="points"><li>The surrogate is trained on the complex model’s outputs, not on the true labels.</li><li>A small decision tree is a common surrogate, because people can read its rules.</li><li>The surrogate is only a useful explanation if its fidelity is high.</li><li>Fidelity is about agreement with the black box, which is different from accuracy against reality.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A small decision tree is trained to mimic a large model’s latency predictions. Its rules are easy to read, but they are only trustworthy if the tree’s predictions agree with the large model on the cases being explained.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to judge a surrogate by its accuracy on real outcomes. In fact, what matters for explanation is fidelity, meaning how well it matches the model it explains.</p></div>
+</article><article class="concept" id="M2-lime-local-interpretable-model-agnostic-explanations">
+  <h4>LIME (Local Interpretable Model-agnostic Explanations)</h4><p class="def">LIME explains a single prediction. It creates slightly changed copies of one input, asks the original model to predict each copy, and fits a simple model that gives more weight to copies close to the original.</p>
+  <ul class="points"><li>The simple local model approximates how the complex model behaves in that small neighbourhood.</li><li>The weights of the simple local model are the explanation for that one prediction.</li><li>LIME is model-agnostic, because it only needs to query predictions.</li><li>Compared with SHAP, LIME approximates a neighbourhood instead of splitting a prediction relative to a baseline.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>For one email flagged as high risk, LIME removes different subsets of words and watches how the classifier’s output changes. The fitted simple model shows which words pushed this particular email toward the high-risk class.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat a LIME explanation as stable and global. In fact, it is local, and changing the neighbourhood, the perturbations, or the random sample can change the explanation.</p></div>
+</article><article class="concept" id="M2-shap-shapley-additive-explanations">
+  <h4>SHAP (SHapley Additive exPlanations)</h4><p class="def">SHAP splits the difference between one prediction and a baseline prediction into contributions from each feature. It borrows the Shapley value idea from cooperative game theory, which shares credit by considering every combination of features.</p>
+  <ul class="points"><li>A positive contribution pushes the prediction above the baseline, and a negative contribution pushes it below.</li><li>The contributions add up exactly to the prediction minus the baseline, on the scale being explained.</li><li>KernelSHAP works with any model, TreeSHAP uses tree structure for speed, and DeepLIFT is a related method for neural networks.</li><li>The choice of baseline and the handling of correlated features affect the result.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The rule is prediction = baseline + the sum of the feature contributions.</li><li>Suppose the baseline latency is 100 ms, the payload contributes +30 ms, and caching contributes −20 ms.</li><li>The explained prediction is 100 + 30 − 20 = 110 ms.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to add SHAP values directly to a probability. In fact, they add up on the scale the model explains, which may be milliseconds, a raw score, or log-odds. SHAP values are attributions, not causal effects.</p></div>
+</article></div>
+      </section>
+    <div class="checks"><h3>Quick check</h3><details class="check"><summary>A detector raises 12 alerts, and 9 of them are real timeouts. There were 15 real timeouts in total. What are precision, recall, and F1?</summary><p>There are TP = 9, FP = 3, and FN = 6. Precision is 9/12 = 0.75, and recall is 9/15 = 0.60. F1 is 18/(18 + 3 + 6) = 18/27, which is about 0.667. The model catches 60% of timeouts, not 75%.</p></details><details class="check"><summary>A model has 96% training accuracy and 68% validation accuracy. What should you investigate?</summary><p>The 28-point gap suggests overfitting. You should also check whether the two splits differ, whether the labels are noisy, and whether information leaked into training, because the gap alone does not prove a single cause.</p></details><details class="check"><summary>A grid has 3 values of C and 4 values of gamma, with 5-fold cross-validation. How many fits are needed? Are these statements true: “k-fold needs k−1 runs” and “cross-validation makes overfitting impossible”?</summary><p>The search needs 3 × 4 × 5 = 60 fits. Both statements are false. k-fold needs k runs, and cross-validation only estimates performance, so it can reveal overfitting but cannot prevent it.</p></details></div></section><section class="module" id="M3">
+    <header class="module-head"><p class="eyebrow">M3</p><h2>Time Series Analysis</h2><p class="gist">This module forecasts future values of a time-ordered series, such as requests per minute. You describe its level, trend, and seasonality, beat simple baselines with exponential smoothing or ARIMA-family lag models, and always validate on data that comes later than the training period.</p><ol class="flow" aria-label="Workflow"><li>Sort timestamps; check gaps</li><li>Describe level, trend, seasonality</li><li>Fit baseline, smoothing, or ARIMA</li><li>Validate on later data</li><li>Forecast with a prediction interval</li></ol></header>
+    <section class="topic" id="M3-s1"><h3>Time-series structure and stationarity</h3>
+      <div class="concepts"><article class="concept" id="M3-time-series-components-level-trend-seasonality-residual">
+  <h4>Time-series components: level, trend, seasonality, residual</h4><p class="def">A time series is a sequence of measurements indexed by time. It is usually described by four parts: the level, the trend, the seasonality, and the residual noise.</p>
+  <ul class="points"><li>The level is the typical current size of the series. The trend is a sustained increase or decrease over time.</li><li>Seasonality is a pattern that repeats with a known period, such as a weekly traffic cycle.</li><li>The residual is the irregular variation left over after level, trend, and seasonality are removed.</li><li>Unlike ordinary data, the order of the rows carries information, so forecasting must use only earlier data to predict later data.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 460 202" style="max-width:460px" role="img" aria-label="Trend and seasonality in one series"><title>Trend and seasonality in one series</title><text x="40" y="16" font-size="11" fill="#506273">Observed = trend + seasonal pattern + residual noise</text><polyline points="40.0,152.4 48.4,141.6 56.8,130.3 65.2,126.8 73.6,127.9 82.0,132.8 90.4,138.0 98.8,147.2 107.2,153.7 115.6,152.4 124.0,149.7 132.4,142.4 140.8,133.2 149.2,122.4 157.6,111.1 166.0,107.6 174.4,108.7 182.8,113.6 191.2,118.8 199.6,128.0 208.0,134.5 216.4,133.2 224.8,130.5 233.2,123.2 241.6,114.0 250.0,103.2 258.4,91.9 266.8,88.4 275.2,89.5 283.6,94.4 292.0,99.6 300.4,108.8 308.8,115.3 317.2,114.0 325.6,111.3 334.0,104.0 342.4,94.8 350.8,84.0 359.2,72.7 367.6,69.2 376.0,70.3 384.4,75.2 392.8,80.4 401.2,89.6 409.6,96.1 418.0,94.8 426.4,92.1 434.8,84.8" fill="none" stroke="#172b3a" stroke-width="1.8"/><line x1="40" y1="150" x2="435" y2="74.8" stroke="#a34d17" stroke-width="2" stroke-dasharray="5 3"/><text x="440" y="70" font-size="11" fill="#a34d17" text-anchor="end">trend</text><line x1="166" y1="62" x2="267" y2="62" stroke="#6a3fa0" stroke-width="1.4"/><line x1="166" y1="57" x2="166" y2="67" stroke="#6a3fa0" stroke-width="1.4"/><line x1="267" y1="57" x2="267" y2="67" stroke="#6a3fa0" stroke-width="1.4"/><text x="216" y="54" font-size="11" fill="#6a3fa0" text-anchor="middle">one season = 12 steps (peak to peak)</text><line x1="40" y1="182" x2="445" y2="182" stroke="#506273" stroke-width="1.4"/><path d="M445 182 L438.7 185.0 L438.7 179.0 Z" fill="#506273"/><text x="445" y="198" font-size="11" fill="#506273" text-anchor="end">time</text></svg><figcaption>The series rises over time (trend) and repeats a pattern every 12 steps (seasonality). What is left over is residual noise.</figcaption></figure>
+  
+  <div class="facet example"><b>Example</b><p>Website traffic rises by about 100 requests each month, which is a trend. Every weekday afternoon there is a repeatable surge, which is seasonality. Random blips that follow no pattern are the residual.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat time-series rows like ordinary shuffled examples. In fact, you must sort by time, check the sampling frequency, and decide whether missing timestamps mean zero or missing data.</p></div>
+</article><article class="concept" id="M3-additive-vs-multiplicative-decomposition">
+  <h4>Additive vs multiplicative decomposition</h4><p class="def">Decomposition splits a series into its components. An additive decomposition adds them together and suits seasonal swings of roughly constant size. A multiplicative decomposition multiplies them and suits seasonal swings that grow in proportion to the level.</p>
+  <ul class="points"><li>In the additive form, the series equals level or trend plus seasonal effect plus irregular variation.</li><li>In the multiplicative form, the seasonal effect is a percentage of the level instead of a fixed amount.</li><li>When all values are positive, taking logarithms turns a multiplicative pattern into an additive one.</li><li>Decomposition is a way to understand the structure before choosing a model. It is not itself a forecast.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>If Mondays always bring about 200 extra requests, whatever the overall traffic, the pattern is additive. If Mondays always bring about 20% more requests, the pattern is multiplicative, because the extra amount grows as traffic grows.</p></div>
+  
+</article><article class="concept" id="M3-stationarity-weak">
+  <h4>Stationarity (weak)</h4><p class="def">A series is weakly stationary when its mean and variance stay constant over time, and the correlation between two points depends only on how far apart they are, not on the calendar date.</p>
+  <ul class="points"><li>A steadily growing series is not stationary, because its mean changes.</li><li>A series whose swings keep getting bigger is not stationary, because its variance changes.</li><li>Classical lag models, the autoregressive (AR) and moving-average (MA) models, work more naturally with stationary data.</li><li>Models that track a trend explicitly, such as Holt’s method, do not need the trend removed first.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A service whose traffic keeps fluctuating around 100 requests with similar variability can be stationary. Traffic that climbs from 100 to 1,000 requests over the year is not stationary, because its mean keeps changing.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think stationary means flat or easy to predict. In fact, a noisy series can be stationary as long as its statistical behaviour stays stable over time.</p></div>
+</article></div>
+      </section><section class="topic" id="M3-s2"><h3>Baselines and time-respecting evaluation</h3>
+      <div class="concepts"><article class="concept" id="M3-naive-simple-average-and-moving-average-forecasts">
+  <h4>Naive, simple-average, and moving-average forecasts</h4><p class="def">These are simple baseline forecasts. The naive forecast repeats the latest value, the simple average uses the mean of all past values, and the moving average uses the mean of only the most recent window of values.</p>
+  <ul class="points"><li>Baselines are cheap and easy to understand. A more complex model is only worth using if it beats them.</li><li>The window length controls how fast a moving average reacts. A short window reacts quickly but chases noise.</li><li>A long window smooths out noise but lags behind real changes.</li><li>These baselines cannot extrapolate a trend or a seasonal pattern on their own, so they suit stable series.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Suppose the latest three values are 100, 110, and 120.</li><li>The naive forecast for the next value is the last value, which is 120.</li><li>The three-value moving average forecast is (100 + 110 + 120)/3 = 110.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to confuse this moving average of observed values with the MA(q) model. In fact, the MA(q) model uses past forecast errors, not an average of past observations.</p></div>
+</article><article class="concept" id="M3-time-ordered-rolling-origin-validation">
+  <h4>Time-ordered (rolling-origin) validation</h4><p class="def">Time-ordered validation trains on earlier data and validates on later data. Rolling-origin evaluation repeats this for several successive forecast dates, each time using only data available before that date.</p>
+  <ul class="points"><li>A random shuffle would let the model train on future points and predict past ones, which is leakage.</li><li>Rolling origin gives several realistic test points instead of one, so the error estimate is more reliable.</li><li>All features must also be computed from past data only.</li><li>Regression is allowed for time series, as long as it respects time order and does not treat rows as independent.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 440 150" style="max-width:440px" role="img" aria-label="Rolling-origin validation"><title>Rolling-origin validation</title><text x="10" y="32" font-size="11.5" fill="#172b3a" font-weight="600">Fold 1</text><rect x="70" y="18" width="110" height="20" rx="3" fill="#e8f0fb" stroke="#245ec0" stroke-width="1.4"/><text x="125" y="32" font-size="10.5" fill="#245ec0" text-anchor="middle">train on the past</text><rect x="182" y="18" width="56" height="20" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="210" y="32" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><text x="10" y="66" font-size="11.5" fill="#172b3a" font-weight="600">Fold 2</text><rect x="70" y="52" width="170" height="20" rx="3" fill="#e8f0fb" stroke="#245ec0" stroke-width="1.4"/><text x="155" y="66" font-size="10.5" fill="#245ec0" text-anchor="middle">train on the past</text><rect x="242" y="52" width="56" height="20" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="270" y="66" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><text x="10" y="100" font-size="11.5" fill="#172b3a" font-weight="600">Fold 3</text><rect x="70" y="86" width="230" height="20" rx="3" fill="#e8f0fb" stroke="#245ec0" stroke-width="1.4"/><text x="185" y="100" font-size="10.5" fill="#245ec0" text-anchor="middle">train on the past</text><rect x="302" y="86" width="56" height="20" rx="3" fill="#fdeee6" stroke="#a34d17" stroke-width="1.4"/><text x="330" y="100" font-size="10.5" fill="#a34d17" text-anchor="middle">validate</text><line x1="70" y1="128" x2="432" y2="128" stroke="#506273" stroke-width="1.4"/><path d="M432 128 L425.7 131.0 L425.7 125.0 Z" fill="#506273"/><text x="432" y="144" font-size="11" fill="#506273" text-anchor="end">time</text></svg><figcaption>Each fold trains on the past and validates on the period right after it. The model never sees the future during training.</figcaption></figure>
+  
+  <div class="facet example"><b>Example</b><p>Train on January to June and forecast July. Then train on January to July and forecast August. Repeat, and average the forecast errors across all the months you forecast.</p></div>
+  
+</article><article class="concept" id="M3-rmse-root-mean-squared-error">
+  <h4>RMSE (Root Mean Squared Error)</h4><p class="def">RMSE, the Root Mean Squared Error, squares each forecast error, averages the squares, and takes the square root. It is measured in the same units as the target and punishes large errors strongly.</p>
+  <ul class="points"><li>Squaring makes every error positive and makes big errors count much more than small ones.</li><li>Taking the square root returns the result to the original units, such as requests.</li><li>One large miss raises RMSE more than several small misses with the same total size.</li><li>Use RMSE when occasional large errors are especially harmful, for example when capacity planning fails on big misses.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The formula is RMSE = √(Σ(forecast − actual)²/n), where n is the number of forecasts.</li><li>Take actual values [100, 200] and forecasts [110, 180], so the errors are +10 and −20.</li><li>The squared errors are 100 and 400, and their mean is 250.</li><li>RMSE is √250, which is about 15.81 in the same units as the data.</li></ol></div>
+  
+  
+</article><article class="concept" id="M3-mape-mean-absolute-percentage-error">
+  <h4>MAPE (Mean Absolute Percentage Error)</h4><p class="def">MAPE, the Mean Absolute Percentage Error, expresses each absolute error as a percentage of the actual value and then averages those percentages.</p>
+  <ul class="points"><li>MAPE reads naturally, as “the forecast is typically off by this percentage”.</li><li>Because it is a percentage, it does not depend on the units of the data.</li><li>Each error is divided by its own actual value, so the same absolute error counts more when the actual value is small.</li><li>MAPE is often reported alongside RMSE, because the two metrics describe errors in different ways.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The formula is MAPE = (100/n) × Σ|forecast − actual|/|actual|.</li><li>With actual values [100, 200] and forecasts [110, 180], the percentage errors are 10/100 = 10% and 20/200 = 10%.</li><li>The average of 10% and 10% is 10%, so MAPE is 10%.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to use MAPE on series that contain zeros or very small values. In fact, dividing by such values makes MAPE undefined or explode.</p></div>
+</article></div>
+      </section><section class="topic" id="M3-s3"><h3>Exponential smoothing: level, trend, and season</h3>
+      <div class="concepts"><article class="concept" id="M3-simple-exponential-smoothing-ses">
+  <h4>Simple exponential smoothing (SES)</h4><p class="def">Simple exponential smoothing (SES) keeps one smoothed estimate called the level. Each new observation updates the level as a weighted average of the new value and the previous level, and every future forecast equals the latest level.</p>
+  <ul class="points"><li>The smoothing weight α (alpha) lies between 0 and 1 and is the weight on the newest observation.</li><li>With α near 1 the level reacts quickly to new data. With α near 0 it changes slowly.</li><li>Older observations still matter, but their influence shrinks exponentially as new data arrives.</li><li>SES suits a series with a stable level and no clear trend or seasonality.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The update rule is levelₜ = α × yₜ + (1 − α) × levelₜ₋₁, where yₜ is the new observation.</li><li>Suppose the old level is 100, the new observation is 120, and α = 0.25.</li><li>The new level is 0.25 × 120 + 0.75 × 100 = 30 + 75 = 105.</li><li>The next forecast is therefore 105; with α = 1 it would have been 120.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to expect SES to follow a rising trend. In fact, it has no trend term, so its forecasts form a flat line at the latest level.</p></div>
+</article><article class="concept" id="M3-holt-s-linear-trend-method">
+  <h4>Holt’s linear trend method</h4><p class="def">Holt’s method extends exponential smoothing by tracking two states: a level and a trend, meaning the slope per period. Each has its own smoothing weight, and the forecast extends the level along the slope.</p>
+  <ul class="points"><li>α controls how quickly the level reacts, and β (beta) controls how quickly the trend reacts. Both lie between 0 and 1.</li><li>First the level is updated using the new observation and the previous level plus trend.</li><li>Then the trend is updated using the change in the level.</li><li>Use Holt’s method when the series has a sustained trend but no repeating seasonal cycle.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The level update is lₜ = α×yₜ + (1−α)×(lₜ₋₁ + bₜ₋₁), and the trend update is bₜ = β×(lₜ − lₜ₋₁) + (1−β)×bₜ₋₁.</li><li>Suppose the previous level is 100, the previous trend is 5, the new observation is 112, α = 0.4, and β = 0.2.</li><li>The new level is 0.4×112 + 0.6×(100 + 5) = 44.8 + 63 = 107.8.</li><li>The new trend is 0.2×(107.8 − 100) + 0.8×5 = 1.56 + 4 = 5.56.</li><li>The forecast h periods ahead is lₜ + h×bₜ, so two periods ahead it is 107.8 + 2×5.56 = 118.92.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to confuse the trend b in Holt’s method with the SVM intercept b. In fact, here b is the estimated change per period.</p></div>
+</article><article class="concept" id="M3-holt-winters-seasonal-method">
+  <h4>Holt-Winters seasonal method</h4><p class="def">Holt-Winters adds a third state, seasonality, to Holt’s level and trend. With additive seasonality the forecast adds a seasonal offset, and with multiplicative seasonality it multiplies by a seasonal factor.</p>
+  <ul class="points"><li>The seasonal state stores the typical effect of each position in the cycle, such as each day of the week.</li><li>Additive seasonality suits effects of roughly constant size, like “+200 requests on Mondays”.</li><li>Multiplicative seasonality suits effects that grow with the level, like “+20% on Mondays”.</li><li>Each state has a smoothing weight, which should be fitted with an error objective and checked on later data.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>Holt’s method forecasts 118.92 for a future Monday. If the additive seasonal offset for Mondays is +10, the Holt-Winters forecast is 118.92 + 10 = 128.92. If Mondays instead run 20% above normal, a multiplicative seasonal factor is the better fit.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat SES, Holt, and Holt-Winters as a ranking where the last is always best. In fact, each adds structure, and extra states only help if the data really contains that structure.</p></div>
+</article></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Which model fits the pattern"><table><caption>Which model fits the pattern</caption>
+  <thead><tr><th scope="col">Pattern</th><th scope="col">Starting model</th><th scope="col">What it remembers</th></tr></thead>
+  <tbody><tr><th scope="row">Level only</th><td>Simple exponential smoothing</td><td>Decaying weights on past values</td></tr><tr><th scope="row">Level and trend</th><td>Holt</td><td>A smoothed level and slope</td></tr><tr><th scope="row">Level, trend, and season</th><td>Holt-Winters, additive or multiplicative</td><td>Level, slope, and a repeating cycle</td></tr><tr><th scope="row">Stationary lag structure</th><td>AR, MA, or ARMA</td><td>Past values or past shocks</td></tr><tr><th scope="row">Nonstationary or seasonal lags</th><td>ARIMA or SARIMA</td><td>Lag structure after differencing</td></tr></tbody></table></div></section><section class="topic" id="M3-s4"><h3>Preparing lag models: differencing, tests, autocorrelation</h3>
+      <div class="concepts"><article class="concept" id="M3-lags-and-differencing">
+  <h4>Lags and differencing</h4><p class="def">A lag is an earlier observation; lag 1 means one period ago. Differencing replaces each value with its change from the previous period, and seasonal differencing subtracts the value from one full season earlier.</p>
+  <ul class="points"><li>Autoregression predicts using lagged values, which is easier when the series behaves stably over time.</li><li>Differencing removes a changing mean, such as a steady trend.</li><li>A transformation such as a logarithm can reduce variation that grows with the level.</li><li>After forecasting the differenced series, you must undo the differencing to get forecasts on the original scale.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The values 100, 110, and 125 have first differences 10 and 15.</li><li>If the model forecasts the next difference as 12, the next original value is 125 + 12 = 137.</li><li>For monthly data with a yearly pattern, the seasonal difference compares each month with the same month a year earlier, using lag 12.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to difference repeatedly “just to be safe”. In fact, unnecessary differencing adds noise and unwanted dependence to the series.</p></div>
+</article><article class="concept" id="M3-adf-and-kpss-stationarity-tests">
+  <h4>ADF and KPSS stationarity tests</h4><p class="def">The Augmented Dickey-Fuller (ADF) test starts from the null hypothesis that the series has a unit root, a kind of persistent nonstationarity. The Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test starts from the opposite null hypothesis, that the series is stationary.</p>
+  <ul class="points"><li>A p-value measures how inconsistent the data are with the test’s null hypothesis. A small p-value supports rejecting that null.</li><li>A small ADF p-value rejects the unit root, so it is evidence for stationarity.</li><li>A small KPSS p-value rejects stationarity, so it is evidence against stationarity.</li><li>Interpret the two tests together with plots and domain knowledge.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to read “small p-value” the same way in both tests. In fact, the conclusions are opposite because the null hypotheses are opposite. Also, failing to reject a null does not prove the null is true.</p></div>
+</article><article class="concept" id="M3-acf-and-pacf">
+  <h4>ACF and PACF</h4><p class="def">The Autocorrelation Function (ACF) measures how strongly a series correlates with a lagged copy of itself. The Partial Autocorrelation Function (PACF) measures the direct correlation at a lag after removing the effect of the lags in between.</p>
+  <ul class="points"><li>If today strongly resembles yesterday, the lag-1 autocorrelation is high.</li><li>If two days ago matters only through yesterday, its partial autocorrelation is small even though its ordinary autocorrelation may be large.</li><li>In idealized models, an AR(p) process has a PACF that cuts off after lag p, and an MA(q) process has an ACF that cuts off after lag q.</li><li>Real sample plots are noisy, so these patterns suggest candidate model orders rather than prove them.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>Suppose traffic follows today = 0.8 × yesterday + noise. Two days ago is related to today only through yesterday. The ACF therefore decays slowly across many lags, while the PACF shows a clear spike only at lag 1.</p></div>
+  
+</article></div>
+      </section><section class="topic" id="M3-s5"><h3>ARIMA family and forecast intervals</h3>
+      <div class="concepts"><article class="concept" id="M3-autoregressive-model-ar-p">
+  <h4>Autoregressive model AR(p)</h4><p class="def">An Autoregressive (AR) model predicts the current value from a weighted sum of the p previous values, plus a new unpredictable shock. The order p says how many past values are used.</p>
+  <ul class="points"><li>The most recent observed values contribute directly to the next forecast.</li><li>The shock, also called an innovation, is the part of each value the model cannot predict.</li><li>For a stationary AR(1) model, the coefficient φ (phi) must have an absolute value below 1.</li><li>An AR model uses past values, while an MA model uses past shocks.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The AR(1) model is yₜ = c + φ × yₜ₋₁ + εₜ, where c is the intercept and εₜ is the new shock.</li><li>With c = 20, φ = 0.8, and a last observation of 120, the forecast is 20 + 0.8 × 120 = 20 + 96 = 116.</li><li>The long-run mean is c/(1 − φ) = 20/0.2 = 100, which is where forecasts settle far ahead.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think the long-run mean of an AR(1) model is c. In fact, it is c/(1 − φ), which is 100 in the example, not 20.</p></div>
+</article><article class="concept" id="M3-moving-average-model-ma-q">
+  <h4>Moving Average model MA(q)</h4><p class="def">A Moving Average (MA) model predicts the current value from a mean plus a weighted sum of the last q innovations. An innovation is the unpredictable shock in each period, estimated from past forecast errors.</p>
+  <ul class="points"><li>Past innovations are known once their observations have arrived, so they can be used as inputs.</li><li>Future innovations have an expected value of zero, so they drop out of the point forecast.</li><li>This is how an MA model uses past errors without needing to know future errors.</li><li>Books and libraries use different sign conventions for θ (theta), so read the equation before interpreting it.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The MA(1) model is yₜ = μ + εₜ + θ × εₜ₋₁, where μ is the mean and εₜ₋₁ is the previous shock.</li><li>With μ = 50, θ = 0.5, and a last inferred shock of 4, the next forecast is 50 + 0.5 × 4 = 52.</li><li>If the actual value then turns out to be 55, the new shock is 55 − 52 = 3, which feeds the following forecast.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think the MA(q) model is a sliding average of past observations. In fact, it is built from past shocks, which is a completely different idea.</p></div>
+</article><article class="concept" id="M3-arma-arima-p-d-q-and-sarima">
+  <h4>ARMA, ARIMA(p,d,q), and SARIMA</h4><p class="def">ARMA combines autoregressive and moving-average terms for a stationary series. ARIMA first differences the series d times and then fits an ARMA model. SARIMA adds seasonal versions of the same terms.</p>
+  <ul class="points"><li>In ARIMA(p,d,q), p is the number of past values, d is the number of differencing steps, and q is the number of past shocks.</li><li>The “I” stands for integrated, which refers to undoing the differencing when forecasting.</li><li>SARIMA adds seasonal orders (P,D,Q) that act at multiples of the season length m, such as m = 12 for monthly data.</li><li>Fit several candidates, check that residuals contain no remaining pattern, and compare forecasts on later data.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>ARIMA(1,1,0) first differences the series once and then predicts each change from the previous change. For monthly data with a yearly pattern, SARIMA uses m = 12 to capture dependence on the same month last year.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to assume that adding more components always lowers the error. In fact, extra terms can hurt, and ARIMA did not make exponential smoothing obsolete; compare forecasts on later data.</p></div>
+</article><article class="concept" id="M3-confidence-interval-vs-prediction-interval">
+  <h4>Confidence interval vs prediction interval</h4><p class="def">A confidence interval describes the uncertainty in an estimated quantity, such as an average. A prediction interval describes the uncertainty in a single future observation, so it is generally wider.</p>
+  <ul class="points"><li>A prediction interval includes the uncertainty in the estimate plus the random variation of the new observation itself.</li><li>For forecasts, the prediction interval is usually the one that matters, because you care about the actual future value.</li><li>Uncertainty usually grows with the forecast horizon, because more unknown shocks accumulate.</li><li>Always report a forecast with its interval, not only a single number.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>The expected traffic for tomorrow might be estimated between 980 and 1,020 requests. A plausible range for tomorrow’s actual count can be much wider, because real traffic fluctuates around its expected value.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to use a confidence interval as the range for the next actual value. In fact, the next value also has its own random variation, so you need the wider prediction interval.</p></div>
+</article></div>
+      </section>
+    <div class="checks"><h3>Quick check</h3><details class="check"><summary>Simple exponential smoothing has a previous level of 50, a new observation of 60, and α = 0.3. What is the next forecast?</summary><p>The new level is 0.3 × 60 + 0.7 × 50 = 18 + 35 = 53. The forecast for every future step stays 53 until new data arrives.</p></details><details class="check"><summary>The actual values are [50, 100] and the forecasts are [60, 90]. What are RMSE and MAPE?</summary><p>The errors are +10 and −10, so the squared errors are 100 and 100. RMSE is √((100 + 100)/2) = 10. The percentage errors are 10/50 = 20% and 10/100 = 10%, so MAPE is (20% + 10%)/2 = 15%.</p></details><details class="check"><summary>A series gives an ADF p-value of 0.01 and a KPSS p-value of 0.30. What do the tests suggest?</summary><p>ADF rejects its unit-root null hypothesis, and KPSS does not reject its stationarity null hypothesis. Both results are consistent with a stationary series. This is evidence, not proof.</p></details></div></section><section class="module" id="M4">
+    <header class="module-head"><p class="eyebrow">M4</p><h2>Recommendation Systems</h2><p class="gist">This module picks the few items worth showing a user from a huge catalogue. You treat behaviour as preference evidence, retrieve candidates cheaply, order them with a richer ranker, and judge the top of the list with rank-aware metrics computed on past-only data.</p><ol class="flow" aria-label="Workflow"><li>Log events: user, item, time, type</li><li>Retrieve candidates cheaply</li><li>Build past-only ranking features</li><li>Rank the shortlist</li><li>Evaluate the top-k ranked list</li></ol></header>
+    <section class="topic" id="M4-s1"><h3>Pipeline and interaction signals</h3>
+      <div class="concepts"><article class="concept" id="M4-candidate-retrieval-then-ranking">
+  <h4>Candidate retrieval, then ranking</h4><p class="def">A recommender usually works in two stages. Candidate retrieval quickly narrows a huge catalogue down to a manageable shortlist, and a more expensive ranking model then decides the order of that shortlist.</p>
+  <ul class="points"><li>Scoring every item in a large catalogue with an expensive model on every request would be far too slow.</li><li>Retrieval uses cheap methods, such as popularity, similarity, or factor scores, to find plausible items.</li><li>Ranking spends more computation on the shortlist, using richer features and context.</li><li>Each stage has its own quality and speed targets, so evaluate them separately.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 460 124" style="max-width:460px" role="img" aria-label="Two-stage recommendation"><title>Two-stage recommendation</title><rect x="5" y="24" width="95" height="72" rx="5" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1.4"/><text x="52.5" y="57" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">Catalogue</text><text x="52.5" y="72" font-size="10.5" fill="#506273" text-anchor="middle">millions of items</text><line x1="101" y1="60" x2="119" y2="60" stroke="#506273" stroke-width="1.4"/><path d="M119 60 L112.7 63.0 L112.7 57.0 Z" fill="#506273"/><rect x="120" y="31" width="95" height="58" rx="5" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1.4"/><text x="167.5" y="57" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">Retrieval</text><text x="167.5" y="72" font-size="10.5" fill="#506273" text-anchor="middle">fast, hundreds</text><line x1="216" y1="60" x2="234" y2="60" stroke="#506273" stroke-width="1.4"/><path d="M234 60 L227.7 63.0 L227.7 57.0 Z" fill="#506273"/><rect x="235" y="37" width="95" height="46" rx="5" fill="#eee8f6" stroke="#a7bbc9" stroke-width="1.4"/><text x="282.5" y="57" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">Ranking</text><text x="282.5" y="72" font-size="10.5" fill="#506273" text-anchor="middle">richer model</text><line x1="331" y1="60" x2="349" y2="60" stroke="#506273" stroke-width="1.4"/><path d="M349 60 L342.7 63.0 L342.7 57.0 Z" fill="#506273"/><rect x="350" y="42" width="95" height="36" rx="5" fill="#e6f3eb" stroke="#a7bbc9" stroke-width="1.4"/><text x="397.5" y="57" font-size="12" fill="#172b3a" text-anchor="middle" font-weight="600">Shown</text><text x="397.5" y="72" font-size="10.5" fill="#506273" text-anchor="middle">top 10</text><text x="230" y="116" font-size="11" fill="#506273" text-anchor="middle">Each stage keeps fewer items and can afford a slower, better model.</text></svg><figcaption>A cheap retrieval step shortlists items, and a richer ranking model orders the shortlist.</figcaption></figure>
+  
+  <div class="facet example"><b>Example</b><p>A catalogue holds ten million items. Retrieval picks 500 plausible candidates for a user, the ranker orders those 500, and the page shows the top 10. This resembles a search engine that first finds matching documents and then scores them more carefully.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think a better ranker can fix everything. In fact, a ranker cannot recommend an item that retrieval never supplied, so candidate coverage must be measured separately.</p></div>
+</article><article class="concept" id="M4-explicit-vs-implicit-feedback">
+  <h4>Explicit vs implicit feedback</h4><p class="def">Explicit feedback is a direct statement of preference, such as a star rating. Implicit feedback is inferred from behaviour, such as views, clicks, watch time, or purchases.</p>
+  <ul class="points"><li>Implicit feedback is plentiful but ambiguous, and its signals differ in strength.</li><li>A purchase is usually stronger evidence of preference than a click.</li><li>What a user can interact with depends on what they were shown, which is called exposure.</li><li>An item with no interaction may simply never have been shown to the user.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A user clicks a product but does not buy it. This is a weak positive signal of interest. It is not evidence of dislike, it is not an event to throw away, and it is not as strong as an explicit five-star rating.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat every missing interaction as a certain dislike. In fact, missing usually means “not seen” or “not yet”, so it is weak, uncertain evidence.</p></div>
+</article><article class="concept" id="M4-event-data-contract">
+  <h4>Event data contract</h4><p class="def">An event data contract defines exactly what each logged event contains, such as user ID, item ID, timestamp, and event type, plus the rules for ordering and grouping events into sessions.</p>
+  <ul class="points"><li>Consistent event definitions stop the model from learning from incompatible or duplicated data.</li><li>Session rules group related activity, such as one browsing visit.</li><li>Impressions, meaning items that were shown, must be kept separate from clicks.</li><li>Clean events are the foundation for every later feature and metric.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A payment page retries a purchase request three times because of a network error. Without deduplication, the log would show three purchases. The data contract says how to detect and merge such duplicates.</p></div>
+  
+</article></div>
+      </section><section class="topic" id="M4-s2"><h3>Collaborative filtering and matrix factorization</h3>
+      <div class="concepts"><article class="concept" id="M4-popularity-baseline-and-cold-start">
+  <h4>Popularity baseline and cold start</h4><p class="def">A popularity baseline recommends the most popular, or recently popular, items to everyone. The cold-start problem is the difficulty of recommending for a new user or item that has little or no history.</p>
+  <ul class="points"><li>Popularity is simple to build and easy to evaluate, so it is the first baseline to beat.</li><li>It still works for brand-new users, which makes it a useful fallback for cold start.</li><li>Its weakness is that it is barely personalized, because every user sees nearly the same items.</li><li>Content features, such as item text, can help new items that have no interaction history yet.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A news site shows a brand-new visitor the ten most-read articles of the last hour. It knows nothing about the visitor yet, so popularity is a sensible starting point until personal history builds up.</p></div>
+  
+</article><article class="concept" id="M4-collaborative-filtering-user-based-and-item-based">
+  <h4>Collaborative filtering (user-based and item-based)</h4><p class="def">Collaborative filtering recommends items using patterns of interaction across many users. User-based methods recommend what similar users liked, and item-based methods recommend items that are often liked by the same people.</p>
+  <ul class="points"><li>It needs no item descriptions, only the record of who interacted with what.</li><li>The data is a user-item matrix with users as rows, items as columns, and interactions or ratings in the cells.</li><li>This matrix is sparse, meaning most cells are empty because each user sees only a tiny part of the catalogue.</li><li>When two users share little history, their similarity estimate is unreliable.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>Users who repeatedly read database-performance articles also read a tutorial on indexing. A new reader of those articles is then a good candidate for the indexing tutorial, even if the tutorial’s text has never been analyzed.</p></div>
+  
+</article><article class="concept" id="M4-cosine-similarity">
+  <h4>Cosine similarity</h4><p class="def">Cosine similarity measures how alike two vectors are by dividing their dot product by the product of their lengths. It compares the pattern of interactions rather than their total amount.</p>
+  <ul class="points"><li>The result is 1 when the patterns point the same way and 0 when they share nothing.</li><li>Because it divides by the lengths, a very active user is not automatically similar to everyone.</li><li>It is a common way to find similar users or similar items in collaborative filtering.</li><li>Missing entries still need careful interpretation, because they may only mean “not seen”.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The formula is cos(A, B) = A·B / (||A|| × ||B||).</li><li>For binary histories A = [1, 1, 0] and B = [1, 1, 1], the dot product is 2, and the lengths are √2 and √3.</li><li>The similarity is 2/(√2 × √3), which is about 0.816.</li><li>For C = [0, 0, 1], the dot product with A is 0, so cos(A, C) = 0, which makes B the better neighbour for A.</li></ol></div>
+  
+  
+</article><article class="concept" id="M4-matrix-factorization-latent-factors">
+  <h4>Matrix factorization (latent factors)</h4><p class="def">Matrix factorization replaces the huge user-item matrix with a short learned vector for each user and each item. The dot product of a user vector and an item vector estimates how well they match.</p>
+  <ul class="points"><li>The vectors are much smaller than the matrix, so they are compact and fast to score.</li><li>The vector dimensions are learned patterns, called latent factors. They do not necessarily correspond to named interests.</li><li>Factor scores are often used for candidate retrieval, because they are cheap to compute for many items.</li><li>Regularization discourages extreme vectors that fit the observed data too closely.</li></ul>
+  <figure class="mini-figure"><svg viewBox="0 0 470 186" style="max-width:470px" role="img" aria-label="Matrix factorization"><title>Matrix factorization</title><text x="64" y="30" font-size="11.5" fill="#172b3a" text-anchor="middle" font-weight="600">Ratings R</text><rect x="20" y="40" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="42" y="40" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="64" y="40" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="86" y="40" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="20" y="62" width="22" height="22" rx="0" fill="#fdeee6" stroke="#a7bbc9" stroke-width="1"/><rect x="42" y="62" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="64" y="62" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="86" y="62" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="20" y="84" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="42" y="84" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="64" y="84" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="86" y="84" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="20" y="106" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="42" y="106" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="64" y="106" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="86" y="106" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="20" y="128" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="42" y="128" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="64" y="128" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><rect x="86" y="128" width="22" height="22" rx="0" fill="#fff" stroke="#a7bbc9" stroke-width="1"/><text x="31" y="56" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">4</text><text x="75" y="56" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">2</text><text x="31" y="78" font-size="11" fill="#a34d17" text-anchor="middle" font-weight="700">?</text><text x="75" y="78" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">3</text><text x="53" y="100" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">5</text><text x="97" y="100" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">1</text><text x="31" y="122" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">2</text><text x="97" y="122" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">4</text><text x="53" y="144" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">3</text><text x="75" y="144" font-size="11" fill="#172b3a" text-anchor="middle" font-weight="400">4</text><text x="64" y="166" font-size="10.5" fill="#506273" text-anchor="middle">users × items,</text><text x="64" y="180" font-size="10.5" fill="#506273" text-anchor="middle">many missing</text><text x="135" y="104" font-size="22" fill="#172b3a" text-anchor="middle">≈</text><text x="182" y="30" font-size="11.5" fill="#172b3a" text-anchor="middle" font-weight="600">User factors U</text><rect x="160" y="40" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="182" y="40" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="160" y="62" width="22" height="22" rx="0" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1"/><rect x="182" y="62" width="22" height="22" rx="0" fill="#e8f0fb" stroke="#a7bbc9" stroke-width="1"/><rect x="160" y="84" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="182" y="84" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="160" y="106" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="182" y="106" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="160" y="128" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="182" y="128" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><text x="171" y="78" font-size="11" fill="#172b3a" text-anchor="middle">1</text><text x="193" y="78" font-size="11" fill="#172b3a" text-anchor="middle">2</text><text x="230" y="104" font-size="18" fill="#172b3a" text-anchor="middle">×</text><text x="299" y="66" font-size="11.5" fill="#172b3a" text-anchor="middle" font-weight="600">Item factors Vᵀ</text><rect x="255" y="73" width="22" height="22" rx="0" fill="#eee8f6" stroke="#a7bbc9" stroke-width="1"/><rect x="277" y="73" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="299" y="73" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="321" y="73" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="255" y="95" width="22" height="22" rx="0" fill="#eee8f6" stroke="#a7bbc9" stroke-width="1"/><rect x="277" y="95" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="299" y="95" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><rect x="321" y="95" width="22" height="22" rx="0" fill="#eef1f4" stroke="#a7bbc9" stroke-width="1"/><text x="266" y="89" font-size="11" fill="#172b3a" text-anchor="middle">3</text><text x="266" y="111" font-size="11" fill="#172b3a" text-anchor="middle">1</text><text x="360" y="96" font-size="12" fill="#a34d17" font-weight="700">1×3 + 2×1 = 5</text><text x="360" y="112" font-size="11" fill="#172b3a">fills the missing</text><text x="360" y="126" font-size="11" fill="#172b3a">rating</text></svg><figcaption>Each rating is approximated by the dot product of a user vector and an item vector, so missing ratings can be predicted.</figcaption></figure>
+  <div class="facet math"><b>Numbers</b><ol><li>Take a user vector [1, 2] and an item vector [3, 1].</li><li>Their score is 1×3 + 2×1 = 5.</li><li>Another item [0, 2] scores 1×0 + 2×2 = 4, so the first item ranks higher for this user.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to read these scores as probabilities. In fact, 5 and 4 are comparison scores for ranking, not 500% and 400%.</p></div>
+</article><article class="concept" id="M4-alternating-least-squares-als">
+  <h4>Alternating Least Squares (ALS)</h4><p class="def">Alternating Least Squares (ALS) fits matrix-factorization vectors in two alternating steps. It holds the item vectors fixed and fits the user vectors, then holds the user vectors fixed and fits the item vectors, and repeats.</p>
+  <ul class="points"><li>Fitting both sets of vectors at once is hard, but fitting one set while the other is fixed is a simple least-squares problem.</li><li>Each alternation reduces the fitting error, and the process repeats until it stabilizes.</li><li>A regularization strength, written λ (lambda), penalizes large vectors to reduce overfitting.</li><li>ALS is popular for implicit feedback, where it is combined with confidence weights.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>In round one, ALS keeps every item vector fixed and solves for the best user vectors. In round two it keeps those new user vectors fixed and solves for the item vectors. It repeats these rounds until the vectors stop changing much.</p></div>
+  
+</article><article class="concept" id="M4-implicit-feedback-confidence-weights">
+  <h4>Implicit-feedback confidence weights</h4><p class="def">Implicit ALS separates two ideas: a binary preference, which is 1 if the user interacted with the item and 0 otherwise, and a confidence weight that says how much to trust that preference.</p>
+  <ul class="points"><li>Missing entries get a preference of 0 but only a low confidence, so they act as weak negatives rather than certain dislikes.</li><li>Stronger or repeated interactions get higher confidence, so they influence the fit more.</li><li>The fitting objective multiplies each squared error by its confidence weight.</li><li>A separate regularization term still penalizes large user and item vectors, exactly as in ordinary ALS.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>A common choice is c = 1 + α × r, where r is the interaction strength and α is a scaling setting.</li><li>With α = 2, an unobserved pair has r = 0, so its confidence is 1.</li><li>A pair with interaction strength 3 has confidence 1 + 2 × 3 = 7, so its error counts seven times as much.</li><li>The objective is Σ c × (p − aᵤ·bᵢ)² + λ × (Σ||aᵤ||² + Σ||bᵢ||²), where p is the preference and aᵤ, bᵢ are the user and item vectors.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think confidence is a probability, or that it shrinks the number of latent dimensions or replaces regularization. In fact, it only sets how strongly each observation influences the fit.</p></div>
+</article></div>
+      </section><section class="topic" id="M4-s3"><h3>Learning to rank and its pitfalls</h3>
+      <div class="concepts"><article class="concept" id="M4-learning-to-rank-ltr">
+  <h4>Learning to Rank (LTR)</h4><p class="def">Learning to Rank (LTR) trains a model whose job is to order candidates well. Pointwise methods score each item alone, pairwise methods learn which of two items should rank higher, and listwise methods optimize the quality of the whole list.</p>
+  <ul class="points"><li>The ranker sees a small candidate set, so it can afford rich features.</li><li>Typical features include recency, popularity, the user’s history, item content, session behaviour, and scores from the retrieval stage.</li><li>Every feature must be computed from information available before the recommendation was made.</li><li>LTR optimizes the order of items, which is what users actually see.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to compute features with data from after the event. In fact, for a click at 10:00, an item’s popularity feature may only count events up to 09:59; using later clicks leaks the answer.</p></div>
+</article><article class="concept" id="M4-negative-sampling">
+  <h4>Negative sampling</h4><p class="def">Negative sampling chooses unobserved or non-preferred items to serve as negative training examples. Common strategies are uniform sampling, popularity-weighted sampling, and picking difficult negatives.</p>
+  <ul class="points"><li>Training needs examples of what a user did not choose, but true dislikes are rarely recorded.</li><li>Each sampling strategy teaches the model a different distinction between chosen and unchosen items.</li><li>Uniform negatives are easy to tell apart, while difficult negatives force finer distinctions.</li><li>Unobserved items are not confirmed dislikes, so the sampling choice shapes what the model learns.</li></ul>
+  
+  
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to think sampling mostly popular items as negatives only slows training. In fact, it teaches the model that popular but unseen items are irrelevant, which is a wrong preference signal.</p></div>
+</article><article class="concept" id="M4-multimodal-recommendation">
+  <h4>Multimodal recommendation</h4><p class="def">Multimodal recommendation adds content representations, such as text, images, or audio, to the behavioural signals used by the recommender.</p>
+  <ul class="points"><li>Content features help new or rarely seen items that lack interaction history.</li><li>They can capture similarity between items that behaviour data alone would miss.</li><li>They add extra choices about how to represent content, plus extra computation.</li><li>They also complicate evaluation, because content and behaviour signals must be aligned.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>A new video has no views yet, so collaborative filtering knows nothing about it. Its title, description, and thumbnail image can still place it near similar videos, so it can be recommended from day one.</p></div>
+  
+</article></div>
+      </section><section class="topic" id="M4-s4"><h3>Ranking metrics and offline evaluation</h3>
+      <div class="concepts"><article class="concept" id="M4-precision-k-and-recall-k">
+  <h4>Precision@k and recall@k</h4><p class="def">Precision@k is the share of the top k recommended items that are relevant. Recall@k is the share of all relevant items that appear in the top k.</p>
+  <ul class="points"><li>k is simply the number of items shown, not a parameter learned from data.</li><li>Precision@k checks whether the shortlist is full of good items.</li><li>Recall@k checks how many of the good items the shortlist found.</li><li>Neither metric cares about the order of items inside the top k.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>Suppose the ranked list has relevance [1, 0, 1], and there are 2 relevant items in total.</li><li>Precision@3 is 2/3, because 2 of the 3 shown items are relevant.</li><li>Recall@3 is 2/2 = 1, because both relevant items appear in the list.</li></ol></div>
+  
+  
+</article><article class="concept" id="M4-average-precision-ap-and-map">
+  <h4>Average Precision (AP) and MAP</h4><p class="def">Average Precision (AP) averages the precision measured at each rank where a relevant item appears. Mean Average Precision (MAP) averages AP across many users or queries.</p>
+  <ul class="points"><li>AP rewards lists that place relevant items early, near the top of the ranking.</li><li>Moving a relevant item higher raises the precision at its rank, so AP goes up.</li><li>MAP summarizes ranking quality for a whole set of users in one number.</li><li>Implementations differ in cutoff and denominator, so state them when comparing results.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>For the ranked relevance [1, 0, 1], the relevant items are at ranks 1 and 3.</li><li>Precision at rank 1 is 1/1 = 1, and precision at rank 3 is 2/3.</li><li>AP is (1 + 2/3)/2 = 5/6, which is about 0.833.</li></ol></div>
+  
+  
+</article><article class="concept" id="M4-ndcg-normalized-discounted-cumulative-gain">
+  <h4>NDCG (Normalized Discounted Cumulative Gain)</h4><p class="def">NDCG, the Normalized Discounted Cumulative Gain, adds up the relevance of the ranked items with a discount that shrinks lower positions, then divides by the score of the best possible ordering. The result lies between 0 and 1.</p>
+  <ul class="points"><li>The discount means a relevant item near the top earns more credit than one further down.</li><li>Normalization compares the list with the ideal order of the same items.</li><li>NDCG can use graded relevance, such as 0, 1, 2, not just yes or no.</li><li>It is the metric to choose when you want to reward relevant items appearing earlier.</li></ul>
+  
+  <div class="facet math"><b>Numbers</b><ol><li>The formula is DCG@k = Σ (2^relᵢ − 1)/log₂(i + 1), where i is the rank and relᵢ is the relevance at that rank.</li><li>For the list [1, 0, 1], DCG = 1/log₂2 + 0 + 1/log₂4 = 1 + 0.5 = 1.5.</li><li>The ideal order [1, 1, 0] gives 1 + 1/log₂3, which is about 1.631.</li><li>NDCG is 1.5/1.631, which is about 0.920; moving the second relevant item up to rank 2 would raise it to 1.</li></ol></div>
+  
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to pick precision or recall alone when position matters, or to confuse negative sampling with a metric. In fact, NDCG is the rank-sensitive metric, and negative sampling is a training technique.</p></div>
+</article><article class="concept" id="M4-offline-evaluation-harness">
+  <h4>Offline evaluation harness</h4><p class="def">An offline evaluation harness is reusable evaluation code that fixes the temporal split, the candidate sets, the definition of relevance, and the metric calculations. This keeps experiments comparable with each other.</p>
+  <ul class="points"><li>The full pipeline is: create a temporal split, build baselines, train implicit factors, create past-only features, and compare a trained ranker against the baselines.</li><li>Changing the candidate set or relevance definition between experiments can create a fake improvement.</li><li>Analyze cold-start users and items separately, because they behave differently.</li><li>Replacing ALS with a neural model is an engineering choice; it does not remove the need for leak-free, comparable evaluation.</li></ul>
+  
+  
+  <div class="facet example"><b>Example</b><p>One experiment ranks a user’s 20 easy candidates, and another ranks 500 difficult candidates. Their NDCG values cannot show whether the model improved, because the task itself changed. The harness keeps the candidate sets the same.</p></div>
+  <div class="facet trap"><b>Common trap</b><p>A common mistake is to treat a higher offline metric as a finished production decision. In fact, it is useful evidence, but latency, diversity, and real user outcomes must also be checked.</p></div>
+</article></div>
+      </section>
+    <div class="checks"><h3>Quick check</h3><details class="check"><summary>A ranked list has relevance [0, 1, 1], with 2 relevant items in total and binary gains. What are precision@3, average precision, and NDCG?</summary><p>Precision@3 is 2/3. The relevant items sit at ranks 2 and 3, where precision is 1/2 and 2/3, so AP is (1/2 + 2/3)/2 = 7/12, about 0.583. DCG is 1/log₂3 + 1/log₂4, about 0.631 + 0.5 = 1.131. The ideal DCG is about 1.631, so NDCG is about 0.693.</p></details><details class="check"><summary>Implicit ALS uses confidence c = 1 + 2r. What confidence do pairs with interaction strength r = 0 and r = 4 receive?</summary><p>The pair with r = 0 gets confidence 1, and the pair with r = 4 gets confidence 1 + 2 × 4 = 9. The unobserved pair is a low-confidence zero preference, not a confirmed dislike.</p></details></div></section><p class="footer">Text and diagrams licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></main></div>
+<script>(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const openAncestors = node => { for (let n = node?.parentElement; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; };
+
+  $('#print').addEventListener('click', () => window.print());
+
+  document.body.classList.add('interactive-ready');
+  const toggle = $('#contents-toggle'), mobile = matchMedia('(max-width:760px)');
+  const closeContents = () => {
+    document.body.classList.remove('contents-open');
+    toggle.setAttribute('aria-expanded', String(!mobile.matches));
+  };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(document.body.classList.toggle('contents-open'))));
+  $('#chapter-nav').addEventListener('click', event => { if (event.target.closest('a') && mobile.matches) closeContents(); });
+  mobile.addEventListener('change', closeContents);
+  closeContents();
+
+  // Printing shows hidden answers and solutions, but not the long lesson-link lists.
+  let printed = [];
+  window.addEventListener('beforeprint', () => {
+    printed = $$('details:not(.source-section)').filter(d => !d.open);
+    printed.forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => { printed.forEach(d => { d.open = false; }); printed = []; });
+
+  const searchable = $$('.concept, .module-head, article.example, .part-card, .topic > h3, .checks .check, .summary li');
+  const results = $('#search-results');
+  $('#search').addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) return;
+    const found = searchable.filter(node => node.textContent.toLowerCase().includes(query));
+    const count = document.createElement('p');
+    count.textContent = `${found.length} match${found.length === 1 ? '' : 'es'}`;
+    results.append(count);
+    for (const node of found.slice(0, 30)) {
+      const target = node.id ? node : node.closest('[id]');
+      if (!target) continue;
+      const link = document.createElement('a');
+      link.href = `#${target.id}`;
+      link.textContent = ($('h2,h3,h4,summary', node) || node).textContent.trim().slice(0, 90);
+      link.addEventListener('click', () => openAncestors(target));
+      results.append(link);
+    }
+  });
+
+  const revealHash = () => openAncestors(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener('hashchange', revealHash);
+  revealHash();
+
+  if ('IntersectionObserver' in window) {
+    const links = $$('#chapter-nav a');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+      }
+    }, { rootMargin: '-8% 0px -70% 0px' });
+    $$('main section[id]').forEach(section => observer.observe(section));
+  }
+})();
+</script></body></html>

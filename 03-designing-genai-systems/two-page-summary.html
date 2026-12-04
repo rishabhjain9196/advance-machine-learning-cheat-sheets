@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designing GenAI Systems · two-page summary</title><meta name="description" content="Every Designing GenAI Systems topic on two printed pages, linked to the full cheatsheet."><style>:root{color-scheme:light;--ink:#172b3a;--muted:#55687a;--paper:#f4f6f8;--card:#fff;--line:#d7dfe5;--accent:#006c67;--soft:#e7f2f1;
+  --idea:#1d5fa8;--math:#6a3fa0;--example:#8a5a00;--trap:#a3361b;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.55}
+@media screen{
+  :root[data-theme=dark]{color-scheme:dark;--ink:#e5edf5;--muted:#b0c0ce;--paper:#101820;--card:#182430;--line:#3c5061;--accent:#7adfd1;--soft:#1b3a3b;
+    --idea:#8cc4ff;--math:#d2b2ff;--example:#f0c870;--trap:#ffab8f}
+  [data-theme=dark] :is(.concept-figure,.mini-figure,pre){background:var(--paper)}
+  [data-theme=dark] svg{background:#f8fbfc;border-radius:8px;color-scheme:light}
+  [data-theme=dark] thead th{background:#263d50}
+  [data-theme=dark] .notice{background:#3b3020}
+  :root[data-density=compact]{font-size:15px;line-height:1.4}
+  [data-density=compact] :is(.section,.module){padding:16px 18px;margin-top:14px}
+  [data-density=compact] .concept{padding:9px 12px}
+  [data-density=compact] main :is(p,li){margin-top:4px;margin-bottom:4px}
+}
+@media screen and (min-width:1200px){
+  [data-columns=two] .layout{max-width:1900px}
+  [data-columns=two] main{max-width:none}
+  [data-columns=two] :is(.concepts,.cards,.examples){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit}button,select,input[type=search]{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent);background:var(--soft)}input[type=search]{width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:20px;z-index:5;background:var(--card);padding:10px}.skip:focus{top:12px}
+.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 30px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:.86rem;padding-right:8px}
+.site-links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}.site-links a{border:1px solid var(--line);padding:3px 9px;border-radius:6px;text-decoration:none}
+.site-links [aria-current]{background:var(--ink);color:var(--card)}.search-label{display:block;font-weight:600;margin-bottom:4px}
+.search-results a{display:block;padding:5px 2px;border-bottom:1px solid var(--line)}.search-results p{margin:6px 0;color:var(--muted)}
+nav#chapter-nav{margin-top:12px}nav#chapter-nav a{display:block;text-decoration:none;padding:5px 8px;border-radius:6px;line-height:1.35}
+nav#chapter-nav a:hover,nav#chapter-nav a.active{background:var(--soft)}nav#chapter-nav .small{font-size:.8rem;padding-left:20px;color:var(--muted)}
+#contents-toggle{display:none}aside>#print{margin-top:14px}
+main{min-width:0;max-width:1060px;padding-bottom:60px}
+.theme-controls{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;font-size:.82rem}.theme-controls [role=status]{color:var(--muted)}.theme-controls [role=status]:empty{display:none}
+.theme-controls button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.report-heading h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:4px 0 10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;color:var(--accent);margin:0}
+.gist{font-size:1.04rem;max-width:80ch}.lead-line,.legend{font-size:.9rem;color:var(--muted);margin:6px 0}
+.facet-key{font-weight:700}.facet-key.math{color:var(--math)}.facet-key.example{color:var(--example)}.facet-key.trap{color:var(--trap)}
+.section,.module{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-top:22px}
+.module-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}.module-head h2,.section h2{font-size:1.6rem;line-height:1.2;margin:4px 0 8px}
+.toc ol{padding-left:22px}.toc li{margin:6px 0}
+h3{font-size:1.18rem;margin:22px 0 10px}.topic>h3{border-left:4px solid var(--accent);padding-left:10px}
+.concepts,.cards,.examples{display:grid;grid-template-columns:1fr;gap:12px}
+.concept{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0;overflow-wrap:anywhere}
+.concept h4{margin:0 0 4px;font-size:1.03rem}.concept .def{margin:0 0 6px;font-weight:500}
+.points{margin:4px 0 8px;padding-left:20px}.points li{margin:4px 0}.facet{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--line);font-size:.95rem}.facet b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}.facet p{margin:2px 0}.facet ol{margin:2px 0;padding-left:20px}.facet li{margin:2px 0}
+.facet.math{border-color:var(--math)}.facet.example{border-color:var(--example)}.facet.trap{border-color:var(--trap)}.facet.math b{color:var(--math)}.facet.example b{color:var(--example)}.facet.trap b{color:var(--trap)}
+.facet.math{font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;list-style:none;padding:0;margin:8px 0 0;font-size:.85rem}
+.flow li{background:var(--soft);border-radius:6px;padding:3px 9px}.flow li:not(:last-child)::after{content:'→';margin-left:8px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45}caption{text-align:left;padding:10px 12px;font-weight:700}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--ink);color:#fff}tbody th{font-weight:650}
+tbody tr:last-child :is(td,th){border-bottom:0}
+details{border:1px solid var(--line);border-radius:9px;padding:9px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:8px}
+.checks .check summary{font-weight:500}.check p{margin:4px 0}
+.concept-figure{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafcfd}.concept-figure h3{margin:0 0 8px}
+.mini-figure{margin:10px 0 6px;padding:8px 8px 6px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe}.mini-figure svg{width:100%;height:auto;margin:0 auto}.mini-figure figcaption{margin:6px 2px 0;font-size:.84rem;line-height:1.4}
+.diagram-scroll{overflow-x:auto}.diagram-scroll svg{min-width:600px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+figcaption,.muted{color:var(--muted);font-size:.86rem}.print-hint{display:none}
+.source-section{font-size:.84rem}.source-section li{overflow-wrap:anywhere}.footer{font-size:.84rem;color:var(--muted);margin-top:24px}
+.part-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}.part-card h3{margin:0 0 6px}.part-card p{margin:6px 0}.part-card li{margin:4px 0;font-size:.92rem}
+.notice{border-left:4px solid #ad741d;background:#fff5df;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.9rem}
+.key-points li{margin:5px 0}.pitfalls{border-left:4px solid var(--trap);padding:4px 14px;margin-top:12px}.pitfalls h3{margin:6px 0;font-size:1rem;color:var(--trap)}
+article.example{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0}article.example h3{margin:0 0 6px;font-size:1.02rem}article.example h4{margin:10px 0 4px;font-size:.85rem;color:var(--muted)}
+pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;margin:6px 0}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 7px;border-radius:20px;vertical-align:middle}
+@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px}}
+@media(max-width:760px){
+  .layout{display:block;padding:10px}aside{position:static;max-height:none;padding:0 0 10px}
+  .interactive-ready #contents-toggle{display:inline-block;margin-top:10px}.interactive-ready:not(.contents-open) #chapter-nav{display:none}
+  .section,.module{padding:16px 14px}.module-head h2,.section h2{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  @page{size:A4;margin:14mm}:root{font-size:10pt;background:#fff;color:#111}
+  .layout{display:block;padding:0;max-width:none}aside,.theme-controls,.skip,.source-section{display:none!important}
+  main{max-width:none;padding:0}.section,.module{border:0;padding:0;margin:14px 0}.module{break-before:page}
+  .concepts{display:block}.concept,article.example,.concept-figure,.mini-figure,table,.check{break-inside:avoid;margin-bottom:6px}h2,h3,h4{break-after:avoid}
+  .diagram-scroll svg{min-width:0;max-height:80mm}.mini-figure svg{max-height:62mm;width:auto;max-width:100%}thead th{background:#e9edf0;color:#111}a{color:#111}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.5pt}
+}
+
+.summary-head h1{font-size:1.5rem;margin:2px 0 4px}.summary-head p{margin:2px 0;font-size:.88rem}
+.summary{columns:3 260px;column-gap:20px;column-rule:1px solid var(--line);font-size:.9rem;line-height:1.35}
+.summary h2{font-size:1rem;margin:10px 0 3px;padding:2px 6px;background:var(--ink);color:var(--card);border-radius:4px;break-after:avoid}
+.summary h2:first-child{margin-top:0}.summary h3{font-size:.86rem;margin:6px 0 2px;color:var(--accent);break-after:avoid}
+.summary ul{list-style:none;margin:0;padding:0}.summary li{margin:0 0 3px;break-inside:avoid}.summary li a{font-weight:700}
+@media(max-width:760px){.summary{columns:1}}
+@media print{
+  @page{size:A4;margin:8mm}:root{font-size:10.75pt;line-height:1.22}
+  main{max-width:none}.summary-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px solid #111;margin-bottom:4px}
+  .summary-head h1{font-size:1.45em;margin:0}.summary-head .print-hide,.footer{display:none}.summary-head p{font-size:.95em}
+  .summary{columns:3;column-gap:3.5mm;column-rule:.4pt solid #999;font-size:1em;line-height:1.22}
+  .summary h2{font-size:1.06em;margin:4px 0 1px;padding:1px 4px;background:#e4e9ee;color:#111}
+  .summary h3{font-size:1em;margin:3px 0 0;color:#00524e}.summary li{margin:0 0 1.5px}.summary a{color:#111;text-decoration:none}
+}</style><script>(() => {
+  'use strict';
+  const settings = [
+    {key:'aml-cheatsheets-theme',attribute:'theme',off:'light',on:'dark',id:'theme-toggle',label:'Dark mode'},
+    {key:'aml-cheatsheets-density',attribute:'density',off:'comfortable',on:'compact',id:'density-toggle',label:'Compact text'},
+    {key:'aml-cheatsheets-columns',attribute:'columns',off:'one',on:'two',id:'columns-toggle',label:'Two columns'}
+  ];
+  const root = document.documentElement;
+  let notice = '';
+  let controls;
+  const valid = (setting,value) => value === setting.off || value === setting.on;
+  const storageFailure = error => {
+    if (!(error instanceof DOMException) || !['SecurityError','QuotaExceededError'].includes(error.name)) throw error;
+    console.warn('Report display preference could not be saved or read.', error);
+    notice = 'Preferences apply to this page only; browser storage is unavailable.';
+  };
+  for (const setting of settings) {
+    let saved;
+    try { saved = localStorage.getItem(setting.key); } catch (error) { storageFailure(error); }
+    if (saved !== null && saved !== undefined && !valid(setting,saved)) {
+      console.warn(`Ignoring an unrecognized saved ${setting.label} preference.`);
+      notice = 'A saved display preference was unrecognized; using its default.';
+    }
+    root.dataset[setting.attribute] = valid(setting,saved) ? saved : setting.off;
+  }
+  const updateControls = () => {
+    if (!controls) return;
+    for (const setting of settings) {
+      controls.querySelector(`#${setting.id}`).setAttribute('aria-pressed', String(root.dataset[setting.attribute] === setting.on));
+    }
+    controls.querySelector('[role="status"]').textContent = notice;
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    controls = document.createElement('div');
+    controls.className = 'theme-controls';
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','Reading preferences');
+    for (const setting of settings) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = setting.id;
+      button.textContent = setting.label;
+      if (setting.attribute === 'columns') button.title = 'Side-by-side reading on screens at least 1200 pixels wide; narrow screens stay single-column.';
+      button.addEventListener('click', () => {
+        root.dataset[setting.attribute] = root.dataset[setting.attribute] === setting.on ? setting.off : setting.on;
+        try {
+          localStorage.setItem(setting.key, root.dataset[setting.attribute]);
+          notice = '';
+        } catch (error) { storageFailure(error); }
+        updateControls();
+      });
+      controls.append(button);
+    }
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    controls.append(status);
+    document.querySelector('.report-heading').prepend(controls);
+    updateControls();
+  });
+  window.addEventListener('storage', event => {
+    const changed = settings.filter(setting=>event.key===setting.key || event.key===null);
+    if (!changed.length) return;
+    notice = '';
+    for (const setting of changed) {
+      if (event.newValue !== null && !valid(setting,event.newValue)) {
+        console.warn(`Ignoring an unrecognized ${setting.label} preference from another tab.`);
+        notice = 'A saved display preference was unrecognized; keeping the current setting.';
+      } else {
+        root.dataset[setting.attribute] = event.newValue || setting.off;
+      }
+    }
+    updateControls();
+  });
+})();
+</script></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="layout">
+<aside aria-label="Navigation"><div class="site-links"><a href="../index.html">Home</a><a href="../01-advanced-machine-learning/cheatsheet.html">Part 1</a><a href="../02-deep-learning-for-generative-ai/cheatsheet.html">Part 2</a><a href="../03-designing-genai-systems/cheatsheet.html" aria-current="page">Part 3</a><a href="../04-agentic-ai-systems/cheatsheet.html">Part 4</a><a href="../coding/python.html">Python</a><a href="../coding/sql.html">SQL</a></div>
+<label class="search-label" for="search">Search this page</label><input type="search" id="search" autocomplete="off" placeholder="e.g. recall, LoRA, slicing">
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<button type="button" id="contents-toggle" aria-expanded="false" aria-controls="chapter-nav">Contents</button>
+<nav id="chapter-nav" aria-label="Page contents"><a href="cheatsheet.html">Full cheatsheet</a><a href="two-page-summary.pdf">PDF version</a><a href="#basics">Basics</a><a href="#M1">M1 · Introduction to GenAI Systems</a><a href="#M2">M2 · System Design and Frameworks for GenAI Applications</a><a href="#M3">M3 · Model Adaptation, Fine-Tuning and Evaluation</a><a href="#M4">M4 · RAG Architectures</a></nav><button type="button" id="print">Print / PDF</button></aside>
+<main id="main"><header class="report-heading summary-head"><div><p class="eyebrow print-hide">Part 3 · two-page summary</p><h1>Designing GenAI Systems</h1></div>
+    <p>Every topic in one line. Click a term to open its detailed card in the <a href="cheatsheet.html">full cheatsheet</a>.</p></header>
+  <div class="summary" id="summary"><section id="basics"><h2>Basics</h2><ul><li><a href="cheatsheet.html#basics-large-language-model-llm">Large Language Model (LLM)</a> — It predicts next-token probabilities; application code, not prompts, must enforce rules.</li><li><a href="cheatsheet.html#basics-token-and-token-cost">Token and token cost</a> — Cost is input tokens × input price plus output tokens × output price.</li><li><a href="cheatsheet.html#basics-context-and-context-window">Context and context window</a> — Context helps only the current call; it never changes the model&#39;s weights.</li><li><a href="cheatsheet.html#basics-embedding">Embedding</a> — Nearby vectors mean related meaning, not correctness, freshness or permission.</li><li><a href="cheatsheet.html#basics-latency-and-throughput">Latency and throughput</a> — Fix the slowest span first; streaming improves perceived speed, not total work.</li></ul></section>
+    <section id="M1"><h2>M1 · Introduction to GenAI Systems</h2><h3>Responsibility layers, prompts and Model Context Protocol</h3><ul><li><a href="cheatsheet.html#M1-five-responsibility-layers">Five responsibility layers</a> — Prompt, model, tooling/context, application and governance each own different responsibilities.</li><li><a href="cheatsheet.html#M1-prompt-as-interface-and-control-surface">Prompt as interface and control surface</a> — Prompts steer behavior at runtime but are requests, not enforced access control.</li><li><a href="cheatsheet.html#M1-model-context-protocol-mcp">Model Context Protocol (MCP)</a> — A standard interface for tools and resources; it grants no trust or permission.</li><li><a href="cheatsheet.html#M1-model-to-tool-control-boundary">Model-to-tool control boundary</a> — The model proposes actions; separate code validates, authorizes and executes them.</li></ul><h3>Generative design and prompting patterns</h3><ul><li><a href="cheatsheet.html#M1-generative-vs-classifier-service">Generative vs classifier service</a> — Open-ended outputs need content, format and safety checks beyond a fixed label set.</li><li><a href="cheatsheet.html#M1-prompt-template-and-instruction-hierarchy">Prompt template and instruction hierarchy</a> — Retrieved text is evidence and must never override higher-priority instructions.</li><li><a href="cheatsheet.html#M1-zero-shot-and-few-shot-prompting">Zero-shot and few-shot prompting</a> — Examples demonstrate the task but cost tokens and are not always better.</li><li><a href="cheatsheet.html#M1-chain-of-thought-cot-prompting">Chain-of-Thought (CoT) prompting</a> — Step-by-step reasoning helps multi-step tasks and does not require few-shot examples.</li><li><a href="cheatsheet.html#M1-tree-of-thoughts-tot-multi-prompt-self-consistency">Tree of Thoughts (ToT), multi-prompt, self-consistency</a> — Branching or voting over several answers gives a signal, not proof of truth.</li><li><a href="cheatsheet.html#M1-role-explicit-instruction-and-dynamic-prompting">Role, explicit-instruction and dynamic prompting</a> — Role sets a persona, instruction sets constraints, and dynamic adapts at runtime.</li></ul><h3>Multimodal input and choosing model and hosting</h3><ul><li><a href="cheatsheet.html#M1-multimodal-model-and-temporal-reasoning">Multimodal model and temporal reasoning</a> — Event order in video needs reasoning across frames, not frame-by-frame recognition.</li><li><a href="cheatsheet.html#M1-six-image-prompting-styles">Six image-prompting styles</a> — Descriptive, analytical, comparative, role, grounded and sequential prompts; wording cannot add missing evidence.</li><li><a href="cheatsheet.html#M1-managed-proprietary-api-vs-open-weight-self-hosting">Managed proprietary API vs open-weight self-hosting</a> — Managed APIs trade access to weights and architecture for operational convenience.</li></ul><h3>Evaluation, robustness and reducing hallucination</h3><ul><li><a href="cheatsheet.html#M1-layered-evaluation-and-llm-as-a-judge">Layered evaluation and LLM-as-a-judge</a> — Run deterministic checks first, and calibrate any judge model against human labels.</li><li><a href="cheatsheet.html#M1-robustness-and-red-teaming">Robustness and red teaming</a> — Passing routine checks does not prove adversarial robustness; combine testing methods.</li><li><a href="cheatsheet.html#M1-reducing-hallucination-unsupported-answers">Reducing hallucination (unsupported answers)</a> — Grounding, calibration, refusal, consistency checks and attribution each help; none guarantees truth.</li></ul></section><section id="M2"><h2>M2 · System Design and Frameworks for GenAI Applications</h2><h3>Sampling settings and text metrics</h3><ul><li><a href="cheatsheet.html#M2-logits-and-temperature">Logits and temperature</a> — Lower temperature makes output more deterministic, but not more accurate.</li><li><a href="cheatsheet.html#M2-top-p-nucleus-sampling">Top-p (nucleus) sampling</a> — Sample only from the smallest token set whose probabilities reach p.</li><li><a href="cheatsheet.html#M2-bleu-rouge-and-bertscore">BLEU, ROUGE and BERTScore</a> — BLEU is n-gram precision, ROUGE overlap recall, BERTScore semantic similarity; none checks facts.</li></ul><h3>Tool calling, structured outputs and parsers</h3><ul><li><a href="cheatsheet.html#M2-tool-function-calling">Tool (function) calling</a> — The model proposes a call; the application validates, authorizes and executes it.</li><li><a href="cheatsheet.html#M2-structured-outputs-schemas-and-output-parsers">Structured outputs, schemas and output parsers</a> — A valid schema guarantees shape only, and parsers still need format instructions.</li></ul><h3>LangChain: runnables, chat prompts, loaders, memory</h3><ul><li><a href="cheatsheet.html#M2-langchain-runnables-and-langchain-expression-language-lcel">LangChain runnables and LangChain Expression Language (LCEL)</a> — Runnables share one interface, and prompt | model | parser pipes outputs forward.</li><li><a href="cheatsheet.html#M2-chatprompttemplate-and-role-tagged-messages">ChatPromptTemplate and role-tagged messages</a> — A chat template produces role-tagged messages, not a single plain string.</li><li><a href="cheatsheet.html#M2-document-loaders-and-session-isolated-history">Document loaders and session-isolated history</a> — One history per session ID isolates chats, but in-memory storage is lost on restart.</li></ul><h3>Production behavior and a local RAG app</h3><ul><li><a href="cheatsheet.html#M2-callbacks-tracing-and-regression-tests">Callbacks, tracing and regression tests</a> — Traces show which step is slow or failing; regression tests catch behavior changes.</li><li><a href="cheatsheet.html#M2-streaming-vs-batching">Streaming vs batching</a> — Streaming improves perceived latency, batching improves throughput; neither reduces one request&#39;s work.</li><li><a href="cheatsheet.html#M2-local-rag-application-stack">Local RAG application stack</a> — Ingestion runs when documents change; changing the embedding model requires re-embedding.</li></ul></section><section id="M3"><h2>M3 · Model Adaptation, Fine-Tuning and Evaluation</h2><h3>Choosing the intervention; PEFT and LoRA</h3><ul><li><a href="cheatsheet.html#M3-prompting-vs-rag-vs-fine-tuning">Prompting vs RAG vs fine-tuning</a> — Fix missing knowledge with retrieval and wrong behavior or style with training.</li><li><a href="cheatsheet.html#M3-low-rank-adaptation-lora-and-peft">Low-Rank Adaptation (LoRA) and PEFT</a> — LoRA trains two small rank-r matrices, W + (α/r)·B·A, with W frozen.</li></ul><h3>Training objectives, memory and efficiency</h3><ul><li><a href="cheatsheet.html#M3-pretraining-vs-supervised-fine-tuning-sft">Pretraining vs Supervised Fine-Tuning (SFT)</a> — Use SFT on curated input-response pairs to fix tone and structure.</li><li><a href="cheatsheet.html#M3-training-memory-components">Training memory components</a> — Weights, activations, gradients and optimizer state all consume memory; LoRA shrinks only some.</li><li><a href="cheatsheet.html#M3-parallelism-and-zero-redundancy-optimizer-zero">Parallelism and Zero Redundancy Optimizer (ZeRO)</a> — Data parallelism splits examples, model parallelism splits the model, ZeRO partitions training state.</li><li><a href="cheatsheet.html#M3-quantization-mixed-precision-qlora-and-flashattention">Quantization, mixed precision, QLoRA and FlashAttention</a> — Fewer bits or smarter memory access save resources; FlashAttention stays exact.</li></ul><h3>Adaptation workflow and preference alignment</h3><ul><li><a href="cheatsheet.html#M3-supervised-adaptation-workflow">Supervised adaptation workflow</a> — Hold out evaluation data and test a reloaded adapter for regressions and safety.</li><li><a href="cheatsheet.html#M3-overfitting-generalization-gap">Overfitting (generalization gap)</a> — Great on training data but weak on new inputs means overfitting.</li><li><a href="cheatsheet.html#M3-reinforcement-learning-from-human-feedback-rlhf-with-ppo">Reinforcement Learning from Human Feedback (RLHF) with PPO</a> — Human comparisons train a reward model, which then guides policy optimization.</li><li><a href="cheatsheet.html#M3-direct-preference-optimization-dpo">Direct Preference Optimization (DPO)</a> — Learns directly from chosen and rejected pairs against a frozen reference model.</li><li><a href="cheatsheet.html#M3-group-relative-policy-optimization-grpo">Group Relative Policy Optimization (GRPO)</a> — Each sampled answer is scored against its group&#39;s average reward, without a value model.</li><li><a href="cheatsheet.html#M3-training-stability-and-preference-accuracy">Training stability and preference accuracy</a> — Clipping, warm-up and early stopping stabilize training; measure preference accuracy on held-out pairs.</li></ul><h3>Reliability and observability in production</h3><ul><li><a href="cheatsheet.html#M3-multiple-valid-outputs">Multiple valid outputs</a> — Score factuality and coverage, because several differently worded answers can be correct.</li><li><a href="cheatsheet.html#M3-reliability-and-runtime-safeguards">Reliability and runtime safeguards</a> — Handle failures and refusals explicitly; alignment alone cannot make an application reliable.</li><li><a href="cheatsheet.html#M3-observability">Observability</a> — Logs of prompts, versions, latency and failures enable monitoring and diagnosis, not fixes.</li></ul></section><section id="M4"><h2>M4 · RAG Architectures</h2><h3>Vector similarity and nearest-neighbor search</h3><ul><li><a href="cheatsheet.html#M4-euclidean-distance">Euclidean distance</a> — Straight-line distance √Σ(aᵢ − bᵢ)²; smaller is nearer and vector length matters.</li><li><a href="cheatsheet.html#M4-cosine-similarity">Cosine similarity</a> — The value a·b / (‖a‖‖b‖) measures direction only, ignoring vector length.</li><li><a href="cheatsheet.html#M4-approximate-nearest-neighbor-ann-search">Approximate Nearest Neighbor (ANN) search</a> — Trades a small accuracy loss for speed; it does not improve embeddings.</li><li><a href="cheatsheet.html#M4-umap-and-k-means-embedding-exploration">UMAP and k-means embedding exploration</a> — Plots and clusters aid exploration but distort geometry and do not prove retrieval quality.</li></ul><h3>RAG pipeline: ingestion, chunking, storage, retrieval types</h3><ul><li><a href="cheatsheet.html#M4-retrieval-augmented-generation-rag">Retrieval-Augmented Generation (RAG)</a> — Retrieved evidence grounds the answer; generation cannot use evidence never retrieved.</li><li><a href="cheatsheet.html#M4-chunking-strategies-and-overlap">Chunking strategies and overlap</a> — Both fixed and sliding chunks are fixed-length; only sliding windows overlap.</li><li><a href="cheatsheet.html#M4-vector-stores-and-upserts">Vector stores and upserts</a> — Upsert inserts or updates by ID; deletions and permissions must reach the index.</li><li><a href="cheatsheet.html#M4-dense-sparse-bm25-and-hybrid-retrieval">Dense, sparse (BM25) and hybrid retrieval</a> — Use hybrid when both meaning and exact identifiers or terms matter.</li><li><a href="cheatsheet.html#M4-cross-encoder-reranking">Cross-encoder reranking</a> — Jointly scores query-passage pairs; accurate but costly, so rerank only a few candidates.</li></ul><h3>Online retrieval: ranking, synthesis and evaluation</h3><ul><li><a href="cheatsheet.html#M4-top-k-and-metadata-filters">Top-k and metadata filters</a> — Larger k never lowers recall for a fixed ranking; precision may fall.</li><li><a href="cheatsheet.html#M4-reciprocal-rank-fusion-rrf">Reciprocal Rank Fusion (RRF)</a> — Adds 1/(c + rank) across lists, avoiding incomparable raw score scales.</li><li><a href="cheatsheet.html#M4-maximal-marginal-relevance-mmr">Maximal Marginal Relevance (MMR)</a> — Balances relevance against redundancy so results cover different aspects.</li><li><a href="cheatsheet.html#M4-response-synthesis-stuff-map-reduce-refine-tree">Response synthesis: stuff, map-reduce, refine, tree</a> — Stuff, map-reduce, refine and tree trade context limits against lost cross-passage links.</li><li><a href="cheatsheet.html#M4-precision-k-recall-k-and-mean-reciprocal-rank-mrr">Precision@k, recall@k and Mean Reciprocal Rank (MRR)</a> — Precision@k measures noise, recall@k measures coverage, and MRR rewards an early first hit.</li><li><a href="cheatsheet.html#M4-faithfulness-answer-relevance-and-ragas">Faithfulness, answer relevance and RAGAS</a> — Faithfulness means supported by the given context, which is not the same as true.</li></ul><h3>LlamaIndex: nodes, indexes and query engines</h3><ul><li><a href="cheatsheet.html#M4-llamaindex-documents-and-nodes">LlamaIndex documents and nodes</a> — Documents hold sources; nodes are smaller linked chunks used for retrieval.</li><li><a href="cheatsheet.html#M4-vectorstoreindex">VectorStoreIndex</a> — It connects embeddings, documents and retrieval; it is not a thin wrapper.</li><li><a href="cheatsheet.html#M4-query-engine-and-response-modes">Query engine and response modes</a> — A retriever, post-processors and a synthesizer form separate, diagnosable stages.</li></ul><h3>Advanced RAG: query transforms, compression, architectures, caching</h3><ul><li><a href="cheatsheet.html#M4-query-rewriting-multi-query-and-step-back">Query rewriting, multi-query and step-back</a> — Reformulating queries can improve recall but may drift from the user&#39;s intent.</li><li><a href="cheatsheet.html#M4-hypothetical-document-embeddings-hyde">Hypothetical Document Embeddings (HyDE)</a> — Search with an embedded hypothetical answer, whose invented facts are never evidence.</li><li><a href="cheatsheet.html#M4-rag-architectures-and-context-compression">RAG architectures and context compression</a> — Agentic or graph RAG adds control, not guaranteed quality; compression can drop exceptions.</li><li><a href="cheatsheet.html#M4-multimodal-rag">Multimodal RAG</a> — Use text conversion, shared embeddings or late fusion, and evaluate visual content too.</li><li><a href="cheatsheet.html#M4-caching-and-cache-augmented-generation-cag">Caching and Cache-Augmented Generation (CAG)</a> — A KV cache is not an answer cache; caches need invalidation and permission checks.</li></ul></section></div><p class="footer">Text and diagrams licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></main></div>
+<script>(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const openAncestors = node => { for (let n = node?.parentElement; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; };
+
+  $('#print').addEventListener('click', () => window.print());
+
+  document.body.classList.add('interactive-ready');
+  const toggle = $('#contents-toggle'), mobile = matchMedia('(max-width:760px)');
+  const closeContents = () => {
+    document.body.classList.remove('contents-open');
+    toggle.setAttribute('aria-expanded', String(!mobile.matches));
+  };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(document.body.classList.toggle('contents-open'))));
+  $('#chapter-nav').addEventListener('click', event => { if (event.target.closest('a') && mobile.matches) closeContents(); });
+  mobile.addEventListener('change', closeContents);
+  closeContents();
+
+  // Printing shows hidden answers and solutions, but not the long lesson-link lists.
+  let printed = [];
+  window.addEventListener('beforeprint', () => {
+    printed = $$('details:not(.source-section)').filter(d => !d.open);
+    printed.forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => { printed.forEach(d => { d.open = false; }); printed = []; });
+
+  const searchable = $$('.concept, .module-head, article.example, .part-card, .topic > h3, .checks .check, .summary li');
+  const results = $('#search-results');
+  $('#search').addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) return;
+    const found = searchable.filter(node => node.textContent.toLowerCase().includes(query));
+    const count = document.createElement('p');
+    count.textContent = `${found.length} match${found.length === 1 ? '' : 'es'}`;
+    results.append(count);
+    for (const node of found.slice(0, 30)) {
+      const target = node.id ? node : node.closest('[id]');
+      if (!target) continue;
+      const link = document.createElement('a');
+      link.href = `#${target.id}`;
+      link.textContent = ($('h2,h3,h4,summary', node) || node).textContent.trim().slice(0, 90);
+      link.addEventListener('click', () => openAncestors(target));
+      results.append(link);
+    }
+  });
+
+  const revealHash = () => openAncestors(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener('hashchange', revealHash);
+  revealHash();
+
+  if ('IntersectionObserver' in window) {
+    const links = $$('#chapter-nav a');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+      }
+    }, { rootMargin: '-8% 0px -70% 0px' });
+    $$('main section[id]').forEach(section => observer.observe(section));
+  }
+})();
+</script></body></html>

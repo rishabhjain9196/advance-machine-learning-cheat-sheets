@@ -1,0 +1,407 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL coding: select, filter, and reason</title><meta name="description" content="SELECT … WHERE first, then sorting, grouping, and small extensions."><style>:root{color-scheme:light;--ink:#172b3a;--muted:#55687a;--paper:#f4f6f8;--card:#fff;--line:#d7dfe5;--accent:#006c67;--soft:#e7f2f1;
+  --idea:#1d5fa8;--math:#6a3fa0;--example:#8a5a00;--trap:#a3361b;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.55}
+@media screen{
+  :root[data-theme=dark]{color-scheme:dark;--ink:#e5edf5;--muted:#b0c0ce;--paper:#101820;--card:#182430;--line:#3c5061;--accent:#7adfd1;--soft:#1b3a3b;
+    --idea:#8cc4ff;--math:#d2b2ff;--example:#f0c870;--trap:#ffab8f}
+  [data-theme=dark] :is(.concept-figure,.mini-figure,pre){background:var(--paper)}
+  [data-theme=dark] svg{background:#f8fbfc;border-radius:8px;color-scheme:light}
+  [data-theme=dark] thead th{background:#263d50}
+  [data-theme=dark] .notice{background:#3b3020}
+  :root[data-density=compact]{font-size:15px;line-height:1.4}
+  [data-density=compact] :is(.section,.module){padding:16px 18px;margin-top:14px}
+  [data-density=compact] .concept{padding:9px 12px}
+  [data-density=compact] main :is(p,li){margin-top:4px;margin-bottom:4px}
+}
+@media screen and (min-width:1200px){
+  [data-columns=two] .layout{max-width:1900px}
+  [data-columns=two] main{max-width:none}
+  [data-columns=two] :is(.concepts,.cards,.examples){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit}button,select,input[type=search]{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent);background:var(--soft)}input[type=search]{width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:20px;z-index:5;background:var(--card);padding:10px}.skip:focus{top:12px}
+.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 30px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:.86rem;padding-right:8px}
+.site-links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}.site-links a{border:1px solid var(--line);padding:3px 9px;border-radius:6px;text-decoration:none}
+.site-links [aria-current]{background:var(--ink);color:var(--card)}.search-label{display:block;font-weight:600;margin-bottom:4px}
+.search-results a{display:block;padding:5px 2px;border-bottom:1px solid var(--line)}.search-results p{margin:6px 0;color:var(--muted)}
+nav#chapter-nav{margin-top:12px}nav#chapter-nav a{display:block;text-decoration:none;padding:5px 8px;border-radius:6px;line-height:1.35}
+nav#chapter-nav a:hover,nav#chapter-nav a.active{background:var(--soft)}nav#chapter-nav .small{font-size:.8rem;padding-left:20px;color:var(--muted)}
+#contents-toggle{display:none}aside>#print{margin-top:14px}
+main{min-width:0;max-width:1060px;padding-bottom:60px}
+.theme-controls{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;font-size:.82rem}.theme-controls [role=status]{color:var(--muted)}.theme-controls [role=status]:empty{display:none}
+.theme-controls button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.report-heading h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:4px 0 10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;color:var(--accent);margin:0}
+.gist{font-size:1.04rem;max-width:80ch}.lead-line,.legend{font-size:.9rem;color:var(--muted);margin:6px 0}
+.facet-key{font-weight:700}.facet-key.math{color:var(--math)}.facet-key.example{color:var(--example)}.facet-key.trap{color:var(--trap)}
+.section,.module{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-top:22px}
+.module-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}.module-head h2,.section h2{font-size:1.6rem;line-height:1.2;margin:4px 0 8px}
+.toc ol{padding-left:22px}.toc li{margin:6px 0}
+h3{font-size:1.18rem;margin:22px 0 10px}.topic>h3{border-left:4px solid var(--accent);padding-left:10px}
+.concepts,.cards,.examples{display:grid;grid-template-columns:1fr;gap:12px}
+.concept{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0;overflow-wrap:anywhere}
+.concept h4{margin:0 0 4px;font-size:1.03rem}.concept .def{margin:0 0 6px;font-weight:500}
+.points{margin:4px 0 8px;padding-left:20px}.points li{margin:4px 0}.facet{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--line);font-size:.95rem}.facet b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}.facet p{margin:2px 0}.facet ol{margin:2px 0;padding-left:20px}.facet li{margin:2px 0}
+.facet.math{border-color:var(--math)}.facet.example{border-color:var(--example)}.facet.trap{border-color:var(--trap)}.facet.math b{color:var(--math)}.facet.example b{color:var(--example)}.facet.trap b{color:var(--trap)}
+.facet.math{font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;list-style:none;padding:0;margin:8px 0 0;font-size:.85rem}
+.flow li{background:var(--soft);border-radius:6px;padding:3px 9px}.flow li:not(:last-child)::after{content:'→';margin-left:8px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45}caption{text-align:left;padding:10px 12px;font-weight:700}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--ink);color:#fff}tbody th{font-weight:650}
+tbody tr:last-child :is(td,th){border-bottom:0}
+details{border:1px solid var(--line);border-radius:9px;padding:9px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:8px}
+.checks .check summary{font-weight:500}.check p{margin:4px 0}
+.concept-figure{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafcfd}.concept-figure h3{margin:0 0 8px}
+.mini-figure{margin:10px 0 6px;padding:8px 8px 6px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe}.mini-figure svg{width:100%;height:auto;margin:0 auto}.mini-figure figcaption{margin:6px 2px 0;font-size:.84rem;line-height:1.4}
+.diagram-scroll{overflow-x:auto}.diagram-scroll svg{min-width:600px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+figcaption,.muted{color:var(--muted);font-size:.86rem}.print-hint{display:none}
+.source-section{font-size:.84rem}.source-section li{overflow-wrap:anywhere}.footer{font-size:.84rem;color:var(--muted);margin-top:24px}
+.part-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}.part-card h3{margin:0 0 6px}.part-card p{margin:6px 0}.part-card li{margin:4px 0;font-size:.92rem}
+.notice{border-left:4px solid #ad741d;background:#fff5df;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.9rem}
+.key-points li{margin:5px 0}.pitfalls{border-left:4px solid var(--trap);padding:4px 14px;margin-top:12px}.pitfalls h3{margin:6px 0;font-size:1rem;color:var(--trap)}
+article.example{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0}article.example h3{margin:0 0 6px;font-size:1.02rem}article.example h4{margin:10px 0 4px;font-size:.85rem;color:var(--muted)}
+pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;margin:6px 0}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 7px;border-radius:20px;vertical-align:middle}
+@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px}}
+@media(max-width:760px){
+  .layout{display:block;padding:10px}aside{position:static;max-height:none;padding:0 0 10px}
+  .interactive-ready #contents-toggle{display:inline-block;margin-top:10px}.interactive-ready:not(.contents-open) #chapter-nav{display:none}
+  .section,.module{padding:16px 14px}.module-head h2,.section h2{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  @page{size:A4;margin:14mm}:root{font-size:10pt;background:#fff;color:#111}
+  .layout{display:block;padding:0;max-width:none}aside,.theme-controls,.skip,.source-section{display:none!important}
+  main{max-width:none;padding:0}.section,.module{border:0;padding:0;margin:14px 0}.module{break-before:page}
+  .concepts{display:block}.concept,article.example,.concept-figure,.mini-figure,table,.check{break-inside:avoid;margin-bottom:6px}h2,h3,h4{break-after:avoid}
+  .diagram-scroll svg{min-width:0;max-height:80mm}.mini-figure svg{max-height:62mm;width:auto;max-width:100%}thead th{background:#e9edf0;color:#111}a{color:#111}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.5pt}
+}
+</style><script>(() => {
+  'use strict';
+  const settings = [
+    {key:'aml-cheatsheets-theme',attribute:'theme',off:'light',on:'dark',id:'theme-toggle',label:'Dark mode'},
+    {key:'aml-cheatsheets-density',attribute:'density',off:'comfortable',on:'compact',id:'density-toggle',label:'Compact text'},
+    {key:'aml-cheatsheets-columns',attribute:'columns',off:'one',on:'two',id:'columns-toggle',label:'Two columns'}
+  ];
+  const root = document.documentElement;
+  let notice = '';
+  let controls;
+  const valid = (setting,value) => value === setting.off || value === setting.on;
+  const storageFailure = error => {
+    if (!(error instanceof DOMException) || !['SecurityError','QuotaExceededError'].includes(error.name)) throw error;
+    console.warn('Report display preference could not be saved or read.', error);
+    notice = 'Preferences apply to this page only; browser storage is unavailable.';
+  };
+  for (const setting of settings) {
+    let saved;
+    try { saved = localStorage.getItem(setting.key); } catch (error) { storageFailure(error); }
+    if (saved !== null && saved !== undefined && !valid(setting,saved)) {
+      console.warn(`Ignoring an unrecognized saved ${setting.label} preference.`);
+      notice = 'A saved display preference was unrecognized; using its default.';
+    }
+    root.dataset[setting.attribute] = valid(setting,saved) ? saved : setting.off;
+  }
+  const updateControls = () => {
+    if (!controls) return;
+    for (const setting of settings) {
+      controls.querySelector(`#${setting.id}`).setAttribute('aria-pressed', String(root.dataset[setting.attribute] === setting.on));
+    }
+    controls.querySelector('[role="status"]').textContent = notice;
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    controls = document.createElement('div');
+    controls.className = 'theme-controls';
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','Reading preferences');
+    for (const setting of settings) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = setting.id;
+      button.textContent = setting.label;
+      if (setting.attribute === 'columns') button.title = 'Side-by-side reading on screens at least 1200 pixels wide; narrow screens stay single-column.';
+      button.addEventListener('click', () => {
+        root.dataset[setting.attribute] = root.dataset[setting.attribute] === setting.on ? setting.off : setting.on;
+        try {
+          localStorage.setItem(setting.key, root.dataset[setting.attribute]);
+          notice = '';
+        } catch (error) { storageFailure(error); }
+        updateControls();
+      });
+      controls.append(button);
+    }
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    controls.append(status);
+    document.querySelector('.report-heading').prepend(controls);
+    updateControls();
+  });
+  window.addEventListener('storage', event => {
+    const changed = settings.filter(setting=>event.key===setting.key || event.key===null);
+    if (!changed.length) return;
+    notice = '';
+    for (const setting of changed) {
+      if (event.newValue !== null && !valid(setting,event.newValue)) {
+        console.warn(`Ignoring an unrecognized ${setting.label} preference from another tab.`);
+        notice = 'A saved display preference was unrecognized; keeping the current setting.';
+      } else {
+        root.dataset[setting.attribute] = event.newValue || setting.off;
+      }
+    }
+    updateControls();
+  });
+})();
+</script></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="layout">
+<aside aria-label="Navigation"><div class="site-links"><a href="../index.html">Home</a><a href="../01-advanced-machine-learning/cheatsheet.html">Part 1</a><a href="../02-deep-learning-for-generative-ai/cheatsheet.html">Part 2</a><a href="../03-designing-genai-systems/cheatsheet.html">Part 3</a><a href="../04-agentic-ai-systems/cheatsheet.html">Part 4</a><a href="../coding/python.html">Python</a><a href="../coding/sql.html" aria-current="page">SQL</a></div>
+<label class="search-label" for="search">Search this page</label><input type="search" id="search" autocomplete="off" placeholder="e.g. recall, LoRA, slicing">
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<button type="button" id="contents-toggle" aria-expanded="false" aria-controls="chapter-nav">Contents</button>
+<nav id="chapter-nav" aria-label="Page contents"><a href="#overview">How to use</a><a href="#dataset">1. Tables and the practice dataset</a><a href="#select-where">2. Highest priority: SELECT with WHERE</a><a href="#conditions">3. AND, OR, IN, BETWEEN, and LIKE</a><a href="#nulls">4. NULL is not zero or empty text</a><a href="#sorting">5. ORDER BY, ties, LIMIT, and DISTINCT</a><a href="#grouping">6. GROUP BY and HAVING</a><a href="#conditional">7. CASE: conditional counts</a><a href="#joins">8. Optional: joins and groups with no matches</a><a href="#group-winner">9. Optional: one row per group</a><a href="#practice">10. Try first: four SQL practice tasks</a><a href="#checklist">Before you submit</a></nav><button type="button" id="print">Print / PDF</button></aside>
+<main id="main"><header class="report-heading"><p class="eyebrow">Coding primer</p><h1>SQL coding: select, filter, and reason</h1><p class="gist">SELECT … WHERE first, then sorting, grouping, and small extensions.</p></header>
+  <section class="section" id="overview"><h2>How to use</h2><ul class="key-points"><li>Start with SELECT and WHERE, the most common short SQL task. Sorting, grouping, CASE, joins and window functions build on it.</li><li>Dialects differ: LIMIT, LIKE case sensitivity and window functions vary between database engines.</li><li>Every query runs independently on the sales dataset below, verified with SQLite.</li></ul><details id="setup"><summary>SQLite setup for the practice tables (run once)</summary><pre tabindex="0" role="region" aria-label="sql code"><code>CREATE TABLE sales (
+    id INTEGER PRIMARY KEY,
+    region TEXT NOT NULL,
+    product TEXT NOT NULL,
+    amount INTEGER,
+    status TEXT NOT NULL
+);
+INSERT INTO sales VALUES
+    (1, &#39;East&#39;, &#39;Book&#39;, 100, &#39;paid&#39;),
+    (2, &#39;East&#39;, &#39;Pen&#39;, 40, &#39;paid&#39;),
+    (3, &#39;West&#39;, &#39;Book&#39;, 80, &#39;paid&#39;),
+    (4, &#39;West&#39;, &#39;Pen&#39;, 20, &#39;cancelled&#39;),
+    (5, &#39;East&#39;, &#39;Book&#39;, NULL, &#39;pending&#39;),
+    (6, &#39;North&#39;, &#39;Book&#39;, 100, &#39;paid&#39;),
+    (7, &#39;North&#39;, &#39;Pen&#39;, 60, &#39;paid&#39;),
+    (8, &#39;West&#39;, &#39;Book&#39;, 80, &#39;paid&#39;),
+    (9, &#39;East&#39;, &#39;Pen&#39;, 0, &#39;paid&#39;);
+CREATE TABLE regions (
+    region TEXT PRIMARY KEY,
+    manager TEXT NOT NULL
+);
+INSERT INTO regions VALUES
+    (&#39;East&#39;, &#39;Manager E&#39;),
+    (&#39;West&#39;, &#39;Manager W&#39;),
+    (&#39;North&#39;, &#39;Manager N&#39;),
+    (&#39;South&#39;, &#39;Manager S&#39;);</code></pre></details></section>
+  <section class="section" id="dataset"><h2>1. Tables and the practice dataset</h2><ul class="key-points"><li>One sales row = one transaction; id is unique. Rows 3 and 8 share values but are distinct transactions, not corrupt duplicates.</li><li>NULL = unknown amount; 0 = known zero.</li><li>regions includes South (no sales) for the LEFT JOIN example. Run the setup once in a fresh SQLite database.</li></ul>
+  <div class="examples"><article class="example" id="example-all-sales" data-example="sql"><h3>Inspect the nine source rows</h3><p>Select all columns, ordered by id.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, region, product, amount, status
+FROM sales
+ORDER BY id;</code></pre><h4>Trace</h4><ol><li>Without ORDER BY, row order is not guaranteed.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (9 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">region</th><th scope="col">product</th><th scope="col">amount</th><th scope="col">status</th></tr></thead>
+    <tbody><tr><td>1</td><td>East</td><td>Book</td><td>100</td><td>paid</td></tr><tr><td>2</td><td>East</td><td>Pen</td><td>40</td><td>paid</td></tr><tr><td>3</td><td>West</td><td>Book</td><td>80</td><td>paid</td></tr><tr><td>4</td><td>West</td><td>Pen</td><td>20</td><td>cancelled</td></tr><tr><td>5</td><td>East</td><td>Book</td><td><em>NULL</em></td><td>pending</td></tr><tr><td>6</td><td>North</td><td>Book</td><td>100</td><td>paid</td></tr><tr><td>7</td><td>North</td><td>Pen</td><td>60</td><td>paid</td></tr><tr><td>8</td><td>West</td><td>Book</td><td>80</td><td>paid</td></tr><tr><td>9</td><td>East</td><td>Pen</td><td>0</td><td>paid</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>region is a column; &#39;East&#39; is a text literal.</li><li>Follow platform rules on one vs several statements.</li></ul></div></section><section class="section" id="select-where"><h2>2. Highest priority: SELECT with WHERE</h2><ul class="key-points"><li>SELECT picks columns, FROM the table, WHERE the rows (condition must be true). Fewer columns does not mean fewer rows.</li><li>Operators: =, &lt;&gt;, &gt;, &gt;=, &lt;, &lt;=. Equality is =, not ==. Text uses single quotes: &#39;paid&#39;.</li><li>&gt;= 80 keeps 80; &gt; 80 drops it. Paid with amount &gt;= 80 → ids 1, 3, 6, 8.</li></ul>
+  <div class="examples"><article class="example" id="example-select-where" data-example="sql"><h3>Paid transactions worth at least 80</h3><p>id, region, amount for paid sales with amount &gt;= 80.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, region, amount
+FROM sales
+WHERE status = &#39;paid&#39; AND amount &gt;= 80
+ORDER BY id;</code></pre><h4>Trace</h4><ol><li>Row 2: 40 &lt; 80. Row 4: cancelled. Row 5: pending, NULL amount.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (4 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">region</th><th scope="col">amount</th></tr></thead>
+    <tbody><tr><td>1</td><td>East</td><td>100</td></tr><tr><td>3</td><td>West</td><td>80</td></tr><tr><td>6</td><td>North</td><td>100</td></tr><tr><td>8</td><td>West</td><td>80</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Return exactly the requested columns in order; avoid SELECT *.</li><li>Extra columns can fail an otherwise correct answer.</li></ul></div></section><section class="section" id="conditions"><h2>3. AND, OR, IN, BETWEEN, and LIKE</h2><ul class="key-points"><li>AND binds tighter than OR; parenthesize: status = &#39;paid&#39; AND (region = &#39;East&#39; OR region = &#39;West&#39;).</li><li>IN tests list membership. BETWEEN 40 AND 80 is inclusive: &gt;= 40 AND &lt;= 80.</li><li>LIKE: % = any number of characters, _ = exactly one; &#39;B%&#39; matches Book. Case sensitivity varies by engine.</li></ul>
+  <div class="examples"><article class="example" id="example-compound-filter" data-example="sql"><h3>Combine region, amount, and status filters</h3><p>Paid East/West sales with amount 40 to 80 inclusive.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, region, amount
+FROM sales
+WHERE status = &#39;paid&#39;
+  AND region IN (&#39;East&#39;, &#39;West&#39;)
+  AND amount BETWEEN 40 AND 80
+ORDER BY id;</code></pre><h4>Trace</h4><ol><li>East 40 and West 80 included: BETWEEN is inclusive.</li><li>North 60 fails region; West 20 fails status.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (3 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">region</th><th scope="col">amount</th></tr></thead>
+    <tbody><tr><td>2</td><td>East</td><td>40</td></tr><tr><td>3</td><td>West</td><td>80</td></tr><tr><td>8</td><td>West</td><td>80</td></tr></tbody></table></div></article><article class="example" id="example-like" data-example="sql"><h3>Products starting with B</h3><p>id and product for products starting with B.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, product
+FROM sales
+WHERE product LIKE &#39;B%&#39;
+ORDER BY id;</code></pre><h4>Trace</h4><ol><li>No status filter, so pending id 5 appears.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (5 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">product</th></tr></thead>
+    <tbody><tr><td>1</td><td>Book</td></tr><tr><td>3</td><td>Book</td></tr><tr><td>5</td><td>Book</td></tr><tr><td>6</td><td>Book</td></tr><tr><td>8</td><td>Book</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>paid AND East OR West lets unpaid West rows in.</li><li>IN (&#39;East,West&#39;) is one literal, not two.</li></ul></div></section><section class="section" id="nulls"><h2>4. NULL is not zero or empty text</h2><ul class="key-points"><li>NULL = unknown. Test with IS NULL / IS NOT NULL; = NULL is never true, and WHERE keeps only true rows.</li><li>COUNT(*) counts rows; COUNT(amount) skips NULL; SUM/AVG ignore NULL. Here: 9 rows, 8 known, sum 480, average 60.</li><li>COALESCE(amount, 0) changes meaning: AVG becomes 480/9. Use it only when the question says so.</li></ul>
+  <div class="examples"><article class="example" id="example-null-filter" data-example="sql"><h3>Find missing amounts explicitly</h3><p>Return rows with an unknown amount.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, region, amount
+FROM sales
+WHERE amount IS NULL
+ORDER BY id;</code></pre><h4>Trace</h4><ol><li>Id 9 has 0, not NULL, so it is excluded.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (1 row)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">region</th><th scope="col">amount</th></tr></thead>
+    <tbody><tr><td>5</td><td>East</td><td><em>NULL</em></td></tr></tbody></table></div></article><article class="example" id="example-null-aggregates" data-example="sql"><h3>Count rows vs known values</h3><p>Row count, known amounts, sum, and average.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT COUNT(*) AS row_count,
+       COUNT(amount) AS known_amounts,
+       SUM(amount) AS total_amount,
+       AVG(amount) AS average_amount
+FROM sales;</code></pre><h4>Trace</h4><ol><li>480 / 8 known amounts = 60, not 480 / 9.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (1 row)</caption>
+    <thead><tr><th scope="col">row_count</th><th scope="col">known_amounts</th><th scope="col">total_amount</th><th scope="col">average_amount</th></tr></thead>
+    <tbody><tr><td>9</td><td>8</td><td>480</td><td>60</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>amount &lt;&gt; 0 excludes NULL rows; add OR amount IS NULL if wanted.</li><li>Over zero rows, COUNT(*) is 0 but SUM is NULL.</li></ul></div></section><section class="section" id="sorting"><h2>5. ORDER BY, ties, LIMIT, and DISTINCT</h2><ul class="key-points"><li>ORDER BY amount DESC, region, id: ASC is the default; extra keys break ties.</li><li>LIMIT n (SQLite, MySQL, PostgreSQL) keeps at most n rows after sorting. Some dialects use TOP or OFFSET/FETCH, and others use FETCH FIRST.</li><li>DISTINCT dedupes the selected column combination: DISTINCT region → 3 labels, not one row per region.</li></ul>
+  <div class="examples"><article class="example" id="example-top-sales" data-example="sql"><h3>Top three paid sales, deterministic ties</h3><p>Top three paid sales: amount desc, region asc, id asc.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, region, amount
+FROM sales
+WHERE status = &#39;paid&#39;
+ORDER BY amount DESC, region ASC, id ASC
+LIMIT 3;</code></pre><h4>Trace</h4><ol><li>100s: East before North. West 80s tie; id 3 beats id 8.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (3 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">region</th><th scope="col">amount</th></tr></thead>
+    <tbody><tr><td>1</td><td>East</td><td>100</td></tr><tr><td>6</td><td>North</td><td>100</td></tr><tr><td>3</td><td>West</td><td>80</td></tr></tbody></table></div></article><article class="example" id="example-distinct-regions" data-example="sql"><h3>Unique region labels</h3><p>Each region once, alphabetically.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT DISTINCT region
+FROM sales
+ORDER BY region;</code></pre><h4>Trace</h4><ol><li>Four East rows collapse to one label.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (3 rows)</caption>
+    <thead><tr><th scope="col">region</th></tr></thead>
+    <tbody><tr><td>East</td></tr><tr><td>North</td></tr><tr><td>West</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>LIMIT without ORDER BY does not mean &quot;top&quot;.</li><li>DISTINCT region, amount dedupes pairs, not regions.</li></ul></div></section><section class="section" id="grouping"><h2>6. GROUP BY and HAVING</h2><ul class="key-points"><li>GROUP BY makes one row per key; aggregates summarize each group. WHERE filters rows before grouping; HAVING filters groups after.</li><li>Paid totals: East 140 (3 sales), North 160 (2), West 160 (2). HAVING &gt;= 150 keeps North and West.</li><li>Logical order: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.</li></ul>
+  <div class="examples"><article class="example" id="example-group-totals" data-example="sql"><h3>Regions whose paid total reaches 150</h3><p>Paid total and count per region, totals &gt;= 150, sorted total desc, region asc.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT region,
+       SUM(amount) AS total_amount,
+       COUNT(*) AS sale_count
+FROM sales
+WHERE status = &#39;paid&#39;
+GROUP BY region
+HAVING SUM(amount) &gt;= 150
+ORDER BY total_amount DESC, region ASC;</code></pre><h4>Trace</h4><ol><li>WHERE drops pending and cancelled rows first.</li><li>HAVING drops East (140); North and West tie at 160, ordered by region.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (2 rows)</caption>
+    <thead><tr><th scope="col">region</th><th scope="col">total_amount</th><th scope="col">sale_count</th></tr></thead>
+    <tbody><tr><td>North</td><td>160</td><td>2</td></tr><tr><td>West</td><td>160</td><td>2</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>WHERE SUM(amount) &gt;= 150 is invalid; filter groups with HAVING.</li><li>Selected non-aggregated columns must be grouping keys.</li></ul></div></section><section class="section" id="conditional"><h2>7. CASE: conditional counts</h2><ul class="key-points"><li>SUM(CASE WHEN status = &#39;paid&#39; THEN 1 ELSE 0 END) counts paid rows per group while keeping every region.</li><li>Several conditional counts fit in one GROUP BY; a WHERE filter would drop the other rows entirely.</li><li>Casting is not validation: SQLite turns CAST(&#39;bad&#39; AS INTEGER) into 0.</li></ul>
+  <div class="examples"><article class="example" id="example-conditional-count" data-example="sql"><h3>Paid and missing-amount counts per region</h3><p>Per region: paid count and missing-amount count.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT region,
+       SUM(CASE WHEN status = &#39;paid&#39; THEN 1 ELSE 0 END) AS paid_count,
+       SUM(CASE WHEN amount IS NULL THEN 1 ELSE 0 END) AS missing_count
+FROM sales
+GROUP BY region
+ORDER BY region;</code></pre><h4>Trace</h4><ol><li>East: 3 paid, 1 missing amount.</li><li>COUNT(CASE ... ELSE 0 END) would count the zeros too; use SUM.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (3 rows)</caption>
+    <thead><tr><th scope="col">region</th><th scope="col">paid_count</th><th scope="col">missing_count</th></tr></thead>
+    <tbody><tr><td>East</td><td>3</td><td>1</td></tr><tr><td>North</td><td>2</td><td>0</td></tr><tr><td>West</td><td>2</td><td>0</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>COALESCE handles NULL only; it does not validate bad text.</li><li>Reject, flag, or convert per the stated policy and dialect.</li></ul></div></section><section class="section" id="joins"><h2>8. Optional: joins and groups with no matches</h2><ul class="key-points"><li>INNER JOIN keeps matches only. LEFT JOIN keeps every left row, filling unmatched right columns with NULL.</li><li>South has no sale: COUNT(s.id) = 0, but COUNT(*) = 1.</li><li>Put s.status = &#39;paid&#39; in ON; in WHERE it drops unmatched rows, losing South.</li></ul>
+  <div class="examples"><article class="example" id="example-left-join" data-example="sql"><h3>Keep regions with zero paid sales</h3><p>Every region with paid count and total; no paid sales → total 0.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>SELECT r.region,
+       COUNT(s.id) AS paid_count,
+       COALESCE(SUM(s.amount), 0) AS paid_total
+FROM regions AS r
+LEFT JOIN sales AS s
+  ON s.region = r.region AND s.status = &#39;paid&#39;
+GROUP BY r.region
+ORDER BY r.region;</code></pre><h4>Trace</h4><ol><li>South: no match, SUM is NULL → COALESCE gives 0, as the task defines.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (4 rows)</caption>
+    <thead><tr><th scope="col">region</th><th scope="col">paid_count</th><th scope="col">paid_total</th></tr></thead>
+    <tbody><tr><td>East</td><td>3</td><td>140</td></tr><tr><td>North</td><td>2</td><td>160</td></tr><tr><td>South</td><td>0</td><td>0</td></tr><tr><td>West</td><td>2</td><td>160</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>One-to-many joins multiply rows; check the grain before trusting totals.</li><li>Prefer the simplest query: add a join only when the answer needs columns from both tables.</li></ul></div></section><section class="section" id="group-winner"><h2>9. Optional: one row per group</h2><ul class="key-points"><li>MAX gives a value, not its row. ROW_NUMBER() OVER (PARTITION BY region ORDER BY amount DESC, id) numbers rows per group.</li><li>Keep position = 1 in an outer query; WITH names that intermediate result (CTE).</li><li>ROW_NUMBER: exactly one row 1 per group. RANK: ties share 1. Needs window-function support.</li></ul>
+  <div class="examples"><article class="example" id="example-group-winner" data-example="sql"><h3>Highest paid transaction per region</h3><p>Top paid sale per region; lower id wins ties.</p>
+    
+    <pre tabindex="0" role="region" aria-label="sql code"><code>WITH ranked AS (
+    SELECT id, region, amount,
+           ROW_NUMBER() OVER (
+               PARTITION BY region
+               ORDER BY amount DESC, id ASC
+           ) AS position
+    FROM sales
+    WHERE status = &#39;paid&#39;
+)
+SELECT id, region, amount
+FROM ranked
+WHERE position = 1
+ORDER BY region;</code></pre><h4>Trace</h4><ol><li>West ids 3 and 8 tie at 80; id 3 gets position 1.</li><li>WHERE cannot filter a window value from the same SELECT, hence the outer query.</li></ol><div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (3 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">region</th><th scope="col">amount</th></tr></thead>
+    <tbody><tr><td>1</td><td>East</td><td>100</td></tr><tr><td>6</td><td>North</td><td>100</td></tr><tr><td>3</td><td>West</td><td>80</td></tr></tbody></table></div></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>ORDER BY amount DESC LIMIT 1 gives one global winner.</li><li>SELECT region, MAX(amount), id ... GROUP BY region is not portable.</li></ul></div></section><section class="section" id="practice"><h2>10. Try first: four SQL practice tasks</h2><ul class="key-points"><li>Same dataset; submit only the query with the requested columns. Original tasks, not recalled questions.</li><li>A and B practise SELECT with WHERE; C and D add grouping and ranking.</li></ul>
+  <div class="examples"><article class="example" id="example-practice-select" data-example="sql"><h3>Practice A: exact row filtering</h3><p>Return id and product for paid East transactions with amount at least 40, ordered by id.</p>
+    
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (2 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">product</th></tr></thead>
+    <tbody><tr><td>1</td><td>Book</td></tr><tr><td>2</td><td>Pen</td></tr></tbody></table></div><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, product
+FROM sales
+WHERE region = &#39;East&#39;
+  AND status = &#39;paid&#39;
+  AND amount &gt;= 40
+ORDER BY id;</code></pre><h4>Trace</h4><ol><li>Id 9 (amount 0) fails &gt;= 40; id 5 is pending.</li></ol></details></article><article class="example" id="example-practice-parentheses" data-example="sql"><h3>Practice B: alternatives and missing values</h3><p>Return id and amount for East transactions where the amount is missing or zero. Sort by id.</p>
+    
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (2 rows)</caption>
+    <thead><tr><th scope="col">id</th><th scope="col">amount</th></tr></thead>
+    <tbody><tr><td>5</td><td><em>NULL</em></td></tr><tr><td>9</td><td>0</td></tr></tbody></table></div><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="sql code"><code>SELECT id, amount
+FROM sales
+WHERE region = &#39;East&#39;
+  AND (amount IS NULL OR amount = 0)
+ORDER BY id;</code></pre><h4>Trace</h4><ol><li>Parentheses keep both amount cases under East; use IS NULL, not = NULL.</li></ol></details></article><article class="example" id="example-practice-groups" data-example="sql"><h3>Practice C: filter rows, then filter groups</h3><p>For paid Book sales, show region and total_amount for regions totalling at least 100. Sort total descending, then region ascending.</p>
+    
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (3 rows)</caption>
+    <thead><tr><th scope="col">region</th><th scope="col">total_amount</th></tr></thead>
+    <tbody><tr><td>West</td><td>160</td></tr><tr><td>East</td><td>100</td></tr><tr><td>North</td><td>100</td></tr></tbody></table></div><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="sql code"><code>SELECT region, SUM(amount) AS total_amount
+FROM sales
+WHERE status = &#39;paid&#39; AND product = &#39;Book&#39;
+GROUP BY region
+HAVING SUM(amount) &gt;= 100
+ORDER BY total_amount DESC, region ASC;</code></pre><h4>Trace</h4><ol><li>West 80 + 80 = 160; East and North 100. Id 8 is a separate transaction, not a duplicate.</li></ol></details></article><article class="example" id="example-practice-top" data-example="sql"><h3>Practice D: top two distinct regions by paid total</h3><p>Return region and total_amount for the two regions with the highest paid totals. Break ties alphabetically. Use SQLite LIMIT syntax.</p>
+    
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Expected query result"><table><caption>Expected result (2 rows)</caption>
+    <thead><tr><th scope="col">region</th><th scope="col">total_amount</th></tr></thead>
+    <tbody><tr><td>North</td><td>160</td></tr><tr><td>West</td><td>160</td></tr></tbody></table></div><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="sql code"><code>SELECT region, SUM(amount) AS total_amount
+FROM sales
+WHERE status = &#39;paid&#39;
+GROUP BY region
+ORDER BY total_amount DESC, region ASC
+LIMIT 2;</code></pre><h4>Trace</h4><ol><li>GROUP BY already gives one row per region. North and West tie at 160; North first.</li></ol></details></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Check columns, inclusivity, parentheses, NULLs, ordering, dialect.</li><li>An empty result can be correct; add no fallback row.</li></ul></div></section>
+  <section class="section" id="checklist"><h2>Before you submit</h2><ul><li>Only the requested columns in SELECT?</li><li>Parentheses around OR; &gt; vs &gt;=?</li><li>IN, inclusive BETWEEN, LIKE with % and _?</li><li>IS NULL; COUNT(*) vs COUNT(column)?</li><li>Deterministic ORDER BY tie-breakers?</li><li>WHERE filters rows, HAVING filters groups?</li><li>LEFT JOIN filter in ON, not WHERE?</li><li>Does my LIMIT or TOP syntax match the database I am using?</li></ul></section><p class="footer">Text and diagrams licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></main></div>
+<script>(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const openAncestors = node => { for (let n = node?.parentElement; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; };
+
+  $('#print').addEventListener('click', () => window.print());
+
+  document.body.classList.add('interactive-ready');
+  const toggle = $('#contents-toggle'), mobile = matchMedia('(max-width:760px)');
+  const closeContents = () => {
+    document.body.classList.remove('contents-open');
+    toggle.setAttribute('aria-expanded', String(!mobile.matches));
+  };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(document.body.classList.toggle('contents-open'))));
+  $('#chapter-nav').addEventListener('click', event => { if (event.target.closest('a') && mobile.matches) closeContents(); });
+  mobile.addEventListener('change', closeContents);
+  closeContents();
+
+  // Printing shows hidden answers and solutions, but not the long lesson-link lists.
+  let printed = [];
+  window.addEventListener('beforeprint', () => {
+    printed = $$('details:not(.source-section)').filter(d => !d.open);
+    printed.forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => { printed.forEach(d => { d.open = false; }); printed = []; });
+
+  const searchable = $$('.concept, .module-head, article.example, .part-card, .topic > h3, .checks .check, .summary li');
+  const results = $('#search-results');
+  $('#search').addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) return;
+    const found = searchable.filter(node => node.textContent.toLowerCase().includes(query));
+    const count = document.createElement('p');
+    count.textContent = `${found.length} match${found.length === 1 ? '' : 'es'}`;
+    results.append(count);
+    for (const node of found.slice(0, 30)) {
+      const target = node.id ? node : node.closest('[id]');
+      if (!target) continue;
+      const link = document.createElement('a');
+      link.href = `#${target.id}`;
+      link.textContent = ($('h2,h3,h4,summary', node) || node).textContent.trim().slice(0, 90);
+      link.addEventListener('click', () => openAncestors(target));
+      results.append(link);
+    }
+  });
+
+  const revealHash = () => openAncestors(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener('hashchange', revealHash);
+  revealHash();
+
+  if ('IntersectionObserver' in window) {
+    const links = $$('#chapter-nav a');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+      }
+    }, { rootMargin: '-8% 0px -70% 0px' });
+    $$('main section[id]').forEach(section => observer.observe(section));
+  }
+})();
+</script></body></html>

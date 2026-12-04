@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI Systems · two-page summary</title><meta name="description" content="Every Agentic AI Systems topic on two printed pages, linked to the full cheatsheet."><style>:root{color-scheme:light;--ink:#172b3a;--muted:#55687a;--paper:#f4f6f8;--card:#fff;--line:#d7dfe5;--accent:#006c67;--soft:#e7f2f1;
+  --idea:#1d5fa8;--math:#6a3fa0;--example:#8a5a00;--trap:#a3361b;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.55}
+@media screen{
+  :root[data-theme=dark]{color-scheme:dark;--ink:#e5edf5;--muted:#b0c0ce;--paper:#101820;--card:#182430;--line:#3c5061;--accent:#7adfd1;--soft:#1b3a3b;
+    --idea:#8cc4ff;--math:#d2b2ff;--example:#f0c870;--trap:#ffab8f}
+  [data-theme=dark] :is(.concept-figure,.mini-figure,pre){background:var(--paper)}
+  [data-theme=dark] svg{background:#f8fbfc;border-radius:8px;color-scheme:light}
+  [data-theme=dark] thead th{background:#263d50}
+  [data-theme=dark] .notice{background:#3b3020}
+  :root[data-density=compact]{font-size:15px;line-height:1.4}
+  [data-density=compact] :is(.section,.module){padding:16px 18px;margin-top:14px}
+  [data-density=compact] .concept{padding:9px 12px}
+  [data-density=compact] main :is(p,li){margin-top:4px;margin-bottom:4px}
+}
+@media screen and (min-width:1200px){
+  [data-columns=two] .layout{max-width:1900px}
+  [data-columns=two] main{max-width:none}
+  [data-columns=two] :is(.concepts,.cards,.examples){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit}button,select,input[type=search]{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent);background:var(--soft)}input[type=search]{width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:20px;z-index:5;background:var(--card);padding:10px}.skip:focus{top:12px}
+.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 30px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:.86rem;padding-right:8px}
+.site-links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}.site-links a{border:1px solid var(--line);padding:3px 9px;border-radius:6px;text-decoration:none}
+.site-links [aria-current]{background:var(--ink);color:var(--card)}.search-label{display:block;font-weight:600;margin-bottom:4px}
+.search-results a{display:block;padding:5px 2px;border-bottom:1px solid var(--line)}.search-results p{margin:6px 0;color:var(--muted)}
+nav#chapter-nav{margin-top:12px}nav#chapter-nav a{display:block;text-decoration:none;padding:5px 8px;border-radius:6px;line-height:1.35}
+nav#chapter-nav a:hover,nav#chapter-nav a.active{background:var(--soft)}nav#chapter-nav .small{font-size:.8rem;padding-left:20px;color:var(--muted)}
+#contents-toggle{display:none}aside>#print{margin-top:14px}
+main{min-width:0;max-width:1060px;padding-bottom:60px}
+.theme-controls{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;font-size:.82rem}.theme-controls [role=status]{color:var(--muted)}.theme-controls [role=status]:empty{display:none}
+.theme-controls button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.report-heading h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:4px 0 10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;color:var(--accent);margin:0}
+.gist{font-size:1.04rem;max-width:80ch}.lead-line,.legend{font-size:.9rem;color:var(--muted);margin:6px 0}
+.facet-key{font-weight:700}.facet-key.math{color:var(--math)}.facet-key.example{color:var(--example)}.facet-key.trap{color:var(--trap)}
+.section,.module{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-top:22px}
+.module-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}.module-head h2,.section h2{font-size:1.6rem;line-height:1.2;margin:4px 0 8px}
+.toc ol{padding-left:22px}.toc li{margin:6px 0}
+h3{font-size:1.18rem;margin:22px 0 10px}.topic>h3{border-left:4px solid var(--accent);padding-left:10px}
+.concepts,.cards,.examples{display:grid;grid-template-columns:1fr;gap:12px}
+.concept{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0;overflow-wrap:anywhere}
+.concept h4{margin:0 0 4px;font-size:1.03rem}.concept .def{margin:0 0 6px;font-weight:500}
+.points{margin:4px 0 8px;padding-left:20px}.points li{margin:4px 0}.facet{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--line);font-size:.95rem}.facet b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}.facet p{margin:2px 0}.facet ol{margin:2px 0;padding-left:20px}.facet li{margin:2px 0}
+.facet.math{border-color:var(--math)}.facet.example{border-color:var(--example)}.facet.trap{border-color:var(--trap)}.facet.math b{color:var(--math)}.facet.example b{color:var(--example)}.facet.trap b{color:var(--trap)}
+.facet.math{font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;list-style:none;padding:0;margin:8px 0 0;font-size:.85rem}
+.flow li{background:var(--soft);border-radius:6px;padding:3px 9px}.flow li:not(:last-child)::after{content:'→';margin-left:8px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45}caption{text-align:left;padding:10px 12px;font-weight:700}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--ink);color:#fff}tbody th{font-weight:650}
+tbody tr:last-child :is(td,th){border-bottom:0}
+details{border:1px solid var(--line);border-radius:9px;padding:9px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:8px}
+.checks .check summary{font-weight:500}.check p{margin:4px 0}
+.concept-figure{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafcfd}.concept-figure h3{margin:0 0 8px}
+.mini-figure{margin:10px 0 6px;padding:8px 8px 6px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe}.mini-figure svg{width:100%;height:auto;margin:0 auto}.mini-figure figcaption{margin:6px 2px 0;font-size:.84rem;line-height:1.4}
+.diagram-scroll{overflow-x:auto}.diagram-scroll svg{min-width:600px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+figcaption,.muted{color:var(--muted);font-size:.86rem}.print-hint{display:none}
+.source-section{font-size:.84rem}.source-section li{overflow-wrap:anywhere}.footer{font-size:.84rem;color:var(--muted);margin-top:24px}
+.part-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}.part-card h3{margin:0 0 6px}.part-card p{margin:6px 0}.part-card li{margin:4px 0;font-size:.92rem}
+.notice{border-left:4px solid #ad741d;background:#fff5df;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.9rem}
+.key-points li{margin:5px 0}.pitfalls{border-left:4px solid var(--trap);padding:4px 14px;margin-top:12px}.pitfalls h3{margin:6px 0;font-size:1rem;color:var(--trap)}
+article.example{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0}article.example h3{margin:0 0 6px;font-size:1.02rem}article.example h4{margin:10px 0 4px;font-size:.85rem;color:var(--muted)}
+pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;margin:6px 0}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 7px;border-radius:20px;vertical-align:middle}
+@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px}}
+@media(max-width:760px){
+  .layout{display:block;padding:10px}aside{position:static;max-height:none;padding:0 0 10px}
+  .interactive-ready #contents-toggle{display:inline-block;margin-top:10px}.interactive-ready:not(.contents-open) #chapter-nav{display:none}
+  .section,.module{padding:16px 14px}.module-head h2,.section h2{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  @page{size:A4;margin:14mm}:root{font-size:10pt;background:#fff;color:#111}
+  .layout{display:block;padding:0;max-width:none}aside,.theme-controls,.skip,.source-section{display:none!important}
+  main{max-width:none;padding:0}.section,.module{border:0;padding:0;margin:14px 0}.module{break-before:page}
+  .concepts{display:block}.concept,article.example,.concept-figure,.mini-figure,table,.check{break-inside:avoid;margin-bottom:6px}h2,h3,h4{break-after:avoid}
+  .diagram-scroll svg{min-width:0;max-height:80mm}.mini-figure svg{max-height:62mm;width:auto;max-width:100%}thead th{background:#e9edf0;color:#111}a{color:#111}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.5pt}
+}
+
+.summary-head h1{font-size:1.5rem;margin:2px 0 4px}.summary-head p{margin:2px 0;font-size:.88rem}
+.summary{columns:3 260px;column-gap:20px;column-rule:1px solid var(--line);font-size:.9rem;line-height:1.35}
+.summary h2{font-size:1rem;margin:10px 0 3px;padding:2px 6px;background:var(--ink);color:var(--card);border-radius:4px;break-after:avoid}
+.summary h2:first-child{margin-top:0}.summary h3{font-size:.86rem;margin:6px 0 2px;color:var(--accent);break-after:avoid}
+.summary ul{list-style:none;margin:0;padding:0}.summary li{margin:0 0 3px;break-inside:avoid}.summary li a{font-weight:700}
+@media(max-width:760px){.summary{columns:1}}
+@media print{
+  @page{size:A4;margin:8mm}:root{font-size:11pt;line-height:1.22}
+  main{max-width:none}.summary-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px solid #111;margin-bottom:4px}
+  .summary-head h1{font-size:1.45em;margin:0}.summary-head .print-hide,.footer{display:none}.summary-head p{font-size:.95em}
+  .summary{columns:3;column-gap:3.5mm;column-rule:.4pt solid #999;font-size:1em;line-height:1.22}
+  .summary h2{font-size:1.06em;margin:4px 0 1px;padding:1px 4px;background:#e4e9ee;color:#111}
+  .summary h3{font-size:1em;margin:3px 0 0;color:#00524e}.summary li{margin:0 0 1.5px}.summary a{color:#111;text-decoration:none}
+}</style><script>(() => {
+  'use strict';
+  const settings = [
+    {key:'aml-cheatsheets-theme',attribute:'theme',off:'light',on:'dark',id:'theme-toggle',label:'Dark mode'},
+    {key:'aml-cheatsheets-density',attribute:'density',off:'comfortable',on:'compact',id:'density-toggle',label:'Compact text'},
+    {key:'aml-cheatsheets-columns',attribute:'columns',off:'one',on:'two',id:'columns-toggle',label:'Two columns'}
+  ];
+  const root = document.documentElement;
+  let notice = '';
+  let controls;
+  const valid = (setting,value) => value === setting.off || value === setting.on;
+  const storageFailure = error => {
+    if (!(error instanceof DOMException) || !['SecurityError','QuotaExceededError'].includes(error.name)) throw error;
+    console.warn('Report display preference could not be saved or read.', error);
+    notice = 'Preferences apply to this page only; browser storage is unavailable.';
+  };
+  for (const setting of settings) {
+    let saved;
+    try { saved = localStorage.getItem(setting.key); } catch (error) { storageFailure(error); }
+    if (saved !== null && saved !== undefined && !valid(setting,saved)) {
+      console.warn(`Ignoring an unrecognized saved ${setting.label} preference.`);
+      notice = 'A saved display preference was unrecognized; using its default.';
+    }
+    root.dataset[setting.attribute] = valid(setting,saved) ? saved : setting.off;
+  }
+  const updateControls = () => {
+    if (!controls) return;
+    for (const setting of settings) {
+      controls.querySelector(`#${setting.id}`).setAttribute('aria-pressed', String(root.dataset[setting.attribute] === setting.on));
+    }
+    controls.querySelector('[role="status"]').textContent = notice;
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    controls = document.createElement('div');
+    controls.className = 'theme-controls';
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','Reading preferences');
+    for (const setting of settings) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = setting.id;
+      button.textContent = setting.label;
+      if (setting.attribute === 'columns') button.title = 'Side-by-side reading on screens at least 1200 pixels wide; narrow screens stay single-column.';
+      button.addEventListener('click', () => {
+        root.dataset[setting.attribute] = root.dataset[setting.attribute] === setting.on ? setting.off : setting.on;
+        try {
+          localStorage.setItem(setting.key, root.dataset[setting.attribute]);
+          notice = '';
+        } catch (error) { storageFailure(error); }
+        updateControls();
+      });
+      controls.append(button);
+    }
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    controls.append(status);
+    document.querySelector('.report-heading').prepend(controls);
+    updateControls();
+  });
+  window.addEventListener('storage', event => {
+    const changed = settings.filter(setting=>event.key===setting.key || event.key===null);
+    if (!changed.length) return;
+    notice = '';
+    for (const setting of changed) {
+      if (event.newValue !== null && !valid(setting,event.newValue)) {
+        console.warn(`Ignoring an unrecognized ${setting.label} preference from another tab.`);
+        notice = 'A saved display preference was unrecognized; keeping the current setting.';
+      } else {
+        root.dataset[setting.attribute] = event.newValue || setting.off;
+      }
+    }
+    updateControls();
+  });
+})();
+</script></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="layout">
+<aside aria-label="Navigation"><div class="site-links"><a href="../index.html">Home</a><a href="../01-advanced-machine-learning/cheatsheet.html">Part 1</a><a href="../02-deep-learning-for-generative-ai/cheatsheet.html">Part 2</a><a href="../03-designing-genai-systems/cheatsheet.html">Part 3</a><a href="../04-agentic-ai-systems/cheatsheet.html" aria-current="page">Part 4</a><a href="../coding/python.html">Python</a><a href="../coding/sql.html">SQL</a></div>
+<label class="search-label" for="search">Search this page</label><input type="search" id="search" autocomplete="off" placeholder="e.g. recall, LoRA, slicing">
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<button type="button" id="contents-toggle" aria-expanded="false" aria-controls="chapter-nav">Contents</button>
+<nav id="chapter-nav" aria-label="Page contents"><a href="cheatsheet.html">Full cheatsheet</a><a href="two-page-summary.pdf">PDF version</a><a href="#basics">Basics</a><a href="#M1">M1 · Agentic AI Foundations</a><a href="#M2">M2 · Cognitive Architecture of Agents</a><a href="#M3">M3 · Workflows and Multi-Agent Systems</a><a href="#M4">M4 · Production Systems and Deployment</a></nav><button type="button" id="print">Print / PDF</button></aside>
+<main id="main"><header class="report-heading summary-head"><div><p class="eyebrow print-hide">Part 4 · two-page summary</p><h1>Agentic AI Systems</h1></div>
+    <p>Every topic in one line. Click a term to open its detailed card in the <a href="cheatsheet.html">full cheatsheet</a>.</p></header>
+  <div class="summary" id="summary"><section id="basics"><h2>Basics</h2><ul><li><a href="cheatsheet.html#basics-large-language-model-llm-call">Large Language Model (LLM) call</a> — One request in, one output out; no loop and no actions on its own.</li><li><a href="cheatsheet.html#basics-agent-agentic-system">Agent (agentic system)</a> — It chooses its next action from observed results; the application still enforces permissions and limits.</li><li><a href="cheatsheet.html#basics-state">State</a> — It records progress and failures so the agent neither repeats work nor forgets checks.</li><li><a href="cheatsheet.html#basics-tool-schema-and-evidence">Tool, schema and evidence</a> — Schemas constrain tool calls, and only real tool results count as evidence, never errors.</li><li><a href="cheatsheet.html#basics-execution-graph-nodes-and-edges">Execution graph (nodes and edges)</a> — Nodes are steps, edges are allowed transitions, and conditional edges route on results.</li><li><a href="cheatsheet.html#basics-task-budget-and-stop-reason">Task budget and stop reason</a> — Code-enforced limits end the run, and stopping on a limit is not success.</li></ul></section>
+    <section id="M1"><h2>M1 · Agentic AI Foundations</h2><h3>Agency and the agent loop</h3><ul><li><a href="cheatsheet.html#M1-agency-as-goal-directed-iteration">Agency as goal-directed iteration</a> — Actions adapt to observations toward a goal; tool access alone is not agency.</li><li><a href="cheatsheet.html#M1-observe-reason-decide-act-update-loop">Observe–reason–decide–act–update loop</a> — Observe, reason, decide, act, update; reasoning guides the choice but does not execute tools.</li><li><a href="cheatsheet.html#M1-tool-chaining">Tool chaining</a> — One tool&#39;s output feeds the next call, but a fixed script can chain too.</li><li><a href="cheatsheet.html#M1-skill-reusable-procedure">Skill (reusable procedure)</a> — A reusable bundle of prompts, checks and tool calls that still obeys permissions.</li></ul><h3>Validation, termination and failure patterns</h3><ul><li><a href="cheatsheet.html#M1-tool-input-and-output-validation">Tool input and output validation</a> — Check inputs before and outputs after, returning clear errors so the agent can correct.</li><li><a href="cheatsheet.html#M1-termination-policy-goal-check-plus-step-limit">Termination policy (goal check plus step limit)</a> — Stop on a verified goal or an enforced step limit, whichever comes first.</li><li><a href="cheatsheet.html#M1-self-consistency">Self-consistency</a> — Compare several sampled answers at about k times the cost; agreement is not proof.</li><li><a href="cheatsheet.html#M1-goal-drift">Goal drift</a> — The agent loses the original objective; fix it with requirement coverage checks.</li><li><a href="cheatsheet.html#M1-hallucination-loops-infinite-retries-shallow-reasoning-stale-knowledge">Hallucination loops, infinite retries, shallow reasoning, stale knowledge</a> — Unsupported claims, unchanged retries, skipped parts and stale beliefs are diagnosed from traces.</li></ul><h3>Planning: ReAct, decomposition, search, lazy planning</h3><ul><li><a href="cheatsheet.html#M1-reasoning-and-acting-react">Reasoning and Acting (ReAct)</a> — Reason, act, observe, repeat; it reacts step by step but lacks multi-path lookahead.</li><li><a href="cheatsheet.html#M1-subgoal-decomposition">Subgoal decomposition</a> — Splitting a goal into manageable parts does not remove dependencies or guarantee optimality.</li><li><a href="cheatsheet.html#M1-tree-search-planning">Tree-search planning</a> — Comparing future paths costs 1 + b + … + b^d nodes, exponential in depth.</li><li><a href="cheatsheet.html#M1-breadth-first-versus-depth-first-search-bfs-dfs">Breadth-first versus depth-first search (BFS, DFS)</a> — BFS finds the shallowest solution first; DFS dives down one branch before backtracking.</li><li><a href="cheatsheet.html#M1-beam-search">Beam search</a> — Keep only the best k candidates per level; cheaper but may drop winners.</li><li><a href="cheatsheet.html#M1-lazy-planning">Lazy planning</a> — Plan the near steps in detail and expand later steps only when needed.</li><li><a href="cheatsheet.html#M1-replanning-versus-rigid-planning">Replanning versus rigid planning</a> — Revise the plan when assumptions fail instead of rigidly following an obsolete plan.</li></ul></section><section id="M2"><h2>M2 · Cognitive Architecture of Agents</h2><h3>LangGraph: explicit state and routing</h3><ul><li><a href="cheatsheet.html#M2-langgraph-state-graph">LangGraph state graph</a> — Nodes update shared state, conditional edges route, and checkpoints with thread identifiers enable resume.</li><li><a href="cheatsheet.html#M2-structured-output-as-routing-signal">Structured output as routing signal</a> — Validate schema-limited model choices before routing; cap retries in the graph, not the model.</li></ul><h3>Retrieval: static versus agentic RAG, evidence, bounds</h3><ul><li><a href="cheatsheet.html#M2-static-versus-agentic-retrieval-augmented-generation-rag">Static versus agentic Retrieval-Augmented Generation (RAG)</a> — Static retrieves once; agentic decides whether to retrieve again from evidence gaps.</li><li><a href="cheatsheet.html#M2-evidence-selection-chunk-versus-evidence">Evidence selection (chunk versus evidence)</a> — Keep only relevant, sourced chunks that support required claims, not every retrieved chunk.</li><li><a href="cheatsheet.html#M2-retrieval-hop-versus-agent-step">Retrieval hop versus agent step</a> — Hops count retrievals and steps count decision cycles, so limit both separately.</li></ul><h3>Memory and the Model Context Protocol (MCP)</h3><ul><li><a href="cheatsheet.html#M2-short-term-working-memory-and-context-window">Short-term (working) memory and context window</a> — Current task context is capped by the finite context window, forcing selection.</li><li><a href="cheatsheet.html#M2-long-term-memory">Long-term memory</a> — Persisted across sessions with update and deletion rules, but remembered is not verified.</li><li><a href="cheatsheet.html#M2-episodic-semantic-and-procedural-memory">Episodic, semantic and procedural memory</a> — Episodic holds past events, semantic holds facts, and procedural holds how-to methods.</li><li><a href="cheatsheet.html#M2-selective-memory-retrieval">Selective memory retrieval</a> — Retrieving only relevant memories improves context relevance but does not guarantee determinism.</li><li><a href="cheatsheet.html#M2-vector-memory-versus-tool-based-lookup">Vector memory versus tool-based lookup</a> — Vector search finds similar content, while tools give exact current records; use both.</li><li><a href="cheatsheet.html#M2-model-context-protocol-mcp">Model Context Protocol (MCP)</a> — A standard interface for connecting to external tools, not a permission or trust system.</li></ul><h3>Design patterns, budgets and least privilege</h3><ul><li><a href="cheatsheet.html#M2-reflexive-pattern-reflection">Reflexive pattern (reflection)</a> — The system revises its own output, but self-critique is not independent verification.</li><li><a href="cheatsheet.html#M2-verifier-based-pattern">Verifier-based pattern</a> — A distinct, independent validation stage, such as a calculator checking arithmetic.</li><li><a href="cheatsheet.html#M2-execution-budgets-in-the-controller">Execution budgets in the controller</a> — Step, retry, time and cost limits must be enforced by code, not prompts.</li><li><a href="cheatsheet.html#M2-least-privilege">Least privilege</a> — Give only the tools and data the task needs; approve anything beyond that.</li></ul></section><section id="M3"><h2>M3 · Workflows and Multi-Agent Systems</h2><h3>Deterministic orchestration around agentic reasoning</h3><ul><li><a href="cheatsheet.html#M3-deterministic-orchestration">Deterministic orchestration</a> — Fixed code enforces order and prerequisites while the model reasons inside steps.</li></ul><h3>Stateful workflows: graphs, checkpoints, safe recovery</h3><ul><li><a href="cheatsheet.html#M3-state-machine">State machine</a> — Work moves between named states only through explicitly allowed transitions.</li><li><a href="cheatsheet.html#M3-directed-acyclic-graph-dag-workflow">Directed Acyclic Graph (DAG) workflow</a> — Dependencies without cycles allow parallel branches, and elapsed time follows the longest path.</li><li><a href="cheatsheet.html#M3-event-driven-workflow">Event-driven workflow</a> — The workflow advances when events arrive, so nothing waits in a running process.</li><li><a href="cheatsheet.html#M3-session-checkpointing">Session checkpointing</a> — Saved state under a session identifier allows resume, but does not make side effects safe.</li><li><a href="cheatsheet.html#M3-idempotency">Idempotency</a> — Repeating the operation has the same effect as once, usually via an idempotency key.</li><li><a href="cheatsheet.html#M3-state-reducer">State reducer</a> — Parallel updates merge by append, overwrite or deduplicate, and wrong choices lose results.</li></ul><h3>Multi-agent systems: specialists, topologies, frameworks</h3><ul><li><a href="cheatsheet.html#M3-specialist-agents-sharing-the-workload">Specialist agents (sharing the workload)</a> — Specialists share workload, but coordination costs can erase gains, as in 14 versus 13 minutes.</li><li><a href="cheatsheet.html#M3-manager-worker-topology">Manager-worker topology</a> — One manager delegates and synthesizes for several workers, risking a central bottleneck.</li><li><a href="cheatsheet.html#M3-debate-and-swarm-designs">Debate and swarm designs</a> — Debate teams critique competing outputs, while swarms decentralize coordination and blur ownership.</li><li><a href="cheatsheet.html#M3-echo-chamber">Echo chamber</a> — Agents agreeing without new evidence is not independent confirmation.</li><li><a href="cheatsheet.html#M3-coordination-contract-ownership-deadlock-duplication">Coordination contract: ownership, deadlock, duplication</a> — Define formats, owners and completion rules to avoid deadlock, duplication and conflicts.</li><li><a href="cheatsheet.html#M3-framework-choice-langgraph-crewai-autogen">Framework choice: LangGraph, CrewAI, AutoGen</a> — LangGraph means explicit graphs, CrewAI role crews, AutoGen conversations; none improves reasoning itself.</li></ul></section><section id="M4"><h2>M4 · Production Systems and Deployment</h2><h3>Defining success and evaluating with traces</h3><ul><li><a href="cheatsheet.html#M4-checkable-task-success-criteria">Checkable task success criteria</a> — Judge success by checkable requirements, not by how fluent the final answer sounds.</li><li><a href="cheatsheet.html#M4-outcome-versus-process-metrics">Outcome versus process metrics</a> — A correct answer can hide unsafe or wasteful steps, so measure both.</li><li><a href="cheatsheet.html#M4-trace">Trace</a> — Step-by-step run records localize failures but do not guarantee correctness.</li><li><a href="cheatsheet.html#M4-exact-heuristic-and-judged-evaluation">Exact, heuristic and judged evaluation</a> — Prefer exact reference checks; heuristics are proxies and judges need calibration.</li></ul><h3>Efficiency, latency and model routing</h3><ul><li><a href="cheatsheet.html#M4-efficiency-versus-correctness">Efficiency versus correctness</a> — Excessive calls and time hurt efficiency, which is measured separately from correctness.</li><li><a href="cheatsheet.html#M4-agent-latency">Agent latency</a> — Delay comes mainly from multiple dependent model and tool steps in sequence.</li><li><a href="cheatsheet.html#M4-model-routing-by-task-difficulty">Model routing by task difficulty</a> — Send easy requests to smaller models and hard ones to stronger models, by measured quality.</li><li><a href="cheatsheet.html#M4-when-not-to-use-an-agent">When not to use an agent</a> — Strict determinism with minimal latency favors ordinary code; having an API is no reason.</li></ul><h3>Retries, permissions and prompt injection</h3><ul><li><a href="cheatsheet.html#M4-exponential-backoff-with-jitter">Exponential backoff with jitter</a> — Wait base × 2^(n−1) between retries with jitter, only for transient failures.</li><li><a href="cheatsheet.html#M4-permissioning-and-sandboxing">Permissioning and sandboxing</a> — Enforced access and environment limits reduce unsafe actions but never eliminate all risk.</li><li><a href="cheatsheet.html#M4-indirect-prompt-injection">Indirect prompt injection</a> — Instructions hidden in retrieved content are untrusted data, blocked at the tool boundary.</li></ul><h3>Observability and regression testing</h3><ul><li><a href="cheatsheet.html#M4-observability">Observability</a> — Logs, metrics and traces make behavior diagnosable but do not prevent failures.</li><li><a href="cheatsheet.html#M4-regression-testing">Regression testing</a> — Rerun known cases after every change to catch unintended degradation of past behavior.</li></ul></section></div><p class="footer">Text and diagrams licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></main></div>
+<script>(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const openAncestors = node => { for (let n = node?.parentElement; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; };
+
+  $('#print').addEventListener('click', () => window.print());
+
+  document.body.classList.add('interactive-ready');
+  const toggle = $('#contents-toggle'), mobile = matchMedia('(max-width:760px)');
+  const closeContents = () => {
+    document.body.classList.remove('contents-open');
+    toggle.setAttribute('aria-expanded', String(!mobile.matches));
+  };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(document.body.classList.toggle('contents-open'))));
+  $('#chapter-nav').addEventListener('click', event => { if (event.target.closest('a') && mobile.matches) closeContents(); });
+  mobile.addEventListener('change', closeContents);
+  closeContents();
+
+  // Printing shows hidden answers and solutions, but not the long lesson-link lists.
+  let printed = [];
+  window.addEventListener('beforeprint', () => {
+    printed = $$('details:not(.source-section)').filter(d => !d.open);
+    printed.forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => { printed.forEach(d => { d.open = false; }); printed = []; });
+
+  const searchable = $$('.concept, .module-head, article.example, .part-card, .topic > h3, .checks .check, .summary li');
+  const results = $('#search-results');
+  $('#search').addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) return;
+    const found = searchable.filter(node => node.textContent.toLowerCase().includes(query));
+    const count = document.createElement('p');
+    count.textContent = `${found.length} match${found.length === 1 ? '' : 'es'}`;
+    results.append(count);
+    for (const node of found.slice(0, 30)) {
+      const target = node.id ? node : node.closest('[id]');
+      if (!target) continue;
+      const link = document.createElement('a');
+      link.href = `#${target.id}`;
+      link.textContent = ($('h2,h3,h4,summary', node) || node).textContent.trim().slice(0, 90);
+      link.addEventListener('click', () => openAncestors(target));
+      results.append(link);
+    }
+  });
+
+  const revealHash = () => openAncestors(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener('hashchange', revealHash);
+  revealHash();
+
+  if ('IntersectionObserver' in window) {
+    const links = $$('#chapter-nav a');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+      }
+    }, { rootMargin: '-8% 0px -70% 0px' });
+    $$('main section[id]').forEach(section => observer.observe(section));
+  }
+})();
+</script></body></html>

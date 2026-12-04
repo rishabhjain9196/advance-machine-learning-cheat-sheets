@@ -1,0 +1,471 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python coding: learn, trace, practise</title><meta name="description" content="Plain-Python cheatsheet for short, timed coding problems."><style>:root{color-scheme:light;--ink:#172b3a;--muted:#55687a;--paper:#f4f6f8;--card:#fff;--line:#d7dfe5;--accent:#006c67;--soft:#e7f2f1;
+  --idea:#1d5fa8;--math:#6a3fa0;--example:#8a5a00;--trap:#a3361b;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.55}
+@media screen{
+  :root[data-theme=dark]{color-scheme:dark;--ink:#e5edf5;--muted:#b0c0ce;--paper:#101820;--card:#182430;--line:#3c5061;--accent:#7adfd1;--soft:#1b3a3b;
+    --idea:#8cc4ff;--math:#d2b2ff;--example:#f0c870;--trap:#ffab8f}
+  [data-theme=dark] :is(.concept-figure,.mini-figure,pre){background:var(--paper)}
+  [data-theme=dark] svg{background:#f8fbfc;border-radius:8px;color-scheme:light}
+  [data-theme=dark] thead th{background:#263d50}
+  [data-theme=dark] .notice{background:#3b3020}
+  :root[data-density=compact]{font-size:15px;line-height:1.4}
+  [data-density=compact] :is(.section,.module){padding:16px 18px;margin-top:14px}
+  [data-density=compact] .concept{padding:9px 12px}
+  [data-density=compact] main :is(p,li){margin-top:4px;margin-bottom:4px}
+}
+@media screen and (min-width:1200px){
+  [data-columns=two] .layout{max-width:1900px}
+  [data-columns=two] main{max-width:none}
+  [data-columns=two] :is(.concepts,.cards,.examples){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit}button,select,input[type=search]{border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent);background:var(--soft)}input[type=search]{width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.skip{position:absolute;top:-100px;left:20px;z-index:5;background:var(--card);padding:10px}.skip:focus{top:12px}
+.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:24px 30px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:.86rem;padding-right:8px}
+.site-links{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}.site-links a{border:1px solid var(--line);padding:3px 9px;border-radius:6px;text-decoration:none}
+.site-links [aria-current]{background:var(--ink);color:var(--card)}.search-label{display:block;font-weight:600;margin-bottom:4px}
+.search-results a{display:block;padding:5px 2px;border-bottom:1px solid var(--line)}.search-results p{margin:6px 0;color:var(--muted)}
+nav#chapter-nav{margin-top:12px}nav#chapter-nav a{display:block;text-decoration:none;padding:5px 8px;border-radius:6px;line-height:1.35}
+nav#chapter-nav a:hover,nav#chapter-nav a.active{background:var(--soft)}nav#chapter-nav .small{font-size:.8rem;padding-left:20px;color:var(--muted)}
+#contents-toggle{display:none}aside>#print{margin-top:14px}
+main{min-width:0;max-width:1060px;padding-bottom:60px}
+.theme-controls{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;font-size:.82rem}.theme-controls [role=status]{color:var(--muted)}.theme-controls [role=status]:empty{display:none}
+.theme-controls button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.report-heading h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:4px 0 10px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;color:var(--accent);margin:0}
+.gist{font-size:1.04rem;max-width:80ch}.lead-line,.legend{font-size:.9rem;color:var(--muted);margin:6px 0}
+.facet-key{font-weight:700}.facet-key.math{color:var(--math)}.facet-key.example{color:var(--example)}.facet-key.trap{color:var(--trap)}
+.section,.module{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-top:22px}
+.module-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}.module-head h2,.section h2{font-size:1.6rem;line-height:1.2;margin:4px 0 8px}
+.toc ol{padding-left:22px}.toc li{margin:6px 0}
+h3{font-size:1.18rem;margin:22px 0 10px}.topic>h3{border-left:4px solid var(--accent);padding-left:10px}
+.concepts,.cards,.examples{display:grid;grid-template-columns:1fr;gap:12px}
+.concept{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0;overflow-wrap:anywhere}
+.concept h4{margin:0 0 4px;font-size:1.03rem}.concept .def{margin:0 0 6px;font-weight:500}
+.points{margin:4px 0 8px;padding-left:20px}.points li{margin:4px 0}.facet{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--line);font-size:.95rem}.facet b{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}.facet p{margin:2px 0}.facet ol{margin:2px 0;padding-left:20px}.facet li{margin:2px 0}
+.facet.math{border-color:var(--math)}.facet.example{border-color:var(--example)}.facet.trap{border-color:var(--trap)}.facet.math b{color:var(--math)}.facet.example b{color:var(--example)}.facet.trap b{color:var(--trap)}
+.facet.math{font-variant-numeric:tabular-nums}
+.flow{display:flex;flex-wrap:wrap;gap:6px 4px;list-style:none;padding:0;margin:8px 0 0;font-size:.85rem}
+.flow li{background:var(--soft);border-radius:6px;padding:3px 9px}.flow li:not(:last-child)::after{content:'→';margin-left:8px;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45}caption{text-align:left;padding:10px 12px;font-weight:700}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:var(--ink);color:#fff}tbody th{font-weight:650}
+tbody tr:last-child :is(td,th){border-bottom:0}
+details{border:1px solid var(--line);border-radius:9px;padding:9px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:8px}
+.checks .check summary{font-weight:500}.check p{margin:4px 0}
+.concept-figure{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafcfd}.concept-figure h3{margin:0 0 8px}
+.mini-figure{margin:10px 0 6px;padding:8px 8px 6px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe}.mini-figure svg{width:100%;height:auto;margin:0 auto}.mini-figure figcaption{margin:6px 2px 0;font-size:.84rem;line-height:1.4}
+.diagram-scroll{overflow-x:auto}.diagram-scroll svg{min-width:600px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+figcaption,.muted{color:var(--muted);font-size:.86rem}.print-hint{display:none}
+.source-section{font-size:.84rem}.source-section li{overflow-wrap:anywhere}.footer{font-size:.84rem;color:var(--muted);margin-top:24px}
+.part-card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}.part-card h3{margin:0 0 6px}.part-card p{margin:6px 0}.part-card li{margin:4px 0;font-size:.92rem}
+.notice{border-left:4px solid #ad741d;background:#fff5df;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.9rem}
+.key-points li{margin:5px 0}.pitfalls{border-left:4px solid var(--trap);padding:4px 14px;margin-top:12px}.pitfalls h3{margin:6px 0;font-size:1rem;color:var(--trap)}
+article.example{border:1px solid var(--line);border-radius:9px;padding:12px 15px;min-width:0}article.example h3{margin:0 0 6px;font-size:1.02rem}article.example h4{margin:10px 0 4px;font-size:.85rem;color:var(--muted)}
+pre{white-space:pre;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;margin:6px 0}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:.72rem;padding:1px 7px;border-radius:20px;vertical-align:middle}
+@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr);gap:18px;padding:16px}}
+@media(max-width:760px){
+  .layout{display:block;padding:10px}aside{position:static;max-height:none;padding:0 0 10px}
+  .interactive-ready #contents-toggle{display:inline-block;margin-top:10px}.interactive-ready:not(.contents-open) #chapter-nav{display:none}
+  .section,.module{padding:16px 14px}.module-head h2,.section h2{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  @page{size:A4;margin:14mm}:root{font-size:10pt;background:#fff;color:#111}
+  .layout{display:block;padding:0;max-width:none}aside,.theme-controls,.skip,.source-section{display:none!important}
+  main{max-width:none;padding:0}.section,.module{border:0;padding:0;margin:14px 0}.module{break-before:page}
+  .concepts{display:block}.concept,article.example,.concept-figure,.mini-figure,table,.check{break-inside:avoid;margin-bottom:6px}h2,h3,h4{break-after:avoid}
+  .diagram-scroll svg{min-width:0;max-height:80mm}.mini-figure svg{max-height:62mm;width:auto;max-width:100%}thead th{background:#e9edf0;color:#111}a{color:#111}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.5pt}
+}
+</style><script>(() => {
+  'use strict';
+  const settings = [
+    {key:'aml-cheatsheets-theme',attribute:'theme',off:'light',on:'dark',id:'theme-toggle',label:'Dark mode'},
+    {key:'aml-cheatsheets-density',attribute:'density',off:'comfortable',on:'compact',id:'density-toggle',label:'Compact text'},
+    {key:'aml-cheatsheets-columns',attribute:'columns',off:'one',on:'two',id:'columns-toggle',label:'Two columns'}
+  ];
+  const root = document.documentElement;
+  let notice = '';
+  let controls;
+  const valid = (setting,value) => value === setting.off || value === setting.on;
+  const storageFailure = error => {
+    if (!(error instanceof DOMException) || !['SecurityError','QuotaExceededError'].includes(error.name)) throw error;
+    console.warn('Report display preference could not be saved or read.', error);
+    notice = 'Preferences apply to this page only; browser storage is unavailable.';
+  };
+  for (const setting of settings) {
+    let saved;
+    try { saved = localStorage.getItem(setting.key); } catch (error) { storageFailure(error); }
+    if (saved !== null && saved !== undefined && !valid(setting,saved)) {
+      console.warn(`Ignoring an unrecognized saved ${setting.label} preference.`);
+      notice = 'A saved display preference was unrecognized; using its default.';
+    }
+    root.dataset[setting.attribute] = valid(setting,saved) ? saved : setting.off;
+  }
+  const updateControls = () => {
+    if (!controls) return;
+    for (const setting of settings) {
+      controls.querySelector(`#${setting.id}`).setAttribute('aria-pressed', String(root.dataset[setting.attribute] === setting.on));
+    }
+    controls.querySelector('[role="status"]').textContent = notice;
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    controls = document.createElement('div');
+    controls.className = 'theme-controls';
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','Reading preferences');
+    for (const setting of settings) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = setting.id;
+      button.textContent = setting.label;
+      if (setting.attribute === 'columns') button.title = 'Side-by-side reading on screens at least 1200 pixels wide; narrow screens stay single-column.';
+      button.addEventListener('click', () => {
+        root.dataset[setting.attribute] = root.dataset[setting.attribute] === setting.on ? setting.off : setting.on;
+        try {
+          localStorage.setItem(setting.key, root.dataset[setting.attribute]);
+          notice = '';
+        } catch (error) { storageFailure(error); }
+        updateControls();
+      });
+      controls.append(button);
+    }
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    controls.append(status);
+    document.querySelector('.report-heading').prepend(controls);
+    updateControls();
+  });
+  window.addEventListener('storage', event => {
+    const changed = settings.filter(setting=>event.key===setting.key || event.key===null);
+    if (!changed.length) return;
+    notice = '';
+    for (const setting of changed) {
+      if (event.newValue !== null && !valid(setting,event.newValue)) {
+        console.warn(`Ignoring an unrecognized ${setting.label} preference from another tab.`);
+        notice = 'A saved display preference was unrecognized; keeping the current setting.';
+      } else {
+        root.dataset[setting.attribute] = event.newValue || setting.off;
+      }
+    }
+    updateControls();
+  });
+})();
+</script></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="layout">
+<aside aria-label="Navigation"><div class="site-links"><a href="../index.html">Home</a><a href="../01-advanced-machine-learning/cheatsheet.html">Part 1</a><a href="../02-deep-learning-for-generative-ai/cheatsheet.html">Part 2</a><a href="../03-designing-genai-systems/cheatsheet.html">Part 3</a><a href="../04-agentic-ai-systems/cheatsheet.html">Part 4</a><a href="../coding/python.html" aria-current="page">Python</a><a href="../coding/sql.html">SQL</a></div>
+<label class="search-label" for="search">Search this page</label><input type="search" id="search" autocomplete="off" placeholder="e.g. recall, LoRA, slicing">
+<div id="search-results" class="search-results" aria-live="polite"></div>
+<button type="button" id="contents-toggle" aria-expanded="false" aria-controls="chapter-nav">Contents</button>
+<nav id="chapter-nav" aria-label="Page contents"><a href="#overview">How to use</a><a href="#basics">1. Values, conditions, and functions</a><a href="#collections">2. Strings, lists, dicts, and sets</a><a href="#slicing">3. Indexing and slicing</a><a href="#loops">4. range(), iteration, and loop traces</a><a href="#palindromes">5. Palindromes: define the rule first</a><a href="#substring">6. Extension: longest palindromic substring</a><a href="#cleaning">7. Corrupted input: validate, convert, compute</a><a href="#aggregation">8. Grouped aggregation: totals, counts, averages</a><a href="#sorting">9. Multi-key sorting and ties</a><a href="#group-selection">10. Select one winner per group</a><a href="#io-checklist">11. Input, output and complexity checklist</a><a href="#practice">12. Try first: four timed practice problems</a><a href="#checklist">Before you submit</a></nav><button type="button" id="print">Print / PDF</button></aside>
+<main id="main"><header class="report-heading"><p class="eyebrow">Coding primer</p><h1>Python coding: learn, trace, practise</h1><p class="gist">Plain-Python cheatsheet for short, timed coding problems.</p></header>
+  <section class="section" id="overview"><h2>How to use</h2><ul class="key-points"><li>Scope: slicing, loops, palindromes, corrupted records, grouping, multi-key sorting, per-group winners. All examples are original and were run to check their output.</li><li>Plain Python 3 only, with no NumPy or pandas, so you learn the algorithm itself.</li><li>Run: save as solution.py, run python solution.py, paste the sample input. Output must match exactly.</li></ul></section>
+  <section class="section" id="basics"><h2>1. Values, conditions, and functions</h2><ul class="key-points"><li>input() returns text: convert with int() before arithmetic. = assigns, == compares; indentation defines blocks.</li><li>Function: return gives the result; print only displays. Given a signature, return the answer instead of reading input().</li><li>Operators: / divides, // floors, % gives remainder (n % 2 == 0 means even). and needs both; or needs one.</li></ul>
+  <div class="examples"><article class="example" id="example-function" data-example="python"><h3>Text to number, then classify</h3><p>Full program: read an integer, print even or odd.</p>
+    <h4>Input</h4><pre aria-label="Sample input">7
+</pre>
+    <pre tabindex="0" role="region" aria-label="python code"><code>def parity(number):
+    if number % 2 == 0:
+        return &quot;even&quot;
+    return &quot;odd&quot;
+
+number = int(input())
+print(parity(number))</code></pre><h4>Trace</h4><ol><li>&quot;7&quot; → int 7; 7 % 2 = 1 → returns &quot;odd&quot;.</li></ol><h4>Output</h4><pre aria-label="Expected output">odd</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>int(&quot;7.5&quot;) raises ValueError; truncate only if asked.</li><li>// floors negatives: -3 // 2 is -2, not -1.</li></ul></div></section><section class="section" id="collections"><h2>2. Strings, lists, dicts, and sets</h2><ul class="key-points"><li>List/string: ordered, zero-indexed (strings immutable). Dict: key → value. Set: unique values, fast membership.</li><li>strip(), lower(), split(&quot;,&quot;) return new values; originals are unchanged. Skip them when spaces or case matter.</li><li>len(x) counts elements; valid indices are 0 to len(x)-1.</li></ul>
+  <div class="examples"><article class="example" id="example-collections" data-example="python"><h3>Count labels with a dictionary</h3><p>Normalize labels, count each, list distinct labels alphabetically.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>labels = [&quot; red &quot;, &quot;blue&quot;, &quot;RED&quot;, &quot;blue&quot;, &quot;green&quot;]
+counts = {}
+for label in labels:
+    key = label.strip().lower()
+    counts[key] = counts.get(key, 0) + 1
+print(counts[&quot;red&quot;])
+print(sorted(set(counts)))</code></pre><h4>Trace</h4><ol><li>get(key, 0) + 1 → red=2, blue=2, green=1.</li><li>Dict keys are already unique; sorted(counts) gives the same list.</li></ol><h4>Output</h4><pre aria-label="Expected output">2
+[&#39;blue&#39;, &#39;green&#39;, &#39;red&#39;]</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Sets are unordered; use sorted().</li><li>counts[&quot;missing&quot;] raises KeyError; get(key, 0) only when 0 is meaningful.</li></ul></div></section><section class="section" id="slicing"><h2>3. Indexing and slicing</h2><ul class="key-points"><li>Slice text[start:stop:step]: start included, stop excluded. Negative indices count from the end; -1 is last.</li><li>Omitted bounds run to the ends (direction follows step); text[::-1] reverses. Slices clip out-of-range bounds; a bad single index raises IndexError.</li><li>&quot;PYTHON&quot;[1:4] = &quot;YTH&quot;: positions 1,2,3, so stop − start = 3 characters.</li></ul>
+  <div class="examples"><article class="example" id="example-slices" data-example="python"><h3>Trace common slices</h3><p>Predict each output first.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>text = &quot;PYTHON&quot;
+print(text[0], text[-1])
+print(text[1:4])
+print(text[::2])
+print(text[::-1])
+print(repr(text[3:3]))
+print(text[99:])</code></pre><h4>Trace</h4><ol><li>[::2] → indices 0,2,4 &quot;PTO&quot;; [::-1] → &quot;NOHTYP&quot;.</li><li>[3:3] and [99:] are empty: repr prints &#39;&#39;, the last line is blank.</li></ol><h4>Output</h4><pre aria-label="Expected output">P N
+YTH
+PTO
+NOHTYP
+&#39;&#39;
+</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Step 0 raises ValueError.</li><li>text[-1:0:-1] omits index 0 (&quot;NOHTY&quot;).</li><li>Strings are immutable: text[0] = &quot;A&quot; fails.</li></ul></div></section><section class="section" id="loops"><h2>4. range(), iteration, and loop traces</h2><ul class="key-points"><li>range(start, stop, step) excludes stop: range(5) → 0..4; range(1,6) → 1..5; range(5,0,-1) → 5..1.</li><li>enumerate(values) yields (index, value). A while loop must update its state to terminate.</li><li>Accumulator: start at 0 (totals) or [] (results). break exits the loop; continue skips to the next iteration.</li></ul>
+  <div class="examples"><article class="example" id="example-range" data-example="python"><h3>Trace a running total</h3><p>Print the running total of 1 to 4.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>total = 0
+for number in range(1, 5):
+    total += number
+    print(number, total)
+print(list(range(5, 0, -2)))</code></pre><h4>Trace</h4><ol><li>total: 0 → 1 → 3 → 6 → 10.</li><li>range(5, 0, -2) → 5, 3, 1; the stop 0 is excluded.</li></ol><h4>Output</h4><pre aria-label="Expected output">1 1
+2 3
+3 6
+4 10
+[5, 3, 1]</pre></article><article class="example" id="example-enumerate" data-example="python"><h3>Keep position and value</h3><p>Print indices of uppercase characters.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>text = &quot;aBcD&quot;
+for index, character in enumerate(text):
+    if character.isupper():
+        print(index, character)</code></pre><h4>Trace</h4><ol><li>Only (1,B) and (3,D) pass isupper().</li></ol><h4>Output</h4><pre aria-label="Expected output">1 B
+3 D</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>range(len(text) + 1) overruns: text[len(text)] raises IndexError.</li><li>Nested n × n loops ≈ n² operations.</li></ul></div></section><section class="section" id="palindromes"><h2>5. Palindromes: define the rule first</h2><ul class="key-points"><li>Palindrome: text == text[::-1]. Exact and case-sensitive unless you normalize.</li><li>Normalize only when told: keep isalnum() characters, lowercase them. Empty counts as a palindrome here; check the question.</li><li>Two pointers: compare ends inward, stop at first mismatch: O(n) time, O(1) space. Reversing or normalizing uses O(n) space.</li></ul>
+  <div class="examples"><article class="example" id="example-normalized-palindrome" data-example="python"><h3>Ignore punctuation and case only when asked</h3><p>Normalize, then test for a palindrome.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>text = &quot;A man, a plan, a canal: Panama!&quot;
+clean = &quot;&quot;.join(ch.lower() for ch in text if ch.isalnum())
+print(clean)
+print(clean == clean[::-1])</code></pre><h4>Trace</h4><ol><li>Keep isalnum(), lowercase → &quot;amanaplanacanalpanama&quot;, which equals its reverse → True.</li></ol><h4>Output</h4><pre aria-label="Expected output">amanaplanacanalpanama
+True</pre></article><article class="example" id="example-two-pointers" data-example="python"><h3>Exact check without building a reverse</h3><p>Exact palindrome check without reversing.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>def is_palindrome(text):
+    left, right = 0, len(text) - 1
+    while left &lt; right:
+        if text[left] != text[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+
+for text in [&quot;level&quot;, &quot;python&quot;, &quot;&quot;, &quot;a&quot;, &quot;Level&quot;]:
+    print(repr(text), is_palindrome(text))</code></pre><h4>Trace</h4><ol><li>&quot;level&quot;: compare (0,4), (1,3) → True.</li><li>&quot;python&quot;: p vs n fails at once → False. &quot;Level&quot;: L vs l → False.</li></ol><h4>Output</h4><pre aria-label="Expected output">&#39;level&#39; True
+&#39;python&#39; False
+&#39;&#39; True
+&#39;a&#39; True
+&#39;Level&#39; False</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Substring is contiguous; subsequence may skip characters.</li><li>A whole-string check does not find the longest palindromic substring.</li></ul></div></section><section class="section" id="substring"><h2>6. Extension: longest palindromic substring</h2><ul class="key-points"><li>Stretch topic. Expand around each center: a character (odd length) or a gap (even length).</li><li>&quot;abba&quot;: from the b|b gap compare b/b, then a/a → [0:4]. Track only best start and length.</li><li>O(n²) time, O(1) extra space. Earliest start wins ties.</li></ul>
+  <div class="examples"><article class="example" id="example-longest-palindrome" data-example="python"><h3>Expand around both kinds of center</h3><p>Find the earliest longest palindromic substring.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>def longest_palindrome(text):
+    best_start = best_length = 0
+    for center in range(len(text)):
+        for left, right in [(center, center), (center, center + 1)]:
+            while left &gt;= 0 and right &lt; len(text) and text[left] == text[right]:
+                length = right - left + 1
+                if length &gt; best_length:
+                    best_start, best_length = left, length
+                left -= 1
+                right += 1
+    return text[best_start:best_start + best_length]
+
+for text in [&quot;babad&quot;, &quot;cbbd&quot;, &quot;&quot;, &quot;a&quot;, &quot;aaaa&quot;]:
+    print(repr(longest_palindrome(text)))</code></pre><h4>Trace</h4><ol><li>&quot;babad&quot;: &quot;bab&quot; is found before &quot;aba&quot;; only strictly longer replaces.</li><li>The (center, center + 1) pair finds even-length &quot;bb&quot; in &quot;cbbd&quot;.</li></ol><h4>Output</h4><pre aria-label="Expected output">&#39;bab&#39;
+&#39;bb&#39;
+&#39;&#39;
+&#39;a&#39;
+&#39;aaaa&#39;</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>O(n²) may be too slow for huge inputs; read constraints.</li><li>Brute force over all substrings is O(n³).</li></ul></div></section><section class="section" id="cleaning"><h2>7. Corrupted input: validate, convert, compute</h2><ul class="key-points"><li>Corrupted: wrong field count, missing label, nonnumeric or negative score. Define the policy first; never turn &quot;bad&quot; into 0.</li><li>Reject and report invalid rows. If only valid output is required, count rejects for testing but print no diagnostics.</li><li>Format here: exactly 3 fields, no quoted commas. Real CSV with quotes needs the csv module, not split(&quot;,&quot;).</li></ul>
+  <div class="examples"><article class="example" id="example-cleaning" data-example="python"><h3>Separate valid from rejected records</h3><p>Trim fields; require nonempty group/name and an integer score ≥ 0. Record rejects with reasons.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>rows = [&quot;A,alpha,10&quot;, &quot; A,beta,7 &quot;, &quot;B,gamma,bad&quot;,
+        &quot;B,delta,8&quot;, &quot;broken&quot;, &quot;B,,9&quot;, &quot;B,epsilon,-2&quot;]
+valid, rejected = [], []
+for line_number, row in enumerate(rows, start=1):
+    fields = [part.strip() for part in row.split(&quot;,&quot;)]
+    if len(fields) != 3:
+        rejected.append((line_number, &quot;field count&quot;))
+        continue
+    group, name, score_text = fields
+    if not group or not name:
+        rejected.append((line_number, &quot;missing label&quot;))
+        continue
+    try:
+        score = int(score_text)
+    except ValueError:
+        rejected.append((line_number, &quot;invalid integer&quot;))
+        continue
+    if score &lt; 0:
+        rejected.append((line_number, &quot;negative score&quot;))
+        continue
+    valid.append((group, name, score))
+print(valid)
+print(rejected)</code></pre><h4>Trace</h4><ol><li>Check field count before unpacking (&quot;broken&quot; has 1 field).</li><li>Catch only ValueError. 0 is valid; -2 is rejected.</li><li>3 accepted; 4 rejected (lines 3, 5, 6, 7), each with a reason.</li></ol><h4>Output</h4><pre aria-label="Expected output">[(&#39;A&#39;, &#39;alpha&#39;, 10), (&#39;A&#39;, &#39;beta&#39;, 7), (&#39;B&#39;, &#39;delta&#39;, 8)]
+[(3, &#39;invalid integer&#39;), (5, &#39;field count&#39;), (6, &#39;missing label&#39;), (7, &#39;negative score&#39;)]</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>No broad except: pass; it hides real bugs.</li><li>int() accepts &quot; +7 &quot; → 7; enforce digits-only if required.</li></ul></div></section><section class="section" id="aggregation"><h2>8. Grouped aggregation: totals, counts, averages</h2><ul class="key-points"><li>Aggregate: one value per group (sum, count, max, average). Use a dict keyed by group, updated in one pass.</li><li>A: 10, 6 → total 16, count 2, avg 8. B: 9 → avg 9. Bigger total ≠ bigger average.</li><li>O(n) expected time, O(g) space; sorting g labels adds O(g log g). Empty input → no groups, no division by zero.</li></ul>
+  <div class="examples"><article class="example" id="example-group-totals" data-example="python"><h3>Track total and count together</h3><p>Per group, alphabetically: total, count, one-decimal average.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>records = [(&quot;A&quot;, 10), (&quot;B&quot;, 9), (&quot;A&quot;, 6), (&quot;C&quot;, 0)]
+stats = {}
+for group, score in records:
+    if group not in stats:
+        stats[group] = [0, 0]
+    stats[group][0] += score
+    stats[group][1] += 1
+
+for group in sorted(stats):
+    total, count = stats[group]
+    print(group, total, count, f&quot;{total / count:.1f}&quot;)</code></pre><h4>Trace</h4><ol><li>After A=10, B=9, A=6: A:[16,2], B:[9,1].</li><li>C has a real 0: count 1, average 0.0. Zero ≠ missing.</li></ol><h4>Output</h4><pre aria-label="Expected output">A 16 2 8.0
+B 9 1 9.0
+C 0 1 0.0</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Use += to accumulate; = overwrites.</li><li>Average of averages ≠ overall average: A+B is 25/3, not (8+9)/2.</li></ul></div></section><section class="section" id="sorting"><h2>9. Multi-key sorting and ties</h2><ul class="key-points"><li>sorted(x, key=f) returns a new list; list.sort() sorts in place and returns None.</li><li>Tuple keys compare field by field. Score descending, name ascending: key (-score, name); negation flips only that field.</li><li>Sorting is stable, but state every tie-breaker. reverse=True flips every key, names too.</li></ul>
+  <div class="examples"><article class="example" id="example-multi-key-sort" data-example="python"><h3>Score descending, then name ascending</h3><p>Sort name/score records: score descending, name ascending.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>records = [(&quot;zoe&quot;, 10), (&quot;amy&quot;, 10), (&quot;max&quot;, 12), (&quot;lee&quot;, 7)]
+ranked = sorted(records, key=lambda row: (-row[1], row[0]))
+for name, score in ranked:
+    print(name, score)</code></pre><h4>Trace</h4><ol><li>Keys: max -12, amy/zoe -10, lee -7 (ascending).</li><li>Tied -10 → &quot;amy&quot; before &quot;zoe&quot;.</li></ol><h4>Output</h4><pre aria-label="Expected output">max 12
+amy 10
+zoe 10
+lee 7</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>As text, &quot;100&quot; sorts before &quot;20&quot;; convert first.</li><li>ranked = records.sort() sets ranked to None.</li></ul></div></section><section class="section" id="group-selection"><h2>10. Select one winner per group</h2><ul class="key-points"><li>Keep one whole record per group, not a total. Define &quot;best&quot; and the tie rule first.</li><li>Smallest (-score, name) = highest score, then smallest name. One scan keeps the best per group; no full sort.</li><li>A: zoe 10, amy 10, max 8 → amy. B: lee 9, kai 12 → kai.</li></ul>
+  <div class="examples"><article class="example" id="example-group-winner" data-example="python"><h3>Running best record per group</h3><p>Choose one winner per group: highest score, then smallest name.</p>
+    
+    <pre tabindex="0" role="region" aria-label="python code"><code>records = [(&quot;A&quot;, &quot;zoe&quot;, 10), (&quot;B&quot;, &quot;lee&quot;, 9),
+           (&quot;A&quot;, &quot;amy&quot;, 10), (&quot;A&quot;, &quot;max&quot;, 8), (&quot;B&quot;, &quot;kai&quot;, 12)]
+best = {}
+for group, name, score in records:
+    candidate = (-score, name)
+    if group not in best or candidate &lt; best[group]:
+        best[group] = candidate
+for group in sorted(best):
+    negative_score, name = best[group]
+    print(group, name, -negative_score)</code></pre><h4>Trace</h4><ol><li>A: (-10,&quot;amy&quot;) &lt; (-10,&quot;zoe&quot;) → amy replaces zoe; (-8,&quot;max&quot;) loses.</li><li>Negate the score back only when printing.</li></ol><h4>Output</h4><pre aria-label="Expected output">A amy 10
+B kai 12</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Sort-then-first gives one global winner, not one per group.</li><li>Need all tied winners? That is a different contract.</li></ul></div></section><section class="section" id="io-checklist"><h2>11. Input, output and complexity checklist</h2><ul class="key-points"><li>Contract: function vs program, 0- or 1-based indices, valid vs corrupted data, ordering, exact format.</li><li>Read exactly the stated rows. No input prompts or debug prints: judges compare output exactly.</li><li>O(n log n) sorting is fine; O(n²) nested loops at n = 10,000 is 100,000,000 steps. Read constraints.</li><li>Test: empty, one item, zero, duplicates, ties, first/last index, all-invalid, no output. Print specified sentinels exactly.</li></ul>
+  <div class="examples"><article class="example" id="example-read-n-rows" data-example="python"><h3>Read n rows, print one result</h3><p>Input: n ≥ 0, then n integer lines. Print the sum.</p>
+    <h4>Input</h4><pre aria-label="Sample input">3
+4
+-2
+7
+</pre>
+    <pre tabindex="0" role="region" aria-label="python code"><code>count = int(input())
+total = 0
+for _ in range(count):
+    total += int(input())
+print(total)</code></pre><h4>Trace</h4><ol><li>The first line is the count: 4 + (-2) + 7 = 9.</li><li>n = 0: loop skipped → 0.</li></ol><h4>Output</h4><pre aria-label="Expected output">9</pre></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Unexpected end-of-input is a contract problem; do not treat it as zero.</li><li>Do not remove from a list while iterating; build a new one.</li></ul></div></section><section class="section" id="practice"><h2>12. Try first: four timed practice problems</h2><ul class="key-points"><li>Original tasks, not recalled questions. Solve first, then check boundaries and ordering.</li><li>Suggested pace: ~10 minutes for A and B, 20 for C, which combines validation, grouping, and ranking.</li></ul>
+  <div class="examples"><article class="example" id="example-practice-slice" data-example="python"><h3>Practice A: even positions, reversed</h3><p>Read a string. Take zero-based positions 0,2,4,..., then reverse that selection. Preserve spaces and case.</p>
+    <h4>Input</h4><pre aria-label="Sample input">abcdefg
+</pre>
+    <h4>Output</h4><pre aria-label="Expected output">geca</pre><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="python code"><code>text = input()
+print(text[::2][::-1])</code></pre><h4>Trace</h4><ol><li>&quot;aceg&quot; reversed → &quot;geca&quot;. Reversing first differs for even lengths.</li></ol></details></article><article class="example" id="example-practice-palindromes" data-example="python"><h3>Practice B: count palindrome words</h3><p>Read one line of whitespace-separated words. Count case-insensitive palindromes; punctuation stays part of the word.</p>
+    <h4>Input</h4><pre aria-label="Sample input">Level noon python a Ab
+</pre>
+    <h4>Output</h4><pre aria-label="Expected output">3</pre><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="python code"><code>words = input().split()
+count = 0
+for word in words:
+    normalized = word.lower()
+    if normalized == normalized[::-1]:
+        count += 1
+print(count)</code></pre><h4>Trace</h4><ol><li>level, noon, a → 3. &quot;level!&quot; fails: punctuation is kept.</li></ol></details></article><article class="example" id="example-practice-group-rank" data-example="python"><h3>Practice C: clean, aggregate, rank</h3><p>Read n, then n rows group,score; trim fields. Reject bad field counts, blank groups, noninteger or negative scores. Print REJECTED k, then &quot;group total count&quot; by total desc, group asc.</p>
+    <h4>Input</h4><pre aria-label="Sample input">8
+A,10
+B,7
+A,5
+B,8
+C,bad
+,4
+C,-2
+broken
+</pre>
+    <h4>Output</h4><pre aria-label="Expected output">REJECTED 4
+A 15 2
+B 15 2</pre><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="python code"><code>count = int(input())
+stats = {}
+rejected = 0
+for _ in range(count):
+    parts = [part.strip() for part in input().split(&quot;,&quot;)]
+    if len(parts) != 2 or not parts[0]:
+        rejected += 1
+        continue
+    group, score_text = parts
+    try:
+        score = int(score_text)
+    except ValueError:
+        rejected += 1
+        continue
+    if score &lt; 0:
+        rejected += 1
+        continue
+    if group not in stats:
+        stats[group] = [0, 0]
+    stats[group][0] += score
+    stats[group][1] += 1
+
+print(&quot;REJECTED&quot;, rejected)
+for group, (total, size) in sorted(stats.items(),
+                                   key=lambda item: (-item[1][0], item[0])):
+    print(group, total, size)</code></pre><h4>Trace</h4><ol><li>Rejected: C,bad; ,4; C,-2; broken → 4. A and B tie at 15; A first.</li><li>item = (group, [total, count]), so item[1][0] is the total.</li></ol></details></article><article class="example" id="example-practice-best" data-example="python"><h3>Practice D: top record in each group</h3><p>Read n, then n valid rows &quot;group name score&quot; (no spaces in names; scores may be negative). Print one winner per group alphabetically: highest score, then smallest name.</p>
+    <h4>Input</h4><pre aria-label="Sample input">5
+A zoe 10
+B lee -3
+A amy 10
+B kai -1
+A max 8
+</pre>
+    <h4>Output</h4><pre aria-label="Expected output">A amy 10
+B kai -1</pre><details class="solution"><summary>Reveal solution</summary><pre tabindex="0" role="region" aria-label="python code"><code>count = int(input())
+best = {}
+for _ in range(count):
+    group, name, score_text = input().split()
+    score = int(score_text)
+    candidate = (-score, name)
+    if group not in best or candidate &lt; best[group]:
+        best[group] = candidate
+for group in sorted(best):
+    negative_score, name = best[group]
+    print(group, name, -negative_score)</code></pre><h4>Trace</h4><ol><li>A: amy wins the name tie. B: -1 beats -3, so starting the best at 0 would fail.</li></ol></details></article></div><div class="pitfalls"><h3>Traps</h3><ul><li>Remove debug prints before submitting.</li><li>Stuck? Trace a tiny input: index, value, accumulator, group state.</li></ul></div></section>
+  <section class="section" id="checklist"><h2>Before you submit</h2><ul><li>Can I predict slices, including negative steps?</li><li>Do my loops hit the right first/last index and terminate?</li><li>Exact vs normalized palindrome vs longest substring?</li><li>Corrupted rows rejected by an explicit policy, catching only ValueError?</li><li>Group totals, and mixed-direction sorts with (-score, name)?</li><li>One winner per group with ties and negative scores?</li><li>Exact I/O format or function signature, no extra prints?</li><li>Did I test empty input, one item, ties, and the first and last index?</li></ul></section><p class="footer">Text and diagrams licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></main></div>
+<script>(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const openAncestors = node => { for (let n = node?.parentElement; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true; };
+
+  $('#print').addEventListener('click', () => window.print());
+
+  document.body.classList.add('interactive-ready');
+  const toggle = $('#contents-toggle'), mobile = matchMedia('(max-width:760px)');
+  const closeContents = () => {
+    document.body.classList.remove('contents-open');
+    toggle.setAttribute('aria-expanded', String(!mobile.matches));
+  };
+  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(document.body.classList.toggle('contents-open'))));
+  $('#chapter-nav').addEventListener('click', event => { if (event.target.closest('a') && mobile.matches) closeContents(); });
+  mobile.addEventListener('change', closeContents);
+  closeContents();
+
+  // Printing shows hidden answers and solutions, but not the long lesson-link lists.
+  let printed = [];
+  window.addEventListener('beforeprint', () => {
+    printed = $$('details:not(.source-section)').filter(d => !d.open);
+    printed.forEach(d => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => { printed.forEach(d => { d.open = false; }); printed = []; });
+
+  const searchable = $$('.concept, .module-head, article.example, .part-card, .topic > h3, .checks .check, .summary li');
+  const results = $('#search-results');
+  $('#search').addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    results.replaceChildren();
+    if (!query) return;
+    const found = searchable.filter(node => node.textContent.toLowerCase().includes(query));
+    const count = document.createElement('p');
+    count.textContent = `${found.length} match${found.length === 1 ? '' : 'es'}`;
+    results.append(count);
+    for (const node of found.slice(0, 30)) {
+      const target = node.id ? node : node.closest('[id]');
+      if (!target) continue;
+      const link = document.createElement('a');
+      link.href = `#${target.id}`;
+      link.textContent = ($('h2,h3,h4,summary', node) || node).textContent.trim().slice(0, 90);
+      link.addEventListener('click', () => openAncestors(target));
+      results.append(link);
+    }
+  });
+
+  const revealHash = () => openAncestors(document.getElementById(decodeURIComponent(location.hash.slice(1))));
+  window.addEventListener('hashchange', revealHash);
+  revealHash();
+
+  if ('IntersectionObserver' in window) {
+    const links = $$('#chapter-nav a');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+      }
+    }, { rootMargin: '-8% 0px -70% 0px' });
+    $$('main section[id]').forEach(section => observer.observe(section));
+  }
+})();
+</script></body></html>
