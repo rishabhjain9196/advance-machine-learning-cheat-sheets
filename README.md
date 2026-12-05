@@ -2,7 +2,7 @@
 
 Readable revision notes for **classical machine learning, deep learning, generative AI systems and AI agents**, plus **Python and SQL coding primers**.
 
-**283 concepts · 36 diagrams · 4 parts · 33 worked coding examples**
+**518 concepts · 36 diagrams · 4 parts · 33 worked coding examples**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Read online](https://img.shields.io/badge/read-online-006c67.svg)](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/)
@@ -30,10 +30,10 @@ Every part also has comparison tables, a quick self-check per module, and a **tw
 
 | Part | Topics | Concepts | Read |
 |---|---|---:|---|
-| **1 · Advanced Machine Learning** | SVM and Naive Bayes · model selection and explainability · time series · recommendation systems | 83 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/01-advanced-machine-learning/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/01-advanced-machine-learning/two-page-summary.html) · [PDF](01-advanced-machine-learning/two-page-summary.pdf) |
-| **2 · Deep Learning for Generative AI** | Computer vision and CNNs · transformers · VAEs, GANs, diffusion and CLIP · responsible GenAI | 67 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/02-deep-learning-for-generative-ai/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/02-deep-learning-for-generative-ai/two-page-summary.html) · [PDF](02-deep-learning-for-generative-ai/two-page-summary.pdf) |
-| **3 · Designing GenAI Systems** | Prompting and system design · tool calling and LangChain · fine-tuning, LoRA and preference alignment · RAG architectures | 70 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/03-designing-genai-systems/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/03-designing-genai-systems/two-page-summary.html) · [PDF](03-designing-genai-systems/two-page-summary.pdf) |
-| **4 · Agentic AI Systems** | The agent loop and planning · state, memory and retrieval · workflows and multi-agent systems · evaluation and production safety | 63 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/04-agentic-ai-systems/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/04-agentic-ai-systems/two-page-summary.html) · [PDF](04-agentic-ai-systems/two-page-summary.pdf) |
+| **1 · Advanced Machine Learning** | SVM and Naive Bayes · model selection and explainability · time series · recommendation systems | 124 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/01-advanced-machine-learning/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/01-advanced-machine-learning/two-page-summary.html) · [PDF](01-advanced-machine-learning/two-page-summary.pdf) |
+| **2 · Deep Learning for Generative AI** | Computer vision and CNNs · transformers · VAEs, GANs, diffusion and CLIP · responsible GenAI | 125 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/02-deep-learning-for-generative-ai/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/02-deep-learning-for-generative-ai/two-page-summary.html) · [PDF](02-deep-learning-for-generative-ai/two-page-summary.pdf) |
+| **3 · Designing GenAI Systems** | Prompting and system design · tool calling and LangChain · fine-tuning, LoRA and preference alignment · RAG architectures | 149 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/03-designing-genai-systems/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/03-designing-genai-systems/two-page-summary.html) · [PDF](03-designing-genai-systems/two-page-summary.pdf) |
+| **4 · Agentic AI Systems** | The agent loop and planning · state, memory and retrieval · workflows and multi-agent systems · evaluation and production safety | 120 | [Cheatsheet](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/04-agentic-ai-systems/cheatsheet.html) · [2-page summary](https://rishabhjain9196.github.io/advance-machine-learning-cheat-sheets/04-agentic-ai-systems/two-page-summary.html) · [PDF](04-agentic-ai-systems/two-page-summary.pdf) |
 
 ### Coding primers
 
